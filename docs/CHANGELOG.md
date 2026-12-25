@@ -23,3 +23,8 @@
 
 ## P19 — Accord 1.0.0 QA
 - Eighteen monumental groups, revised cultural landscapes, nine earned narrative transmissions, authored artifact PBR detail and animated sleeve correction. Native 49/49 story, 9/9 monument, 8/8 arm; exact hydrated 1721/1721, 104/104 + 13/13 economy/equipment, fresh import. Historical 58/63; five outdated jobs retained. Signed separate Android QA APK, source and real raster evidence privately pinned. No physical-device or AAA acceptance. See P19_VALIDATION.md and RESTORE_ACCORD_1_0.md.
+
+## P20 — Canonical Accord restoration
+- Updated repository entry point, default version-aware hydration and verification, manifest of all 678 external inputs, current QA runner and archive instructions. No production runtime or APK change.
+- Reconstructed all 1,071 exact P19 Git blobs from the private source and Git object connector; restored and checked all 1,721 archive-manifest files. Missing/corrupt forge texture and divergent overwrite tests rejected as intended; no original save touched.
+- Godot 4.8 fresh native import clean; four current smoke jobs passed (104/104 economy, 8/8 arm, 9/9 monuments, 22/22 original-catalog retention). Original historical 58/63 remains unchanged. See P20_RESTORE_VALIDATION.md.

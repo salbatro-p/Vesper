@@ -1,40 +1,111 @@
 #!/usr/bin/env python3
-"""Install only the exact pinned external inputs into an existing Git checkout."""
+"""Install verified external inputs only; never overwrite divergent local files."""
 from pathlib import Path
-import argparse, hashlib, json, tarfile, tempfile, zipfile, shutil
-ROOT=Path(__file__).resolve().parents[1]
-MANIFEST=json.loads((ROOT/"docs/baseline_manifest.json").read_text())
-def sha(p): 
-    with p.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
-def checked_copy(src, target, expected):
-    if sha(src)!=expected: raise ValueError(f"hash mismatch: {target}")
-    if target.exists():
-        if target.is_symlink() or sha(target)!=expected: raise ValueError(f"refusing to overwrite: {target}")
-        return
-    target.parent.mkdir(parents=True,exist_ok=True)
-    if not target.resolve().is_relative_to((ROOT/"game").resolve()): raise ValueError("escape")
-    with tempfile.NamedTemporaryFile(dir=target.parent,delete=False) as tmp:
-        temp=Path(tmp.name);shutil.copyfileobj(src.open("rb"),tmp)
-    if sha(temp)!=expected: raise ValueError(f"copy mismatch: {target}")
-    temp.replace(target)
+import argparse
+import os
+import shutil
+import tarfile
+import tempfile
+import zipfile
+
+from asset_contract import ROOT, add_checkpoint, contract, file_at, sha
+
+
+def check_existing(files, project):
+    missing = {}
+    for name, expected in files.items():
+        target = file_at(project, name)
+        if target.exists():
+            if not target.is_file() or sha(target) != expected:
+                raise ValueError(f"Refusing to overwrite divergent file: {name}")
+        else:
+            missing[name] = expected
+    return missing
+
+
+def write_verified(stream, target, expected):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("xb") as dest:
+        shutil.copyfileobj(stream, dest)
+    if sha(target) != expected:
+        raise ValueError(f"Archive input hash mismatch: {target.name}")
+
+
+def stage_missing(archive, manifest, missing, staging):
+    prefix = manifest["archive_prefix"]
+    layout = manifest["archive_layout"]
+    nested = staging / "nested.tar.xz"
+    with zipfile.ZipFile(archive) as z:
+        remaining = dict(missing)
+        # Read ordinary ZIP members first. The exact archive hash was verified.
+        names = set(z.namelist())
+        for name, expected in missing.items():
+            if prefix + name in names:
+                with z.open(prefix + name) as stream:
+                    write_verified(stream, file_at(staging / "files", name), expected)
+                del remaining[name]
+        if remaining:
+            with z.open(prefix + layout["nested_model_archive"]) as stream:
+                write_verified(stream, nested, layout["sha256"])
+            with tarfile.open(nested, "r:xz") as tar:
+                for member in tar:
+                    # No extractall: only regular inputs named in the contract.
+                    name = member.name.removeprefix("./")
+                    if name in remaining:
+                        if not member.isfile():
+                            raise ValueError(f"Not a regular asset: {name}")
+                        with tar.extractfile(member) as stream:
+                            write_verified(stream, file_at(staging / "files", name), remaining.pop(name))
+        if remaining:
+            raise ValueError(f"Missing archive inputs: {', '.join(sorted(remaining))}")
+
+
+def install_one(source, target, expected):
+    # The temporary file is on the destination filesystem. Linking publishes a
+    # complete file without replacing an existing destination, even in a race.
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as output:
+        temp = Path(output.name)
+        with source.open("rb") as stream:
+            shutil.copyfileobj(stream, output)
+    try:
+        if sha(temp) != expected:
+            raise ValueError(f"Copy hash mismatch: {target}")
+        try:
+            os.link(temp, target)
+        except FileExistsError:
+            if target.is_symlink() or not target.is_file() or sha(target) != expected:
+                raise ValueError(f"Refusing concurrent divergent file: {target}")
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("archive",type=Path);a=p.parse_args()
-    if a.archive.stat().st_size!=MANIFEST["archive_bytes"] or sha(a.archive)!=MANIFEST["archive_sha256"]: raise SystemExit("Wrong archive or corrupted download")
-    prefix="Vesper-Chronology-0.9.0-QA/"
-    with tempfile.TemporaryDirectory() as td, zipfile.ZipFile(a.archive) as z:
-        staging=Path(td)
-        nested=staging/"models.tar.xz"
-        with z.open(prefix+"models.tar.xz") as source,nested.open("wb") as dest: shutil.copyfileobj(source,dest)
-        if sha(nested)!=MANIFEST["archive_layout"]["sha256"]:raise ValueError("models archive mismatch")
-        with tarfile.open(nested,"r:xz") as t:
-            t.extractall(staging,filter="data")
-        for n,h in MANIFEST["binary_files"].items():
-            rel=Path(n)
-            if rel.is_absolute() or ".." in rel.parts:raise ValueError(n)
-            source=staging/rel
-            if not source.exists():
-                source.parent.mkdir(parents=True,exist_ok=True)
-                with z.open(prefix+n) as inp,source.open("wb") as out:shutil.copyfileobj(inp,out)
-            checked_copy(source,ROOT/"game"/rel,h)
-    print(f"Verified {len(MANIFEST['binary_files'])} external inputs; Git source unchanged.")
-if __name__=="__main__": main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    add_checkpoint(parser)
+    args = parser.parse_args()
+    m = contract(args.checkpoint)
+    if args.archive.stat().st_size != m["archive_bytes"] or sha(args.archive) != m["archive_sha256"]:
+        raise SystemExit("Wrong archive or corrupted download for selected checkpoint")
+    project = ROOT / "game"
+    missing = check_existing(m["binary_files"], project)
+    if missing:
+        with tempfile.TemporaryDirectory(prefix="vesper-assets-") as td:
+            staging = Path(td)
+            stage_missing(args.archive, m, missing, staging)
+            # Recheck all existing paths before publishing anything.
+            check_existing(m["binary_files"], project)
+            for name, h in missing.items():
+                install_one(file_at(staging / "files", name), file_at(project, name), h)
+    if check_existing(m["binary_files"], project):
+        raise ValueError("Incomplete asset installation")
+    print(f"{args.checkpoint}: verified {len(m['binary_files'])} external inputs; "
+          f"{len(missing)} installed; Git source unchanged.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, KeyError, tarfile.TarError, zipfile.BadZipFile) as exc:
+        raise SystemExit(str(exc)) from None

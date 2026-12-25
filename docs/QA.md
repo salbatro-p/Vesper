@@ -15,3 +15,21 @@ Production acceptance requires normal input journeys, save roundtrips, physics/i
 
 ## Repeatable jobs without rewriting evidence
 Run `python tools/run_native_qa.py --phase p13 --out qa-output/p14-run01` from the repo root (or use `--phase p15` when the P15 source is available). The output directory must not already exist. This tool uses isolated fresh profiles per case; the original historical P13 runner reused /tmp paths, so using the new runner avoids cross-run persistent Vault data. It returns nonzero on any failed contract and preserves raw logs. Historical tests with outdated geography assumptions must remain visible, not be counted as passed. The new runner supports `--case` and `--workers`.
+
+## Accord (P19) current restore and runner
+
+Start with the current input contract in RESTORE_ACCORD_1_0.md; run
+`python tools/verify_repo.py --require-assets`, then fresh import before tests.
+The default `--phase p19` preserves all 63 legacy/historical jobs and adds eight
+P16–P19 native cases plus the P20 original-catalog retention case. To focus on the latest changed systems, use e.g.:
+
+```sh
+python tools/run_native_qa.py --phase p19 --workers 1 --case p19/arm_link_gate --case p19/monument_gate --case p18/economy_gate --out qa-output/accord-smoke
+```
+
+Use a new output directory. A nonzero job, script error or failed original check
+stays a failure. The P19 49/49 route includes preseeded prerequisites and
+native fixture actions: it is **not** the continuous clean New Game campaign.
+Record full New Game → Chapter I/II → finale and save/relaunch separately,
+as well as real handset installation and sustained touch gameplay. A native
+headless step-time benchmark is not Android GPU frame rate.

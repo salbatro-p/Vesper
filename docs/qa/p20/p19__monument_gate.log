@@ -1,0 +1,18 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+PASS stormworks six surveyed foundations, 24 native corner rays
+PASS stormworks all real solids remain beyond original route band, min x 31.40
+PASS stormworks six spatial detail batches
+MONUMENT_METRICS stormworks pads=6 native_colliders=88 detail_instances=114 corner_error=0.00000036590345
+PASS silva six surveyed foundations, 24 native corner rays
+PASS silva all real solids remain beyond original route band, min x 31.00
+PASS silva six spatial detail batches
+MONUMENT_METRICS silva pads=6 native_colliders=80 detail_instances=66 corner_error=0.00000025969648
+PASS embervault six surveyed foundations, 24 native corner rays
+PASS embervault all real solids remain beyond original route band, min x 30.75
+PASS embervault six spatial detail batches
+MONUMENT_METRICS embervault pads=6 native_colliders=82 detail_instances=102 corner_error=0.00000039651741
+P19_MONUMENT_GATE 9/9 pads=18 colliders=250 rays=72

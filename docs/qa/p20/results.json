@@ -1,0 +1,38 @@
+[
+  {
+    "task": "p18/economy_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 6.09,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS low flash suppresses helix and travel effects\nPASS release hides shear root\nP18_ECONOMY 104/104"
+  },
+  {
+    "task": "p19/arm_link_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 2.84,
+    "failures": [],
+    "errors": [],
+    "summary": "ARM_LINK SHEAR true\nARM_LINK RELEASE true\nP19_ARM_LINK 8/8"
+  },
+  {
+    "task": "p19/monument_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 9.73,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS embervault six spatial detail batches\nMONUMENT_METRICS embervault pads=6 native_colliders=82 detail_instances=102 corner_error=0.00000039651741\nP19_MONUMENT_GATE 9/9 pads=18 colliders=250 rays=72"
+  },
+  {
+    "task": "p20/legacy_catalog_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 0.82,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS current catalog count (separate contract)\nPASS current category count (separate contract)\nP20_LEGACY_CATALOG 22/22"
+  }
+]
