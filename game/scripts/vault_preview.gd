@@ -31,7 +31,7 @@ static func sphere(root:Node3D,r:float,m:Material,pos:Vector3,stretch:Vector3=Ve
     put(root,s,m,pos).scale=stretch
 
 static func palette(i:int)->Color:
-    return [Color(.72,.31,1),Color(1,.68,.20),Color(.24,.83,.79),Color(.24,.58,1),Color(.78,.42,1),Color(.40,.91,.78),Color(.45,.76,1),Color(.29,.85,1),Color(.70,.85,.95),Color(.91,.34,.40),Color(.28,1,.71),Color(.94,.76,.27),Color(.31,.88,.70),Color(.44,1,.40),Color(1,.68,.20),Color(.53,.86,1),Color(.68,.57,1),Color(1,.25,.10),Color(.47,.88,.80),Color(.49,.76,.91),Color(.86,.68,.30),Color(.66,.46,1),Color(.38,.88,.91),Color(.97,.55,.28)][i]
+    return [Color(.72,.31,1),Color(1,.68,.20),Color(.24,.83,.79),Color(.24,.58,1),Color(.78,.42,1),Color(.40,.91,.78),Color(.45,.76,1),Color(.29,.85,1),Color(.70,.85,.95),Color(.91,.34,.40),Color(.28,1,.71),Color(.94,.76,.27),Color(.31,.88,.70),Color(.44,1,.40),Color(1,.68,.20),Color(.53,.86,1),Color(.68,.57,1),Color(1,.25,.10),Color(.47,.88,.80),Color(.49,.76,.91),Color(.86,.68,.30),Color(.66,.46,1),Color(.38,.88,.91),Color(.97,.55,.28),Color(.85,.72,.40),Color(.14,.75,.97),Color(.44,1,.52),Color(.32,.83,1),Color(1,.75,.35),Color(.65,.50,1),Color(.86,.69,.29),Color(.36,.88,.76),Color(.9,.75,.53),Color(.54,1,.73),Color(.57,.82,1),Color(1,.48,.21)][i]
 
 static func design(n:Node3D,i:int)->void:
     var c=palette(i);var dark=material(Color(.085,.13,.19));var neon=material(c,.68);var steel=material(Color(.42,.49,.56));var gold=material(Color(.76,.56,.28))
@@ -235,6 +235,88 @@ static func design(n:Node3D,i:int)->void:
             for j in range(6):torus(n,.30,.047,steel if j%2 else neon,Vector3.ZERO,Vector3(0,-.38+j*.15,0))
             sphere(n,.19,neon,Vector3(0,-.46,0),Vector3(1,.50,1))
             cube(n,Vector3(.84,.10,.30),gold,Vector3(0,-.58,0))
+        24: # lifeline reel; twin flanges and visibly coiled rope
+            tube(n,.19,.19,.78,dark,Vector3.ZERO,Vector3(0,0,PI*.5))
+            for side in [-1,1]:
+                tube(n,.46,.46,.10,steel,Vector3(side*.39,0,0),Vector3(0,0,PI*.5))
+                torus(n,.40,.045,neon,Vector3(0,0,PI*.5),Vector3(side*.45,0,0))
+            for j in range(8):torus(n,.31,.043,gold,Vector3(0,0,PI*.5),Vector3(-.29+j*.081,0,0))
+            cube(n,Vector3(.65,.12,.12),dark,Vector3(0,-.47,0))
+        25: # paired storm tread boots with wide weighted soles and fin geometry
+            for side in [-1,1]:
+                cube(n,Vector3(.36,.16,.65),dark,Vector3(side*.28,-.35,.08))
+                cube(n,Vector3(.31,.62,.26),steel,Vector3(side*.28,.02,-.09),Vector3(.10,0,side*.06))
+                for j in range(4):cube(n,Vector3(.31,.045,.075),neon,Vector3(side*.28,-.23,-.15+j*.15))
+                tube(n,.11,.16,.34,gold,Vector3(side*.28,.35,-.11))
+        26: # organic balm capsule with branching leaves in the glass chamber
+            tube(n,.32,.32,.90,dark,Vector3.ZERO)
+            tube(n,.23,.23,.67,neon,Vector3(0,0,.10))
+            for y in [-.45,.45]:tube(n,.35,.35,.12,steel,Vector3(0,y,0))
+            for j in range(4):
+                var leaf=PrismMesh.new();leaf.size=Vector3(.22,.32,.08)
+                put(n,leaf,gold,Vector3((-.15 if j%2==0 else .15),-.24+j*.16,.27),Vector3(0,0,.5 if j%2==0 else -.5))
+        27: # long rectangular high-voltage carrier; distinct double coil cage
+            for side in [-1,1]:
+                tube(n,.17,.17,.83,neon,Vector3(side*.22,0,0))
+                for j in range(4):torus(n,.20,.032,steel,Vector3.ZERO,Vector3(side*.22,-.3+j*.20,0))
+            cube(n,Vector3(.77,.12,.43),dark,Vector3(0,.48,0))
+            cube(n,Vector3(.77,.12,.43),dark,Vector3(0,-.48,0))
+            cube(n,Vector3(.77,.12,.12),gold,Vector3(0,.59,0))
+        28: # six-sided old-world lantern with carved crown
+            tube(n,.34,.47,.17,gold,Vector3(0,-.40,0))
+            tube(n,.30,.39,.58,neon,Vector3(0,0,0))
+            for j in range(6):
+                var a=j*TAU/6
+                cube(n,Vector3(.069,.63,.069),dark,Vector3(cos(a)*.35,0,sin(a)*.35))
+            tube(n,.12,.43,.21,gold,Vector3(0,.40,0))
+            torus(n,.21,.035,steel,Vector3(PI*.5,0,0),Vector3(0,.64,0))
+        29: # flared acoustic horn on a curved pedestal
+            tube(n,.12,.21,.54,steel,Vector3(0,-.25,0),Vector3(0,0,.4))
+            tube(n,.17,.48,.65,gold,Vector3(.0,.24,.11),Vector3(PI*.5,0,0))
+            torus(n,.49,.06,neon,Vector3(PI*.5,0,0),Vector3(0,.24,.44))
+            sphere(n,.12,dark,Vector3(0,.24,.46))
+            cube(n,Vector3(.64,.12,.35),dark,Vector3(0,-.51,0))
+        30: # governor gear with radial teeth and offset crank
+            tube(n,.49,.49,.20,steel,Vector3.ZERO,Vector3(PI*.5,0,0))
+            for j in range(12):
+                var a=j*TAU/12
+                cube(n,Vector3(.12,.15,.24),gold,Vector3(cos(a)*.5,sin(a)*.5,0),Vector3(0,0,a))
+            torus(n,.32,.06,neon,Vector3(PI*.5,0,0),Vector3(0,0,.15))
+            cube(n,Vector3(.55,.11,.10),dark,Vector3(.20,.20,.25),Vector3(0,0,.43))
+        31: # articulated cargo frame with six jaw ends
+            cube(n,Vector3(.42,.12,.38),steel,Vector3(0,.45,0))
+            for side in [-1,1]:
+                cube(n,Vector3(.18,.73,.18),gold,Vector3(side*.50,0,0),Vector3(0,0,side*.32))
+                cube(n,Vector3(.32,.13,.25),dark,Vector3(side*.36,-.39,0),Vector3(0,0,-side*.33))
+                for j in range(3):cube(n,Vector3(.16,.055,.08),neon,Vector3(side*.38,-.33,-.10+j*.10))
+            torus(n,.24,.055,neon,Vector3(PI*.5,0,0),Vector3(0,.39,.11))
+        32: # compact elastic sole pads with mineral studs (not boot silhouettes)
+            for side in [-1,1]:
+                cube(n,Vector3(.39,.22,.77),dark,Vector3(side*.26,0,0),Vector3(0,side*.12,0))
+                for j in range(5):
+                    sphere(n,.085,neon,Vector3(side*.26,.15,-.31+j*.15),Vector3(1,.52,1))
+                    cube(n,Vector3(.31,.06,.08),steel,Vector3(side*.26,-.14,-.29+j*.15))
+        33: # double-needle seam compass with asymmetric triangular housing
+            var shell=PrismMesh.new();shell.size=Vector3(1.0,.91,.23);put(n,shell,dark,Vector3.ZERO)
+            torus(n,.43,.06,gold,Vector3(PI*.5,0,0),Vector3(0,-.03,.18))
+            for side in [-1,1]:
+                var needle=PrismMesh.new();needle.size=Vector3(.12,.58,.065)
+                put(n,needle,neon if side==1 else steel,Vector3(0,0,.23),Vector3(0,0,side*.63))
+        34: # shield-shaped companion crest with paired alliance insignia
+            var shield=PrismMesh.new();shield.size=Vector3(.94,1.02,.24)
+            put(n,shield,steel,Vector3.ZERO,Vector3(0,0,PI))
+            for side in [-1,1]:
+                torus(n,.24,.047,neon,Vector3(PI*.5,0,0),Vector3(side*.20,.01,.20))
+                cube(n,Vector3(.12,.45,.09),gold,Vector3(side*.24,.12,.13),Vector3(0,0,side*.48))
+            sphere(n,.10,gold,Vector3(0,-.24,.23))
+        35: # nine-segment bronze accord, a crown around a luminous world
+            sphere(n,.25,neon,Vector3.ZERO,Vector3(1,.84,1))
+            torus(n,.50,.06,gold,Vector3(PI*.5,0,0))
+            for j in range(9):
+                var a=j*TAU/9
+                var rune=PrismMesh.new();rune.size=Vector3(.15,.29,.16)
+                put(n,rune,dark if j%2==0 else steel,Vector3(cos(a)*.55,sin(a)*.55,.02),Vector3(0,0,a-PI*.5))
+                sphere(n,.051,neon,Vector3(cos(a)*.49,sin(a)*.49,.17))
 static func create(parent:Node,i:int)->Dictionary:
     var vp:=SubViewport.new();vp.size=Vector2i(320,260);vp.own_world_3d=true;vp.transparent_bg=true;vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
     parent.add_child(vp)

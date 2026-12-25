@@ -30,6 +30,9 @@ var shear_glare:MeshInstance3D
 var nova_glare:MeshInstance3D
 var charge_arcs:Array[MeshInstance3D]=[]
 var shear_ribbons:Array[MeshInstance3D]=[]
+var shear_filaments:Array[MeshInstance3D]=[]
+var shear_filament_mats:Array[ShaderMaterial]=[]
+var shear_packets:Array[MeshInstance3D]=[]
 var shear_ribbon_mats:Array[ShaderMaterial]=[]
 var shear_focus:MeshInstance3D
 var shear_contact:MeshInstance3D
@@ -188,6 +191,20 @@ func _beam_mesh(parent:Node3D,r:float,mat:Material)->MeshInstance3D:
     mi.mesh=c;mi.material_override=mat;mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     parent.add_child(mi);return mi
 
+func _filament_mesh(offset:float)->ArrayMesh:
+    # One normalized helix with 64 segments. All vertices are authored once;
+    # no mesh allocation or separate damage rays during actual beam sustain.
+    var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for i in range(65):
+        var t=float(i)/64.0;var a=t*TAU*4.0+offset
+        for side in [-1.0,1.0]:
+            var radial=.115+side*.015
+            st.set_uv(Vector2((side+1.0)*.5,t))
+            st.add_vertex(Vector3(cos(a)*radial,t-.5,sin(a)*radial))
+    for i in range(64):
+        for idx in [i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2]:st.add_index(idx)
+    st.generate_normals();return st.commit()
+
 func _setup_shear()->void:
     shear_root=Node3D.new();shear_root.name="ShearBeamPool";add_child(shear_root)
     shear_core=_beam_mesh(shear_root,.022,material(Color(1,.96,.82)))
@@ -203,6 +220,14 @@ func _setup_shear()->void:
         var mat=ShaderMaterial.new();mat.shader=load("res://assets/shaders/shear_ribbon.gdshader")
         ribbon.material_override=mat;ribbon.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         shear_root.add_child(ribbon);shear_ribbons.append(ribbon);shear_ribbon_mats.append(mat)
+    for i in range(2):
+        var filament=MeshInstance3D.new();filament.name="HelixFilament"+str(i);filament.mesh=_filament_mesh(i*PI);filament.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        var fm=ShaderMaterial.new();fm.shader=preload("res://assets/shaders/shear_filament.gdshader")
+        fm.set_shader_parameter("filament_tint",Color(1.,.54,.13,.72) if i==0 else Color(1.,.19,.03,.60))
+        filament.material_override=fm;shear_root.add_child(filament);shear_filaments.append(filament);shear_filament_mats.append(fm)
+    for i in range(6):
+        var packet=ring(shear_root,.092,.012,material(Color(1,.61,.18),.53))
+        packet.name="TravelingCharge"+str(i);shear_packets.append(packet)
     shear_muzzle=Node3D.new();shear_root.add_child(shear_muzzle)
     shear_muzzle_glare=_glare_quad(shear_muzzle,.32,Color(1,.29,.055),.66)
     shear_focus=ball(shear_muzzle,.034,material(Color(1,.86,.55)))
@@ -245,6 +270,18 @@ func update_shear(origin:Vector3,finish:Vector3,hit:bool,normal:Vector3,heat:flo
         shear_ribbon_mats[i].set_shader_parameter("heat",shear_live_heat)
         shear_ribbon_mats[i].set_shader_parameter("length_m",d.length())
         shear_ribbon_mats[i].set_shader_parameter("reduced",1.0 if low_flash else 0.0)
+    var travel=fmod(phase*.80,1.0)
+    for i in range(shear_filaments.size()):
+        var filament=shear_filaments[i]
+        filament.global_transform=Transform3D(Basis(x*width,y*d.length(),z*width),(origin+finish)*.5)
+        filament.visible=not low_flash
+        shear_filament_mats[i].set_shader_parameter("heat",shear_live_heat)
+        shear_filament_mats[i].set_shader_parameter("travel",phase*1.5+i*.5)
+    for i in range(shear_packets.size()):
+        var packet=shear_packets[i];var f=fposmod(travel+float(i)/float(shear_packets.size()),1.0)
+        var size0=(.72+.48*shear_live_heat)*(0.7+0.3*sin(f*PI))
+        packet.global_transform=Transform3D(Basis(x*size0,y,z*size0),origin+d*f)
+        packet.visible=not low_flash and d.length()>2.0 and f>.03 and f<.97
     shear_muzzle.global_position=origin
     shear_muzzle.look_at(finish,Vector3.UP if absf(y.dot(Vector3.UP))<.96 else Vector3.RIGHT)
     shear_muzzle_glare.visible=not low_flash

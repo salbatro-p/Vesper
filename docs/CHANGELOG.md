@@ -17,3 +17,6 @@
 
 ## P17 — Nine necessary worlds
 - Added three actual parallel realms with distinct mechanisms, guardians, earned truths and persistence. Native route 48/48, ledger 15/15, geometry 9/9. Historical 59/63; four outdated contracts retained. No AAA acceptance or APK. See P17_VALIDATION.md.
+
+## P18 — Earned relic economy
+- Expanded to 36 actual artifacts, 12 categories and 12 functional record-dependent upgrades. UI/economy 104/104, equipment 13/13 after real active companion damage fix. Full historical 58/63 (five outdated contracts retained); five affected routes rechecked. No AAA acceptance or APK. See P18_VALIDATION.md.

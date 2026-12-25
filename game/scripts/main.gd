@@ -511,6 +511,7 @@ func _sync_vault()->void:
     hud.vault_tier=vault.unlock_level()
     hud.vault_mastery=vault.mastery()
     hud.vault_owned=vault.owned.duplicate()
+    hud.vault_rewarded=vault.rewarded.duplicate()
 
 func _collect_frontier_shards()->void:
     if not is_instance_valid(world.frontiers):return
@@ -635,6 +636,24 @@ func _sync_frontiers()->void:
     hud.frontier_truth_texts=f.realms.TESTIMONIES
     hud.frontier_concord=f.profile.concord
     hud.frontier_southline=f.profile.southline_rewards.duplicate()
+    hud.expedition_instrument=""
+    if f.active and not f.realms.active:
+        var best=INF;var point=Vector3.ZERO;var title=""
+        if player.upgrades.get("archive_lantern",false):
+            for d in preload("res://scripts/frontier_map.gd").SOUTHLINE_POIS:
+                if f.profile.southline_rewards.has(d.id):continue
+                var at=preload("res://scripts/frontier_map.gd").world_point(d.x,d.z);var dist=player.position.distance_to(at)
+                if dist<best:best=dist;point=at;title="RECORD / "+d.name
+        if player.upgrades.get("seam_compass",false):
+            var chronology=preload("res://scripts/chronology_data.gd")
+            for d in chronology.ALL_REALMS:
+                if f.profile.realm_rewards.has(d.id) or not chronology.eligible(d,f.profile.anomalies,f.profile.realm_rewards,f.profile.southline_rewards,f.profile.concord):continue
+                var at=chronology.gate_pos(d);var dist=player.position.distance_to(at)
+                if dist<best:best=dist;point=at;title="SEAM / "+d.name
+        if not title.is_empty():
+            var local=player.to_local(point)
+            var bearing="AHEAD" if absf(local.x)<absf(local.z)*.55 and local.z<0 else "BEHIND" if absf(local.x)<absf(local.z)*.55 and local.z>0 else "LEFT" if local.x<0 else "RIGHT"
+            hud.expedition_instrument=title+" / "+bearing+" • %dm"%roundi(best)
     hud.realm_data=f.realms.realm.duplicate() if f.realms.active else {}
     hud.realm_local=player.position-Vector3(2000,0,0) if f.realms.active else Vector3.ZERO
     hud.realm_seals=(f.realms.second_act.done.duplicate() if preload("res://scripts/chronology_data.gd").second(f.realms.realm.id) else f.realms.extension.circuit.duplicate() if f.realms.realm.has("style") else f.realms.seals_found.duplicate()) if f.realms.active else {}

@@ -24,6 +24,7 @@ const Chronology=preload("res://scripts/chronology_data.gd")
 var frontier_realms:Dictionary={}
 var frontier_concord:=""
 var frontier_southline:Dictionary={}
+var expedition_instrument:=""
 var realm_data:Dictionary={}
 var realm_local:=Vector3.ZERO
 var realm_seals:Dictionary={}
@@ -144,6 +145,7 @@ var vault_items:Array=[]
 var vault_credits:=0
 var vault_runs:=0
 var vault_owned:Dictionary={}
+var vault_rewarded:Dictionary={}
 var rush_marks:Array=[false,false,false,false,false]
 var witness_titles:Array=[]
 var witness_lines:Array=[]
@@ -249,12 +251,19 @@ func _vault_card_rect(index:int)->Rect2:
     var margin=34.
     var gap=14.
     var cw=(design_size.x-2*margin-2*gap)/3.
-    return Rect2(margin+index*(cw+gap),159.,cw,design_size.y-260.)
+    return Rect2(margin+index*(cw+gap),203.,cw,design_size.y-304.)
 
 
 func vault_visible()->Array:
     return vault_items.filter(func(item):return int(item.category)==vault_page)
 
+func _vault_sealed(item:Dictionary)->bool:
+    var needed=String(item.get("requires",""))
+    return vault_tier<int(item.runs) or (not needed.is_empty() and not vault_rewarded.has(needed))
+func _vault_requirement(item:Dictionary)->String:
+    var needed=String(item.get("requires",""))
+    if not needed.is_empty() and not vault_rewarded.has(needed):return needed.replace(":", " / ").replace("_"," ").to_upper()
+    return "MASTERY %d"%int(item.runs)
 func _vault_category(i:int)->void:
     vault_page=i
     show_state("vault")
@@ -342,19 +351,19 @@ func show_state(next:String)->void:
         _button("RETURN TO TITLE",Vector2(w*.5-190,h*.68+124),Vector2(380,48),func():menu_requested.emit())
     elif next=="vault":
         var items=vault_visible()
-        # Stable first three native purchase buttons; all 24 gear pieces are
-        # accessible through eight real category tabs and live viewport art.
+        # Stable first three native purchase buttons; all gear pieces share
+        # twelve category tabs and live viewport art.
         for i in range(items.size()):
             var item=items[i];var id:String=item.id;var rect=_vault_card_rect(i)
-            var owned:bool=bool(vault_owned.get(id,false));var sealed=vault_tier<int(item.runs)
-            var label="INSTALLED" if owned else ("MASTERY %d REQUIRED"%int(item.runs) if sealed else ("NEED %d MORE"%(int(item.cost)-vault_credits) if vault_credits<int(item.cost) else "INSTALL  /  %d SHARDS"%int(item.cost)))
+            var owned:bool=bool(vault_owned.get(id,false));var sealed=_vault_sealed(item)
+            var label="INSTALLED" if owned else ("RECORD REQUIRED" if sealed and not String(item.get("requires","")).is_empty() else "MASTERY %d REQUIRED"%int(item.runs) if sealed else ("NEED %d MORE"%(int(item.cost)-vault_credits) if vault_credits<int(item.cost) else "INSTALL  /  %d SHARDS"%int(item.cost)))
             var b=_button(label,Vector2(rect.position.x+16,rect.end.y-60),Vector2(rect.size.x-32,44),func():purchase_requested.emit(id),not owned and not sealed and vault_credits>=int(item.cost))
             b.disabled=owned or sealed or vault_credits<int(item.cost)
             b.add_theme_font_size_override("font_size",21)
             b.icon=null;b.alignment=HORIZONTAL_ALIGNMENT_CENTER
-        var tabw=(w-68.)/VaultCatalog.CATEGORIES.size()
+        var tabw=(w-68.)/6.
         for i in range(VaultCatalog.CATEGORIES.size()):
-            var b=_button(VaultCatalog.CATEGORIES[i],Vector2(34+i*tabw,106),Vector2(tabw-7,42),func():_vault_category(i),i==vault_page)
+            var b=_button(VaultCatalog.CATEGORIES[i],Vector2(34+(i%6)*tabw,106+floori(float(i)/6.)*45.),Vector2(tabw-7,40),func():_vault_category(i),i==vault_page)
             b.icon=load("res://assets/ui/"+VaultCatalog.CATEGORIES[i].to_lower()+".svg")
             b.alignment=HORIZONTAL_ALIGNMENT_CENTER;b.add_theme_font_size_override("font_size",18)
             b.add_theme_constant_override("icon_max_width",22);b.add_theme_constant_override("h_separation",5)
@@ -591,6 +600,9 @@ func _draw()->void:
         draw_rect(Rect2(36,116,272,6),Color(.17,.20,.28))
         draw_rect(Rect2(36,116,272*clampf(frontier_hp/frontier_max_hp,0,1),6),MINT.lerp(Color(1,.24,.15),1-frontier_hp/frontier_max_hp))
         _fit(Vector2(36,142),realm_status.split("  •  ",true,1)[1] if not realm_status.is_empty() and "  •  " in realm_status else "RELICS %d/9   ·   TRUTHS %d/9"%[owned,frontier_realms.size()],13,272.,PALE)
+        if not expedition_instrument.is_empty():
+            _panel(Rect2(30,154,305,29),Color(.012,.028,.045,.85),AMBER)
+            _fit(Vector2(40,174),expedition_instrument,12,286.,AMBER,true)
         var companion="RETURN THROUGH THE SEAM" if frontier_mode and not realm_name.is_empty() else "SCOUT ACTIVE" if frontier_scout else "WARDEN ACTIVE" if frontier_warden else "SIGNAL RESTORED" if frontier_complete else "%d/%d DISCOVERED"%[frontier_discovered.size(),FrontierMap.POIS.size()]
         _label(Vector2(36,157),companion,11,zone_color)
         if not frontier_danger.is_empty():
@@ -739,7 +751,7 @@ func _draw()->void:
 
 func _vault_stage(rect:Rect2,col:Color)->void:
     # Intentional technical exhibit: actual product in lit 3D viewport.
-    var inner=Rect2(rect.position+Vector2(16,65),Vector2(rect.size.x-32,174))
+    var inner=Rect2(rect.position+Vector2(16,63),Vector2(rect.size.x-32,143))
     draw_rect(inner,Color(.013,.024,.042,.98))
     var c=inner.get_center()
     for j in range(4):
@@ -747,11 +759,11 @@ func _vault_stage(rect:Rect2,col:Color)->void:
         var pts=PackedVector2Array([c+Vector2(-91*ratio,67*ratio),c+Vector2(0,83*ratio),c+Vector2(91*ratio,67*ratio),c+Vector2(0,51*ratio),c+Vector2(-91*ratio,67*ratio)])
         draw_polyline(pts,Color(col.r,col.g,col.b,.11),1,true)
     # etched radial arcs and fine detailing, no misleading live graphic
-    draw_arc(c,72,0,TAU,64,Color(col.r,col.g,col.b,.24),1.2,true)
-    draw_arc(c,81,0,PI*1.2,48,Color(col.r,col.g,col.b,.32),1.8,true)
+    draw_arc(c,61,0,TAU,64,Color(col.r,col.g,col.b,.24),1.2,true)
+    draw_arc(c,68,0,PI*1.2,48,Color(col.r,col.g,col.b,.32),1.8,true)
     for j in range(8):
         var dir=Vector2.from_angle(j*TAU/8.)
-        draw_line(c+dir*76,c+dir*82,Color(col.r,col.g,col.b,.5),1.5,true)
+        draw_line(c+dir*63,c+dir*69,Color(col.r,col.g,col.b,.5),1.5,true)
     draw_line(inner.position+Vector2(0,4),inner.position+Vector2(28,4),col,2,true)
     draw_line(inner.end-Vector2(28,4),inner.end-Vector2(0,4),col,2,true)
 func _draw_vault(w:float,h:float)->void:
@@ -770,19 +782,19 @@ func _draw_vault(w:float,h:float)->void:
     var items=vault_visible()
     for i in range(items.size()):
         var item=items[i];var rect=_vault_card_rect(i);var x=rect.position.x;var y=rect.position.y
-        var col=VaultPreview.palette(int(item.design));var owned=bool(vault_owned.get(item.id,false));var sealed=vault_tier<int(item.runs)
+        var col=VaultPreview.palette(int(item.design));var owned=bool(vault_owned.get(item.id,false));var sealed=_vault_sealed(item)
         _panel(rect,Color(.022,.044,.063,.98),teal if owned else Color(col.r,col.g,col.b,.57))
         draw_rect(Rect2(x+13,y+14,3,39),col)
         _fit(Vector2(x+25,y+31),str(item.name),27,rect.size.x-45,PALE,true)
-        _label(Vector2(x+25,y+51),("INSTALLED  •  PERMANENT" if owned else "DISCOVER AT MASTERY %d"%int(item.runs) if sealed else "AVAILABLE  •  PERMANENT"),12,teal if owned else bronze if sealed else MUTED)
+        _label(Vector2(x+25,y+51),("INSTALLED  •  PERMANENT" if owned else "SEALED • "+_vault_requirement(item) if sealed else "AVAILABLE  •  PERMANENT"),12,teal if owned else bronze if sealed else MUTED)
         _vault_stage(rect,col)
-        var p=rect.position+Vector2(rect.size.x*.5,152.)
+        var p=rect.position+Vector2(rect.size.x*.5,133.)
         if i<vault_preview_instances.size():
-            draw_texture_rect(vault_preview_instances[i].texture,Rect2(p-Vector2(124,83),Vector2(248,166)),false,Color(.76,.79,.82,.95) if sealed else Color.WHITE)
+            draw_texture_rect(vault_preview_instances[i].texture,Rect2(p-Vector2(110,71),Vector2(220,142)),false,Color(.76,.79,.82,.95) if sealed else Color.WHITE)
         else:_icon(p,int(item.design)%6,43,col)
-        _fit(Vector2(x+16,y+255),str(item.effect),22,rect.size.x-32,col,true)
-        _paragraph(str(item.detail),Vector2(x+16,y+282),rect.size.x-32,16,PALE)
-        _paragraph(str(item.clue),Vector2(x+16,y+348),rect.size.x-32,12,MUTED)
+        _fit(Vector2(x+16,y+222),str(item.effect),22,rect.size.x-32,col,true)
+        _paragraph(str(item.detail),Vector2(x+16,y+244),rect.size.x-32,15,PALE)
+        _paragraph(str(item.clue),Vector2(x+16,y+299),rect.size.x-32,12,MUTED)
         draw_line(Vector2(x+16,rect.end.y-95),Vector2(rect.end.x-16,rect.end.y-95),Color(.23,.38,.44,.72),1,true)
         _label(Vector2(x+16,rect.end.y-72),"INSTALLED" if owned else "%d SHARDS"%int(item.cost),16,teal if owned else bronze)
         var state0="ACTIVE" if owned else "SEALED" if sealed else "AFFORDABLE" if vault_credits>=int(item.cost) else "INSUFFICIENT"
@@ -790,10 +802,10 @@ func _draw_vault(w:float,h:float)->void:
         _label(Vector2(rect.end.x-16-txtwidth,rect.end.y-72),state0,12,teal if owned else MUTED)
     var upcoming:Dictionary={}
     for item in vault_items:
-        if not vault_owned.get(item.id,false) and int(item.runs)>vault_tier:
+        if not vault_owned.get(item.id,false) and _vault_sealed(item):
             if upcoming.is_empty() or int(item.runs)<int(upcoming.runs):upcoming=item
     _label(Vector2(34,h-68),VaultCatalog.CATEGORY_NOTES[vault_page],13,teal)
-    _fit(Vector2(34,h-43),action_notice if vault_notice_time>0 else "NEXT SIGNAL  /  "+str(upcoming.name)+" • MASTERY "+str(upcoming.runs) if not upcoming.is_empty() else "ALL TIERS OPEN — EVERY INSTALL HAS A REAL EFFECT",18,w-320,PALE,true)
+    _fit(Vector2(34,h-43),action_notice if vault_notice_time>0 else "NEXT SIGNAL  /  "+str(upcoming.name)+" • "+_vault_requirement(upcoming) if not upcoming.is_empty() else "ALL TIERS OPEN — EVERY INSTALL HAS A REAL EFFECT",18,w-320,PALE,true)
     _label(Vector2(34,h-22),"EARN SHARDS FROM WORLD TRUTHS, FIELDWORK, RELICS OR TRIALS. NO REAL MONEY.",11,MUTED)
 func _realm_mark(c:Vector2,id:String,radius:float,tint:Color)->void:
     draw_arc(c,radius,0,TAU,36,Color(tint.r,tint.g,tint.b,.55),1.6,true)

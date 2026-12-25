@@ -172,7 +172,7 @@ func interact()->bool:
   if not defeated.has(i):r.information.emit("DEFEAT THIS KEEPER FIRST");return true
  elif r.realm.mechanic=="relay":
   if i!=done.size() or (i>0 and charge<=0.):r.information.emit("START AT THE GENERATOR / FOLLOW THE LIVE CIRCUIT");return true
-  charge=55.0
+  charge=75.0 if r.player.upgrades.get("live_carrier",false) else 55.0
  done[i]=true;r.information.emit("MECHANISM RESTORED  %d / %d"%[done.size(),nodes.size()])
  return true
 func tick(dt:float,pos:Vector3)->void:

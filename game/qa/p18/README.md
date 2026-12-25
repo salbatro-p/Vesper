@@ -1,0 +1,10 @@
+# P18 candidate validation
+Use a new isolated XDG data/config/cache for every execution.
+Native economy gate: 104/104, real clicks, 36 distinct native preview shapes, 12 categories, requirements, purchase, persistence, three resolutions, text clearance, actual health/recovery effects and native pooled beam state. Native equipment gate: 9/9, controlled motor/real ray and realm fixtures; not a blind campaign. Logs include earlier measuring/formatting error and correction.
+Import on existing cache with corrected isolated XDG cache: no errors. Full fresh import and comprehensive historical regression still needed before commit. Offline gallery render approximates original native materials and does not establish native graphical quality.
+
+## Offline gallery verdict
+All 12 new native models successfully exported and rendered (Blender CPU, not Godot raster). Distinguishable silhouette families and material accents, but simplistic surfaces and small, overly uniform staging still resemble a prototype. Next art pass: add authored bevels, engraved/segmented details, distinct materials, more expressive per-artifact framing and lighting; verify close-up against the source meshes. Do not treat this as AAA acceptance.
+
+## Final integration review
+The original full regression run: 58/63; five historical assertions still expect P08 150 sectors, P10 old LOD/families, P10B old 18 site identities, P12A 24 items/8 tabs/6 worlds, and Echo Forge old 24/8 count. No old test changed. Actual final P16 culture 40/40, P17 geometry 9/9, ledger 15/15, three-new-world route 48/48 and P18 economy 104/104. Review found a real bug missed by spawn-only fixture: the active Scout's damage was reset each director tick, and active Warden did not react immediately to the crest. Corrected both and repeated live director checking: 13/13 effects, including sustained scout bonus and both active companions updating after equipment change. Five affected historical companion/combat/movement tests rerun 5/5 clean. No phone raster or shipping claim.

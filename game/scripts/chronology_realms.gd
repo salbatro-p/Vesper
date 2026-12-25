@@ -180,7 +180,7 @@ func _physics_process(dt:float)->void:
   g.prev=z
 func _visible(point:Vector3,body:Node3D=null)->bool:
  var vec=point-player.camera.global_position
- if vec.length()>4.1 or vec.length()<.01 or (-player.camera.global_basis.z).dot(vec.normalized())<.50:return false
+ if vec.length()>(5.125 if player.upgrades.get("rite_link",false) else 4.1) or vec.length()<.01 or (-player.camera.global_basis.z).dot(vec.normalized())<.50:return false
  var exclude:Array[RID]=[player.get_rid()]
  if is_instance_valid(body) and body is CollisionObject3D:exclude.append(body.get_rid())
  return world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(player.camera.global_position,point,1,exclude)).is_empty()
@@ -518,7 +518,7 @@ func _tick_realm(dt:float)->void:
   if Data.second(realm.id):second_act.tick(dt,pos)
   else:extension.tick(dt,pos);population.tick(dt)
   frontier.recovery=maxf(0,frontier.recovery-dt)
-  if frontier.recovery<=0:frontier.hp=minf(frontier.max_hp,frontier.hp+3.0*dt*(1.25 if frontier.profile.realm_rewards.has("tide") else 1.0))
+  if frontier.recovery<=0:frontier.hp=minf(frontier.max_hp,frontier.hp+3.0*dt*(1.25 if frontier.profile.realm_rewards.has("tide") else 1.0)*(1.2 if player.upgrades.get("field_balm",false) else 1.0))
   var extent=Data.extent(realm.id)
   if frontier.hp<=0 or pos.y< -5.5 or absf(pos.x)>extent.x+4.0 or pos.z>extent.y+5.0 or pos.z< -8.0:
    defeats+=1;_leave(false);return
@@ -544,7 +544,7 @@ func _tick_realm(dt:float)->void:
  if danger and pos.y<Land.height(realm.id,pos.x,pos.z)+2.0 and hazard_cd<=0:
   hazard_cd=.9;hazard_hits+=1;frontier.take_damage(10.0 if realm.id=="verdant" else 13.0,"CHRONOLOGY HAZARD")
  frontier.recovery=maxf(0,frontier.recovery-dt)
- if frontier.recovery<=0:frontier.hp=minf(frontier.max_hp,frontier.hp+3.0*dt*(1.25 if frontier.profile.realm_rewards.has("tide") else 1.0))
+ if frontier.recovery<=0:frontier.hp=minf(frontier.max_hp,frontier.hp+3.0*dt*(1.25 if frontier.profile.realm_rewards.has("tide") else 1.0)*(1.2 if player.upgrades.get("field_balm",false) else 1.0))
  status_text="%s  •  %d/%d SEALS  •  %s"%[realm.name,seals_found.size(),seals.size(),"RECLAIMED" if claimed else "GUARDIAN DOWN" if guardian_down else "GUARDIAN ACTIVE"]
  frontier.danger_label="MOVE / TEMPORAL HAZARD" if danger else ""
  if frontier.hp<=0 or pos.y< -4.0 or absf(pos.x)>36.0 or pos.z>66.0 or pos.z< -8.0:

@@ -398,7 +398,7 @@ func _physics_process(dt:float)->void:
         hazard_time+=dt;_update_hazards(dt)
         max_hp=(150.0 if player.upgrades.get("reserve",false) else 120.0)+(20.0 if profile.owned("veil_hunter") else 0.0)+(35.0 if profile.owned("crown_titan") else 0.0)+(25.0 if profile.expedition_complete else 0.0)+(15.0 if profile.anomalies.has("hollow_cairn") else 0.0)+(20.0 if profile.realm_rewards.has("verdant") else 0.0)+(10.0 if profile.concord=="reunite" else 0.0)+(15.0 if profile.southline_rewards.has("rain_archive") else 0.0)+(15.0 if profile.realm_rewards.has("silva") else 0.0)
         recovery=maxf(0,recovery-dt)
-        if recovery<=0:hp=minf(max_hp,hp+dt*(7.0 if player.upgrades.get("medic",false) else 4.0)*(1.35 if profile.owned("veil_watcher") else 1.0)*(1.25 if profile.anomalies.has("moon_archive") else 1.0)*(1.25 if profile.realm_rewards.has("tide") else 1.0)*(1.15 if profile.southline_rewards.has("iron_cistern") else 1.0)*(1.15 if profile.realm_rewards.has("stormworks") else 1.0))
+        if recovery<=0:hp=minf(max_hp,hp+dt*(7.0 if player.upgrades.get("medic",false) else 4.0)*(1.35 if profile.owned("veil_watcher") else 1.0)*(1.25 if profile.anomalies.has("moon_archive") else 1.0)*(1.25 if profile.realm_rewards.has("tide") else 1.0)*(1.15 if profile.southline_rewards.has("iron_cistern") else 1.0)*(1.15 if profile.realm_rewards.has("stormworks") else 1.0)*(1.20 if player.upgrades.get("field_balm",false) else 1.0))
         if hp<=0:
             _respawn()
     elif active and p.x<56:
@@ -429,6 +429,7 @@ func take_damage(amount:float,kind:String)->void:
     if profile.realm_rewards.has("astral") and kind in ["ION SURGE","TOXIC SPORES","CINDER FISSURE","CHRONOLOGY HAZARD","TIDE CURRENT","SUN MIRAGE","ASTRAL WIND"]:dealt*=.85
     if player.upgrades.get("weather_mesh",false) and kind in ["ION SURGE","TOXIC SPORES","CINDER FISSURE","CHRONOLOGY HAZARD","TIDE CURRENT","SUN MIRAGE","ASTRAL WIND"]:dealt*=.75
     if profile.southline_rewards.has("sun_vault") and kind in ["ION SURGE","TOXIC SPORES","CINDER FISSURE","SALT FLASH","RAIN SURGE","THERMAL WAKE"]:dealt*=.85
+    if player.upgrades.get("oath_aegis",false) and kind in ["SALT FLASH","RAIN SURGE","THERMAL WAKE","SECOND ACT WEATHER"]:dealt*=.88
     hp=maxf(0,hp-dealt);recovery=(2.0 if player.upgrades.get("medic",false) else 3.0)*(.65 if profile.owned("lab_remnant") else 1.0)
     damaged.emit(dealt,kind)
 func _respawn()->void:
@@ -436,7 +437,7 @@ func _respawn()->void:
     player.release(false);player.grapple_on=false;player.position=Vector3(66,1.5,80);player.velocity=Vector3.ZERO
     hp=max_hp;recovery=0;spawn_falls+=1;damaged.emit(0,"RETURNED TO EAST GATE")
 func recovery_point()->Vector3:
-    spawn_falls+=1;take_damage(18,"FALL");return last_safe
+    spawn_falls+=1;take_damage(9 if player.upgrades.get("lifeline_spool",false) else 18,"FALL");return last_safe
 func _enter()->void:
     active=true
     var env=world.world_environment.environment

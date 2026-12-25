@@ -222,7 +222,7 @@ func tether()->void:
     held=target
     held.set_meta("held",true)
     held.sleeping=false
-    hold_distance=clampf(camera.global_position.distance_to(held.global_position),2.7,12.5 if upgrades.get("reach",false) else 9.5)
+    hold_distance=clampf(camera.global_position.distance_to(held.global_position),2.7,(12.5 if upgrades.get("reach",false) else 9.5)+(2.0 if upgrades.get("cargo_harness",false) else 0.0))
     var ext:Vector3=held.get_meta("extent",Vector3.ONE*.5)
     hold_distance=maxf(hold_distance,ext.length()+1.25)
     ability_used.emit("TETHER")
@@ -383,9 +383,10 @@ func _physics_process(delta:float)->void:
     var direction=(transform.basis*Vector3(axis.x,0,-axis.y)).normalized()
     # Preserve analog magnitude, smooth acceleration, no unnecessary forced mission route.
     var speed=(5.4 if not Input.is_action_pressed("sprint") else 8.1)*(1.16 if upgrades.get("stride",false) else 1.0)
-    var accel=3.8 if grapple_on else 23.0
-    velocity.x=move_toward(velocity.x,direction.x*axis.length()*speed+realm_flow.x,delta*accel)
-    velocity.z=move_toward(velocity.z,direction.z*axis.length()*speed+realm_flow.y,delta*accel)
+    var accel=3.8 if grapple_on else 29.0 if upgrades.get("anchor_sole",false) else 23.0
+    var environmental_flow=realm_flow*(.65 if upgrades.get("storm_boots",false) else 1.0)
+    velocity.x=move_toward(velocity.x,direction.x*axis.length()*speed+environmental_flow.x,delta*accel)
+    velocity.z=move_toward(velocity.z,direction.z*axis.length()*speed+environmental_flow.y,delta*accel)
     if not is_on_floor():
         velocity.y-=9.8*delta
         if upgrades.get("airbrake",false) and not grapple_on:velocity.y=maxf(velocity.y,-5.0)
@@ -396,7 +397,7 @@ func _physics_process(delta:float)->void:
         if d.length()<2.2:grapple_on=false
         else:
             var tension=maxf(0.0,d.length()-hook_length)
-            velocity+=d.normalized()*delta*((26.0 if hook_reel else 0.0)+minf(52.0,tension*15.0))
+            velocity+=d.normalized()*delta*((26.0 if hook_reel else 0.0)+minf(52.0,tension*15.0))*(1.15 if upgrades.get("hook_governor",false) else 1.0)
             var radial=velocity.dot(d.normalized())
             if radial<0 and tension>1.0:velocity-=d.normalized()*radial*.65
             velocity=velocity.limit_length(29.0 if upgrades.get("coil",false) else 24.0)
@@ -447,7 +448,7 @@ func _physics_process(delta:float)->void:
             var spring=(desired-held.global_position)*20.0-held.linear_velocity*8.0
             held.apply_central_force(spring.limit_length(90)*held.mass)
             held.apply_torque((-held.angular_velocity*(3.52 if upgrades.get("mass_coil",false) else 2.2)).limit_length(25)*held.mass)
-            if held.global_position.distance_to(global_position)>(35 if upgrades.get("reach",false) else 25):release(false)
+            if held.global_position.distance_to(global_position)>((35 if upgrades.get("reach",false) else 25)+(5 if upgrades.get("cargo_harness",false) else 0)):release(false)
             else:_draw_tether_line(held.global_position)
     elif is_instance_valid(held_actor):
         if held_actor.dead:held_actor=null

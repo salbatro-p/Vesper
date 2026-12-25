@@ -144,7 +144,7 @@ func _physics_process(dt:float)->void:
   if at.is_finite():
    scout=_spawn(Enc.DEFS[0],at,"ally");scout.hp=maxf(1,scout_hp);scout._label()
  elif not frontier.profile.scout_active:_dismiss_scout()
- if is_instance_valid(scout):scout.attack_damage=24.0 if frontier.profile.owned("root_oracle") else 16.0
+ if is_instance_valid(scout):scout.attack_damage=(24.0 if frontier.profile.owned("root_oracle") else 16.0)*(1.15 if player.upgrades.get("warden_crest",false) else 1.0)
  if is_instance_valid(scout) and (_flat(pp,scout.position)>48 or not frontier.chunk_roots.has(Map.tile_at(scout.position))):_dismiss_scout()
  if frontier.profile.warden_active and not is_instance_valid(warden) and resources.has("frontier-detail-minotaur-creature"):
   var def=Enc.get_def("veil_hunter")
@@ -152,6 +152,7 @@ func _physics_process(dt:float)->void:
   if at.is_finite():
    warden=_spawn(def,at,"ally");warden.hp=maxf(1.0,warden_hp);warden._label()
  elif not frontier.profile.warden_active:_dismiss_warden()
+ if is_instance_valid(warden):warden.attack_damage=31.0*(1.15 if player.upgrades.get("warden_crest",false) else 1.0)
  if is_instance_valid(warden) and (_flat(pp,warden.position)>48 or not frontier.chunk_roots.has(Map.tile_at(warden.position))):_dismiss_warden()
 func _spawn_point(home:Vector3,d:Dictionary)->Vector3:
  for off in [Vector2.ZERO,Vector2(2,0),Vector2(-2,0),Vector2(0,2),Vector2(0,-2),Vector2(4,3),Vector2(-4,-3)]:
@@ -184,6 +185,7 @@ func _spawn(d:Dictionary,pos:Vector3,side:String)->CharacterBody3D:
  if side=="ally":
   if d.id=="veil_hunter":a.max_hp=205.0;a.speed=7.4;a.attack_damage=31.0;a.stature=2.6
   else:a.speed=8.5;a.attack_damage=24.0 if frontier.profile.owned("root_oracle") else 16.0
+  if player.upgrades.get("warden_crest",false):a.attack_damage*=1.15
  add_child(a)
  a.defeated.connect(_defeated)
  if side=="hostile":

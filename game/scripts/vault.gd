@@ -1,7 +1,7 @@
 extends RefCounted
 ## All upgrades are earned-only permanent installs; no random rolls or purchases with money.
-const CATEGORIES=["POWER","TRAVERSAL","DEFENCE","DISCOVERY","SUPPORT","RELICS","FIELDWORK","FOCUS"]
-const CATEGORY_NOTES=["FORCE SYSTEMS","MOVEMENT DEVICES","LIFESAVING ARMOUR","FIELD INSTRUMENTS","ALLIANCE SYSTEMS","ARCHIVE TECHNOLOGY","EXPEDITION EQUIPMENT","PRECISION ENGINEERING"]
+const CATEGORIES=["POWER","TRAVERSAL","DEFENCE","DISCOVERY","SUPPORT","RELICS","FIELDWORK","FOCUS","RESCUE","CHRONICLE","ENGINEERING","ALLIANCE"]
+const CATEGORY_NOTES=["FORCE SYSTEMS","MOVEMENT DEVICES","LIFESAVING ARMOUR","FIELD INSTRUMENTS","ALLIANCE SYSTEMS","ARCHIVE TECHNOLOGY","EXPEDITION EQUIPMENT","PRECISION ENGINEERING","SURVIVAL WITHOUT SHORTCUTS","HISTORIC FIELD INSTRUMENTS","MOTION AND PHYSICS","LIVING ACCORD EQUIPMENT"]
 const ITEMS=[
     {"id":"lattice","name":"VORTEX LATTICE","clue":"A ring that remembers the direction of falling.","cost":10,"runs":0,"effect":"21m pull / 6s field","detail":"Expands the gravitational field from 17m to 21m and extends it by 1.5s.","category":0,"design":0},
     {"id":"prism","name":"SOLAR PRISM","clue":"The amber core hums before you touch it.","cost":16,"runs":0,"effect":"Wider & stronger Nova","detail":"The charged blast covers more terrain and deals more damage to modular structures and enemies.","category":0,"design":1},
@@ -26,7 +26,19 @@ const ITEMS=[
     {"id":"airbrake","name":"SKYBRAKE WINGS","clue":"Two folded sails remember the White Meridian.","cost":29,"runs":2,"effect":"Controlled descent ≤5m/s","detail":"Limits ordinary downward falling speed. Hook movement remains unchanged; not immunity to falling.","category":6,"design":20},
     {"id":"phase_battery","name":"PHASE BATTERY","clue":"The two clocks click in opposing directions.","cost":26,"runs":1,"effect":"20% faster power reset","detail":"Accelerates the native cooldown between casts. Heat and charge still require their own timing.","category":7,"design":21},
     {"id":"heat_sink","name":"GLASS RADIATOR","clue":"The quiet glass exiles designed a cold sun.","cost":22,"runs":1,"effect":"35% faster Shear cooling","detail":"Cooling speed increases from 0.40 to 0.54 heat per second whenever Shear is released.","category":7,"design":22},
-    {"id":"mass_coil","name":"MASS DAMPER","clue":"The sound of the harbour inside a shock mount.","cost":32,"runs":2,"effect":"60% stronger cargo damping","detail":"Stabilises held objects with stronger angular damping while preserving mass and collision. No extra damage.","category":7,"design":23}
+    {"id":"mass_coil","name":"MASS DAMPER","clue":"The sound of the harbour inside a shock mount.","cost":32,"runs":2,"effect":"60% stronger cargo damping","detail":"Stabilises held objects with stronger angular damping while preserving mass and collision. No extra damage.","category":7,"design":23},
+    {"id":"lifeline_spool","name":"LIFELINE SPOOL","clue":"A bronze reel spun from the drowned maps.","cost":18,"runs":1,"requires":"southline:salt_exchange","effect":"50% less fall recovery harm","detail":"Returning from a Frontier fall costs 9 rather than 18 vitality. No invulnerability or teleport shortcut.","category":8,"design":24},
+    {"id":"storm_boots","name":"STORM TREADS","clue":"Weighted plates cut from a storm bridge.","cost":24,"runs":1,"requires":"truth:tide","effect":"35% less environmental drift","detail":"Reduces flood and wind movement while retaining normal input and actual physics.","category":8,"design":25},
+    {"id":"field_balm","name":"CULTIVATED BALM","clue":"The healers kept an entire garden in one vial.","cost":20,"runs":1,"requires":"southline:iris_court","effect":"+20% natural expedition recovery","detail":"Speeds native natural recovery in the Frontier and all echoes, after the usual delay.","category":8,"design":26},
+    {"id":"live_carrier","name":"LIVE CURRENT CARRIER","clue":"The Storm Engineers packed a second battery into the first.","cost":25,"runs":2,"requires":"southline:iron_cistern","effect":"75-second live relay charge","detail":"Extends the Thunder Citadel charge window from 55s to 75s. Every relay must still be reached.","category":9,"design":27},
+    {"id":"archive_lantern","name":"RECORD LANTERN","clue":"Its glass glows only toward a forgotten story.","cost":18,"runs":1,"requires":"southline:salt_exchange","effect":"Nearest unearned cultural record","detail":"Shows bearing and distance to a remaining Southline record. Never awards it automatically.","category":9,"design":28},
+    {"id":"rite_link","name":"RESONANCE SPEAKER","clue":"A bronze throat tuned to the old ceremonies.","cost":26,"runs":2,"requires":"southline:rain_archive","effect":"25% wider ritual interaction range","detail":"Reach a ritual or seam from slightly farther away. Aiming, line of sight and prerequisites remain.","category":9,"design":29},
+    {"id":"hook_governor","name":"HOOK GOVERNOR","clue":"A toothed escapement regulates the pull.","cost":23,"runs":1,"requires":"truth:clockwork","effect":"+15% Hook acceleration","detail":"Increases rope acceleration while preserving the native maximum speed and collision.","category":10,"design":30},
+    {"id":"cargo_harness","name":"CARGO HARNESS","clue":"Three arms make room for the weight of a city.","cost":25,"runs":2,"requires":"truth:tide","effect":"Longer stable cargo distance","detail":"Adds 2m of held-object clearance and 5m before the native emergency release.","category":10,"design":31},
+    {"id":"anchor_sole","name":"ANCHOR SOLES","clue":"Mineral pads follow the rhythm of your stride.","cost":18,"runs":1,"requires":"southline:glass_furnace","effect":"Faster ground movement response","detail":"Ground acceleration and braking rise from 23 to 29 m/s². Top speed stays unchanged.","category":10,"design":32},
+    {"id":"seam_compass","name":"SEAM SEEKER","clue":"A double needle moves between possible futures.","cost":25,"runs":2,"requires":"truth:stormworks","effect":"Bearing to next accessible seam","detail":"Locates the nearest eligible, unclaimed parallel world. Locked worlds are never presented as open.","category":11,"design":33},
+    {"id":"warden_crest","name":"WARDEN CREST","clue":"A shared oath in miniature, not a controlling chain.","cost":26,"runs":2,"requires":"truth:silva","effect":"+15% bonded companion damage","detail":"Makes earned Scout and Warden allies stronger in expedition combat; does not grant a companion.","category":11,"design":34},
+    {"id":"oath_aegis","name":"LIVING ACCORD RELIC","clue":"Nine inscriptions encircle the bronze dawn.","cost":36,"runs":3,"requires":"truth:embervault","effect":"12% less new-weather harm","detail":"Reduces Southline and Chapter II environmental damage; does not reduce hostile attacks.","category":11,"design":35}
 ]
 const CONTRACTS=["LIFT HEAVY CARGO","OPEN A VORTEX","SHATTER GLASS","COLLAPSE A STRUCTURE","USE THE HOOK"]
 const FILE="user://vesper_vault.cfg"
@@ -135,11 +147,14 @@ func reconcile_frontier(profile:RefCounted,save_now:bool)->int:
     if save_now and persist()!=OK:credits=before;rewarded=old;return 0
     latest_award=credits-before
     return latest_award
+func requirement_met(item:Dictionary)->bool:
+    var key=String(item.get("requires",""))
+    return key.is_empty() or rewarded.has(key)
 func purchase(id:String,save_now:bool=false)->bool:
     if blocked:return false
     for item in ITEMS:
         if item.id!=id:continue
-        if owned.get(id,false) or unlock_level()<int(item.runs) or credits<int(item.cost):return false
+        if owned.get(id,false) or unlock_level()<int(item.runs) or not requirement_met(item) or credits<int(item.cost):return false
         var old=credits
         credits-=int(item.cost);owned[item.id]=true
         if save_now and persist()!=OK:owned.erase(id);credits=old;return false

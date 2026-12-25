@@ -90,7 +90,7 @@ func _physics_process(dt:float)->void:
 func interaction()->String:
     target_id="";target_index=-1
     if not frontier.active or frontier.realms.active:return ""
-    var cam=p.camera;var best=4.2
+    var cam=p.camera;var best=5.25 if p.upgrades.get("rite_link",false) else 4.2
     for id in sites:
         var s=sites[id]
         for i in range(s.points.size()):
