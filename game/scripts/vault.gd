@@ -50,6 +50,7 @@ func _valid_reward_keys()->Dictionary:
     for id in ["tide","mirage","astral"]:keys["lore:"+id]=4
     for d in Map.POIS:
         if d.kind=="anomaly":keys["archive:"+d.id]=5
+    for d in Map.SOUTHLINE_POIS:keys["southline:"+d.id]=6 if d.requires=="" else 10
     for d in Story.RELAYS:keys["array:"+d.id]=8
     for d in Enc.DEFS:keys["relic:"+d.id]=4
     return keys
@@ -120,6 +121,7 @@ func reconcile_frontier(profile:RefCounted,save_now:bool)->int:
     for id in profile.realm_tools:eligible["tool:"+id]=true
     for id in profile.realm_lore:eligible["lore:"+id]=true
     for id in profile.anomalies:eligible["archive:"+id]=true
+    for id in profile.southline_rewards:eligible["southline:"+id]=true
     for id in profile.relays:eligible["array:"+id]=true
     for id in profile.encounters:
         if profile.owned(id):eligible["relic:"+id]=true

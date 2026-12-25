@@ -7,16 +7,21 @@ const F="res://assets/textures/frontiers/"
 const SITE_SURFACES=[
  [ARCH+"metal_plate",ARCH+"rusty_metal_sheet"],
  [ARCH+"mossy_stone_wall",F+"forest_leaves_02"],
- ["res://assets/textures/p10/volcanic_herringbone_01/",ARCH+"rock_wall_08"]
+ ["res://assets/textures/p10/volcanic_herringbone_01/",ARCH+"rock_wall_08"],
+ ["res://assets/textures/p12b/seaworn_sandstone_brick/","res://assets/textures/p12b/weathered_planks/"],
+ ["res://assets/textures/p12b/cobblestone_floor_04/","res://assets/textures/p12b/marble_cliff_01/"],
+ ["res://assets/textures/p12b/red_sandstone_pavement/","res://assets/textures/p12b/large_sandstone_blocks/"]
 ]
 const NAMES={
  "ion_gate":"Riveted rail deck","storm_heart":"Oxidised surge grating","sundered_lab":"Segmented research paving","ion_relay":"Spoked switching court","signal_vault":"Stamped archive steel","echo_silo":"Broken brass tessellation",
  "grove_mouth":"Moss threshold stones","whisper_pool":"Root and wet moss beds","root_shrine":"Ancient interlocking stone","grove_relay":"Living ring pavement","glass_grove":"Leaf mosaic clearing","moon_archive":"Moon inscribed flagstones",
+ "salt_exchange":"Salt worn bricks","iron_cistern":"Industrial tidal stone","iris_court":"Marble garden blocks","rain_archive":"Moss rain tiles","glass_furnace":"Red volcanic brick","sun_vault":"Dark oath paving",
  "ash_pass":"Basalt threshold blocks","cinder_fissure":"Fractured mineral strata","giant_court":"Colossal cobblestone court","cinder_relay":"Radial blackstone seal","ash_observatory":"Astral herringbone pavement","hollow_cairn":"Weathered cairn tablets"
 }
 const RECIPE={
  "ion_gate":Vector3(.95,.05,1),"storm_heart":Vector3(.22,.78,2),"sundered_lab":Vector3(.62,.38,3),"ion_relay":Vector3(.85,.15,4),"signal_vault":Vector3(.45,.55,5),"echo_silo":Vector3(.08,.92,6),
  "grove_mouth":Vector3(.94,.06,1),"whisper_pool":Vector3(.13,.87,2),"root_shrine":Vector3(.79,.21,3),"grove_relay":Vector3(.5,.5,4),"glass_grove":Vector3(.23,.77,5),"moon_archive":Vector3(.98,.02,6),
+ "salt_exchange":Vector3(.31,.69,1),"iron_cistern":Vector3(.68,.32,2),"iris_court":Vector3(.16,.84,3),"rain_archive":Vector3(.72,.28,4),"glass_furnace":Vector3(.28,.72,5),"sun_vault":Vector3(.83,.17,6),
  "ash_pass":Vector3(.94,.06,1),"cinder_fissure":Vector3(.19,.81,2),"giant_court":Vector3(.40,.60,3),"cinder_relay":Vector3(.8,.2,4),"ash_observatory":Vector3(.58,.42,5),"hollow_cairn":Vector3(.05,.95,6)
 }
 static func source_path(region:int,slot:int,channel:String)->String:

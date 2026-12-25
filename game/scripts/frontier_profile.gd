@@ -33,6 +33,17 @@ func grant_realm_tool(id:String,save:bool)->bool:
     realm_tools[id]=true
     if save and persist()!=OK:realm_tools.erase(id);return false
     return true
+var southline_rewards:Dictionary={}
+func complete_southline(id:String,save:bool)->bool:
+    if southline_rewards.has(id):return false
+    for d in Map.SOUTHLINE_POIS:
+        if d.id!=id:continue
+        if d.requires!="" and not southline_rewards.has(d.requires):return false
+        southline_rewards[id]=true
+        if save and persist()!=OK:southline_rewards.erase(id);return false
+        return true
+    return false
+func southline_complete()->bool:return southline_rewards.size()==Map.SOUTHLINE_POIS.size()
 var concord:=""
 func all_realm_truths()->bool:
     for d in Chronology.REALMS:
@@ -168,6 +179,11 @@ func load_profile()->void:
     if saved_lore is Dictionary:
         for id in ["tide","mirage","astral"]:
             if saved_lore.get(id,false)==true and Chronology.eligible(Chronology.get_realm(id),anomalies,realm_rewards):realm_lore[id]=true
+    southline_rewards.clear()
+    var saved_southline=cfg.get_value("frontier","southline_rewards",{})
+    if saved_southline is Dictionary:
+        for d in Map.SOUTHLINE_POIS:
+            if saved_southline.get(d.id,false)==true and (d.requires=="" or southline_rewards.has(d.requires)):southline_rewards[d.id]=true
     concord=""
     var saved_concord=str(cfg.get_value("frontier","concord",""))
     if saved_concord in ["shelter","reunite","free"] and realm_rewards.has("clockwork") and realm_rewards.has("verdant") and realm_rewards.has("cairn"):concord=saved_concord
@@ -188,6 +204,7 @@ func persist()->Error:
     var cfg=ConfigFile.new();cfg.set_value("frontier","version",1);cfg.set_value("frontier","discovered",discovered)
     cfg.set_value("frontier","encounters",encounters);cfg.set_value("frontier","scout_active",scout_active);cfg.set_value("frontier","warden_active",warden_active)
     cfg.set_value("frontier","concord",concord);cfg.set_value("frontier","realm_rewards",realm_rewards);cfg.set_value("frontier","realm_tools",realm_tools);cfg.set_value("frontier","realm_lore",realm_lore);cfg.set_value("frontier","anomalies",anomalies);cfg.set_value("frontier","relays",relays);cfg.set_value("frontier","records",records)
+    cfg.set_value("frontier","southline_rewards",southline_rewards)
     var tmp=FILE+".tmp";var err=cfg.save(tmp)
     if err!=OK:last_error=err;return err
     if FileAccess.file_exists(FILE):

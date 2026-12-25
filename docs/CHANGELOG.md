@@ -1,0 +1,13 @@
+# Development log
+
+## P14 — Canonical repository
+- Migrated the exact Chronology 0.9 source and provenance to the official private main branch. No production logic changed.
+- 967 source, config, and provenance files in Git; 661 external asset/evidence entries pinned in the private archive. Recovered all 1,628 bytes-by-hash entries in an independently reconstructed checkout (zero mismatches).
+- Fresh Godot 4.8 import: exit 0, no error lines. Fresh baseline native regression: 34/34 legacy, 25/26 later. Historical P10 landscape test retains four old-L0/family expectations; P10B replacement passes.
+- Permanent QA artifacts are not overwritten by the new `tools/run_native_qa.py`; every run gets a new temporary profile and distinct evidence directory.
+- 0.9 signed APK remains a QA build; no physical-device claim.
+
+## P15 — Southline
+- Two-fold expansion of real connected terrain; six authored cultural sites with three distinct interactions, weather hazards, map and persistent rewards.
+- Exact full QA 60/63, including 34/34 legacy and 3/3 new jobs; remaining three are explicit historical contracts. See P15_VALIDATION.md.
+- Art review not accepted: working on P16 culture architecture and population. No new APK distributed.

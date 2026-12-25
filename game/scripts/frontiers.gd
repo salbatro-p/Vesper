@@ -16,6 +16,8 @@ const Chronology=preload("res://scripts/chronology_realms.gd")
 var realms=Chronology.new()
 const Concord=preload("res://scripts/chronicle_concord.gd")
 var concord=Concord.new()
+const Southline=preload("res://scripts/southline.gd")
+var southline=Southline.new()
 const SurfaceIdentity=preload("res://scripts/surface_identity.gd")
 const Combat=preload("res://scripts/frontier_combat.gd")
 var combat=Combat.new()
@@ -58,6 +60,7 @@ const OLD_SLUGS=["industrial-factory-building","castle-ruins","sci-fi-power-gene
 
 var current_tile=Vector2i(-99,-99)
 var current_region:=-1
+var southern_zone:=false
 var discovered:Dictionary={}
 var visits:Dictionary={}
 var hp:=120.0
@@ -105,6 +108,7 @@ func _ready()->void:
     anomalies.name="SouthernExpeditions";anomalies.setup(self);add_child(anomalies)
     realms.name="ChronologyRealms";realms.setup(self);add_child(realms)
     concord.name="ChronicleConcord";concord.setup(self);add_child(concord)
+    southline.name="Southline";southline.setup(self);add_child(southline)
 
 func _build_gate()->void:
     # The old rail remains unchanged in story, Surge and Rift. Only free-roam
@@ -154,11 +158,13 @@ func _warm_all()->void:
             var path=Arch.TEX+slug+"_"+suffix+".jpg"
             architecture_paths.append(path)
             texture_load_queue.append(path)
-    for ri in range(3):
+    for ri in range(6):
         for slot in range(2):
             for channel in ["Diffuse","nor_gl"]:
                 var path=SurfaceIdentity.source_path(ri,slot,channel)
                 if path not in architecture_paths and path not in texture_load_queue:texture_load_queue.append(path)
+    for ri in range(3,6):
+        for channel in ["Diffuse","nor_gl","Rough"]:texture_load_queue.append(_ground_path(ri,channel))
     architecture_paths.append("res://assets/textures/quay_Diffuse.jpg")
     texture_load_queue.append("res://assets/textures/quay_Diffuse.jpg")
     for slug in OLD_SLUGS:
@@ -234,6 +240,7 @@ func landmark_assets_ready(poi:Dictionary)->bool:
         "machine":return assets.ready("electrical-substation")
         "wild":return assets.ready("poly-real-tree") if int(poi.region)==1 else assets.ready("poly-ash-tree")
         "ruin","anomaly":return true
+        "southline":return world.cache.has(poi.slug)
         "checkpoint":return world.cache.has("sci-fi-power-generator")
         _:return world.cache.has("stone-archway" if int(poi.region)>0 else "sci-fi-portal-gate")
 func _flat_tex(color:Color)->Texture2D:
@@ -241,35 +248,37 @@ func _flat_tex(color:Color)->Texture2D:
     return ImageTexture.create_from_image(im)
 func _terrain_tex(path:String,default0:Texture2D)->Texture2D:
     return textures.get(path,default0)
+func _ground_path(ri:int,channel:String)->String:
+    if ri<3:return "res://assets/textures/frontiers/"+["gravel_ground_01","forest_leaves_02","cracked_red_ground"][ri]+"_"+channel+".jpg"
+    return "res://assets/textures/p12b/"+["damp_beach_sand","cobblestone_floor_04","sand_01"][ri-3]+"/"+channel+".jpg"
+func terrain_index(t:Vector2i)->int:return Map.region_index(Map.origin(t).x+16)+(3 if t.y>=10 else 0)
 func _refresh_terrain_map(path:String)->void:
     for ri in range(terrain_materials.size()):
         for slot in range(2):
             var prefix="site_a" if slot==0 else "site_b"
             if path==SurfaceIdentity.source_path(ri,slot,"Diffuse"):terrain_materials[ri].set_shader_parameter(prefix+"_albedo",textures[path])
             if path==SurfaceIdentity.source_path(ri,slot,"nor_gl"):terrain_materials[ri].set_shader_parameter(prefix+"_normal",textures[path])
-        var id0=["gravel_ground_01","forest_leaves_02","cracked_red_ground"][ri]
         for pair in [["ground_albedo","Diffuse"],["ground_normal","nor_gl"],["ground_rough","Rough"]]:
-            if path.ends_with(id0+"_"+pair[1]+".jpg"):terrain_materials[ri].set_shader_parameter(pair[0],textures[path])
+            if path==_ground_path(ri,pair[1]):terrain_materials[ri].set_shader_parameter(pair[0],textures[path])
         if path.ends_with("rock_ground_02_Diffuse.jpg"):terrain_materials[ri].set_shader_parameter("path_albedo",textures[path])
         if path.ends_with("rock_ground_02_nor_gl.jpg"):terrain_materials[ri].set_shader_parameter("path_normal",textures[path])
 func _init_terrain()->void:
     if prepared:return
     fallback_color=_flat_tex(Color(.44,.43,.39));fallback_normal=_flat_tex(Color(.5,.5,1));fallback_rough=_flat_tex(Color(.9,.9,.9))
-    for ri in range(3):
+    for ri in range(6):
         var mat=ShaderMaterial.new();mat.shader=load("res://assets/shaders/frontier_terrain.gdshader")
-        var id0=["gravel_ground_01","forest_leaves_02","cracked_red_ground"][ri]
         for pair in [["ground_albedo","Diffuse"],["ground_normal","nor_gl"],["ground_rough","Rough"]]:
-            mat.set_shader_parameter(pair[0],_terrain_tex("res://assets/textures/frontiers/"+id0+"_"+pair[1]+".jpg",fallback_color if pair[1]=="Diffuse" else fallback_normal if pair[1]=="nor_gl" else fallback_rough))
+            mat.set_shader_parameter(pair[0],_terrain_tex(_ground_path(ri,pair[1]),fallback_color if pair[1]=="Diffuse" else fallback_normal if pair[1]=="nor_gl" else fallback_rough))
         mat.set_shader_parameter("path_albedo",_terrain_tex("res://assets/textures/frontiers/rock_ground_02_Diffuse.jpg",fallback_color))
         mat.set_shader_parameter("path_normal",_terrain_tex("res://assets/textures/frontiers/rock_ground_02_nor_gl.jpg",fallback_normal))
-        mat.set_shader_parameter("ground_tint",[Color(.74,.78,.80),Color(.73,.80,.67),Color(.95,.80,.70)][ri])
-        mat.set_shader_parameter("path_tint",[Color(.63,.66,.69),Color(1.06,.82,.58),Color(.62,.49,.41)][ri])
+        mat.set_shader_parameter("ground_tint",[Color(.74,.78,.80),Color(.73,.80,.67),Color(.95,.80,.70),Color(.68,.84,.88),Color(.74,.91,.86),Color(.94,.60,.39)][ri])
+        mat.set_shader_parameter("path_tint",[Color(.63,.66,.69),Color(1.06,.82,.58),Color(.62,.49,.41),Color(.68,.77,.79),Color(.68,.76,.57),Color(.53,.34,.24)][ri])
         for slot in range(2):
             var prefix="site_a" if slot==0 else "site_b"
             mat.set_shader_parameter(prefix+"_albedo",_terrain_tex(SurfaceIdentity.source_path(ri,slot,"Diffuse"),fallback_color))
             mat.set_shader_parameter(prefix+"_normal",_terrain_tex(SurfaceIdentity.source_path(ri,slot,"nor_gl"),fallback_normal))
         mat.set_shader_parameter("terrain_variation",load("res://assets/textures/frontiers/terrain_variation.png"))
-        mat.set_shader_parameter("rock_tint",[Color(.57,.61,.65),Color(.56,.62,.49),Color(.64,.46,.34)][ri])
+        mat.set_shader_parameter("rock_tint",[Color(.57,.61,.65),Color(.56,.62,.49),Color(.64,.46,.34),Color(.55,.68,.70),Color(.56,.73,.58),Color(.72,.43,.27)][ri])
         terrain_materials.append(mat)
     # Permanent low-detail proxies establish large-scale silhouette. Exact high-resolution
     # geometry/collision is built only around the player with priority and hysteresis.
@@ -283,7 +292,7 @@ func _init_terrain()->void:
     prepared=true
 func _add_proxy(t:Vector2i)->void:
     var start_us=Time.get_ticks_usec();var start=Map.origin(t)
-    var m=MeshInstance3D.new();m.name="Proxy_%02d_%02d"%[t.x,t.y];m.mesh=Chunk.make_mesh(t,4);m.material_override=terrain_materials[Map.region_index(start.x+16)]
+    var m=MeshInstance3D.new();m.name="Proxy_%02d_%02d"%[t.x,t.y];m.mesh=Chunk.make_mesh(t,4);m.material_override=terrain_materials[terrain_index(t)]
     m.position=Vector3(start.x,-.10,start.y);m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(m);proxies[t]=m
     m.visible=not chunk_roots.has(t)
     max_proxy_us=maxi(max_proxy_us,Time.get_ticks_usec()-start_us)
@@ -292,12 +301,15 @@ func _create_hazards()->void:
     for info in [
         {"id":"storm_heart","kind":"ION SURGE","x":141.0,"z":106.0,"r":6.0,"period":5.4,"on":1.8,"damage":12.0,"color":Color(.3,.74,1)},
         {"id":"whisper_pool","kind":"TOXIC SPORES","x":285.0,"z":111.0,"r":6.5,"period":6.0,"on":2.8,"damage":8.0,"color":Color(.58,.95,.42)},
-        {"id":"cinder_fissure","kind":"CINDER FISSURE","x":449.0,"z":110.0,"r":5.6,"period":4.4,"on":1.8,"damage":16.0,"color":Color(1,.40,.17)}]:
+        {"id":"cinder_fissure","kind":"CINDER FISSURE","x":449.0,"z":110.0,"r":5.6,"period":4.4,"on":1.8,"damage":16.0,"color":Color(1,.40,.17)},
+        {"id":"salt_flash","kind":"SALT FLASH","x":185.0,"z":427.0,"r":5.5,"period":6.0,"on":1.35,"damage":13.0,"color":Color(.35,.85,1)},
+        {"id":"rain_surge","kind":"RAIN SURGE","x":340.0,"z":427.0,"r":6.8,"period":7.2,"on":2.6,"damage":9.0,"color":Color(.28,1,.68)},
+        {"id":"thermal_wake","kind":"THERMAL WAKE","x":490.0,"z":427.0,"r":7.0,"period":5.2,"on":2.0,"damage":17.0,"color":Color(1,.45,.21)}]:
         var node=Node3D.new();node.name=info.id;node.position=Map.world_point(info.x,info.z,.10);add_child(node)
         var mesh=MeshInstance3D.new();var ring=TorusMesh.new();ring.inner_radius=float(info.r)-.20;ring.outer_radius=float(info.r);ring.rings=48;ring.ring_segments=7;mesh.mesh=ring
         var mat=StandardMaterial3D.new();mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;mat.albedo_color=Color(info.color.r,info.color.g,info.color.b,.55);mesh.material_override=mat;mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;node.add_child(mesh)
         # At terrain slope the projected ring is visual warning, actual damage uses radius & ground-level check.
-        var marker=MeshInstance3D.new();var prism=PrismMesh.new();prism.size=Vector3(.32,2.3,.32);marker.mesh=prism;marker.position.y=1.6;marker.material_override=marker_mats[hazards.size()];node.add_child(marker)
+        var marker=MeshInstance3D.new();var prism=PrismMesh.new();prism.size=Vector3(.32,2.3,.32);marker.mesh=prism;marker.position.y=1.6;marker.material_override=marker_mats[Map.region_index(info.x)];node.add_child(marker)
         var label=Label3D.new();label.position.y=3.2;label.font_size=32;label.pixel_size=.011;label.outline_size=6;label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.modulate=info.color;label.visibility_range_end=28;node.add_child(label)
         var record=info.duplicate();record.node=node;record.material=mat;record.label=label;record.hit_cd=0.0;hazards.append(record)
 
@@ -371,8 +383,9 @@ func _physics_process(dt:float)->void:
         if not active:_enter()
         if p.x>=Map.START_X:
             var ri=Map.region_index(p.x)
-            if ri!=current_region:
-                current_region=ri;visits[ri]=true;region_entered.emit(ri);_update_lighting(ri)
+            var new_south=p.z>=320.0
+            if ri!=current_region or new_south!=southern_zone:
+                current_region=ri;southern_zone=new_south;visits[ri]=true;region_entered.emit(ri);_update_lighting(ri)
             for poi in Map.POIS:
                 if Vector2(p.x-float(poi.x),p.z-float(poi.z)).length()<(15.0 if player.upgrades.get("survey_scope",false) else 9.0) and not discovered.has(poi.id):
                     if profile.discover(poi.id,int(poi.region)):
@@ -383,9 +396,9 @@ func _physics_process(dt:float)->void:
             safe_timer=0.0
             if player.is_on_floor() and p.z>10 and p.z<Map.DEPTH-10.0 and p.x<544 and danger_label.is_empty():last_safe=p+Vector3.UP*.7
         hazard_time+=dt;_update_hazards(dt)
-        max_hp=(150.0 if player.upgrades.get("reserve",false) else 120.0)+(20.0 if profile.owned("veil_hunter") else 0.0)+(35.0 if profile.owned("crown_titan") else 0.0)+(25.0 if profile.expedition_complete else 0.0)+(15.0 if profile.anomalies.has("hollow_cairn") else 0.0)+(20.0 if profile.realm_rewards.has("verdant") else 0.0)+(10.0 if profile.concord=="reunite" else 0.0)
+        max_hp=(150.0 if player.upgrades.get("reserve",false) else 120.0)+(20.0 if profile.owned("veil_hunter") else 0.0)+(35.0 if profile.owned("crown_titan") else 0.0)+(25.0 if profile.expedition_complete else 0.0)+(15.0 if profile.anomalies.has("hollow_cairn") else 0.0)+(20.0 if profile.realm_rewards.has("verdant") else 0.0)+(10.0 if profile.concord=="reunite" else 0.0)+(15.0 if profile.southline_rewards.has("rain_archive") else 0.0)
         recovery=maxf(0,recovery-dt)
-        if recovery<=0:hp=minf(max_hp,hp+dt*(7.0 if player.upgrades.get("medic",false) else 4.0)*(1.35 if profile.owned("veil_watcher") else 1.0)*(1.25 if profile.anomalies.has("moon_archive") else 1.0)*(1.25 if profile.realm_rewards.has("tide") else 1.0))
+        if recovery<=0:hp=minf(max_hp,hp+dt*(7.0 if player.upgrades.get("medic",false) else 4.0)*(1.35 if profile.owned("veil_watcher") else 1.0)*(1.25 if profile.anomalies.has("moon_archive") else 1.0)*(1.25 if profile.realm_rewards.has("tide") else 1.0)*(1.15 if profile.southline_rewards.has("iron_cistern") else 1.0))
         if hp<=0:
             _respawn()
     elif active and p.x<56:
@@ -415,6 +428,7 @@ func take_damage(amount:float,kind:String)->void:
     if kind=="CINDER FISSURE" and profile.anomalies.has("ash_observatory"):dealt*=.8
     if profile.realm_rewards.has("astral") and kind in ["ION SURGE","TOXIC SPORES","CINDER FISSURE","CHRONOLOGY HAZARD","TIDE CURRENT","SUN MIRAGE","ASTRAL WIND"]:dealt*=.85
     if player.upgrades.get("weather_mesh",false) and kind in ["ION SURGE","TOXIC SPORES","CINDER FISSURE","CHRONOLOGY HAZARD","TIDE CURRENT","SUN MIRAGE","ASTRAL WIND"]:dealt*=.75
+    if profile.southline_rewards.has("sun_vault") and kind in ["ION SURGE","TOXIC SPORES","CINDER FISSURE","SALT FLASH","RAIN SURGE","THERMAL WAKE"]:dealt*=.85
     hp=maxf(0,hp-dealt);recovery=(2.0 if player.upgrades.get("medic",false) else 3.0)*(.65 if profile.owned("lab_remnant") else 1.0)
     damaged.emit(dealt,kind)
 func _respawn()->void:
@@ -442,6 +456,8 @@ func _update_lighting(ri:int)->void:
         [Color(.028,.12,.14),Color(.39,.55,.50),Color(.97,.93,.73),Color(.49,.64,.55),Color(.25,.37,.30),.0042],
         [Color(.19,.074,.095),Color(.63,.40,.28),Color(1,.74,.46),Color(.59,.41,.36),Color(.45,.28,.20),.0034]
     ][ri]
+    if southern_zone:
+        scheme[0]=[Color(.12,.22,.30),Color(.11,.24,.27),Color(.22,.09,.11)][ri];scheme[1]=[Color(.61,.71,.77),Color(.43,.62,.59),Color(.70,.43,.28)][ri]
     sky_material.set_shader_parameter("zenith",scheme[0]);sky_material.set_shader_parameter("horizon",scheme[1]);sky_material.set_shader_parameter("sun_color",scheme[2]);sky_material.set_shader_parameter("sun_dir",[Vector3(-.5,.35,.7),Vector3(.4,.46,.7),Vector3(.62,.29,-.55)][ri])
     world.sun.light_color=scheme[2];world.sun.rotation_degrees=Vector3(-27,125 if ri==0 else 65 if ri==1 else -50,0);world.sun.light_energy=.91 if ri==1 else 1.02
     var env=world.world_environment.environment;env.ambient_light_color=scheme[3];env.ambient_light_energy=.42;env.fog_light_color=scheme[4];env.fog_density=scheme[5];env.fog_enabled=true

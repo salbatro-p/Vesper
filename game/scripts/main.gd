@@ -599,6 +599,8 @@ func _enable_frontiers()->void:
     f.concord.transmission.connect(func(title:String,line:String):hud.transmit(title,line))
     f.realms.information.connect(func(message:String):hud.inform(message))
     f.realms.transmission.connect(func(title:String,line:String):hud.transmit(title,line))
+    f.southline.information.connect(func(message:String):hud.inform(message))
+    f.southline.transmission.connect(func(title:String,line:String):hud.transmit(title,line))
     f.anomalies.information.connect(func(message:String):hud.inform(message))
     f.anomalies.transmission.connect(func(title:String,line:String):hud.transmit(title,line))
     f.mission.information.connect(func(message:String):hud.inform(message))
@@ -617,6 +619,7 @@ func _sync_frontiers()->void:
     var f=world.frontiers
     hud.frontier_mode=f.active
     hud.frontier_region=f.current_region
+    hud.frontier_southern=f.southern_zone
     hud.frontier_hp=f.hp;hud.frontier_max_hp=f.max_hp
     hud.frontier_danger=f.danger_label;hud.frontier_discovered=f.discovered.duplicate()
     hud.frontier_pos=player.global_position
@@ -631,6 +634,7 @@ func _sync_frontiers()->void:
     hud.frontier_lore=f.profile.realm_lore.duplicate()
     hud.frontier_truth_texts=f.realms.TESTIMONIES
     hud.frontier_concord=f.profile.concord
+    hud.frontier_southline=f.profile.southline_rewards.duplicate()
     hud.realm_data=f.realms.realm.duplicate() if f.realms.active else {}
     hud.realm_local=player.position-Vector3(2000,0,0) if f.realms.active else Vector3.ZERO
     hud.realm_seals=(f.realms.extension.circuit.duplicate() if f.realms.realm.has("style") else f.realms.seals_found.duplicate()) if f.realms.active else {}

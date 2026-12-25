@@ -339,6 +339,8 @@ func interaction()->String:
  if not gate_action.is_empty():interact_kind="chronology";return gate_action
  var anomaly_action=frontier.anomalies.interaction()
  if not anomaly_action.is_empty():interact_kind="anomaly";return anomaly_action
+ var southline_action=frontier.southline.interaction()
+ if not southline_action.is_empty():interact_kind="southline";return southline_action
  var mission_action=frontier.mission.interaction()
  if not mission_action.is_empty():interact_kind="mission";return mission_action
  var station=Map.world_point(108,80,1.0)
@@ -359,6 +361,7 @@ func interact()->bool:
   "chronology":return frontier.realms.interact()
   "anomaly":return frontier.anomalies.interact()
   "mission":return frontier.mission.interact()
+  "southline":return frontier.southline.interact()
   "claim":
    var d=Enc.get_def(interact_id)
    if frontier.profile.claim(interact_id,frontier.persistent):information.emit("ACQUIRED  /  "+str(d.loot)+" • "+str(d.effect))

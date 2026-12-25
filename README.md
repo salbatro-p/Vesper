@@ -1,8 +1,8 @@
 # VESPER · Signal Zero
 
-**Canonical private Godot game repository** | Chronology 0.9 QA baseline (P14)
+**Canonical private Godot game repository** | Southline P15 functional development checkpoint | prepared from Chronology 0.9 QA
 
-An original 3D action-adventure about fractured histories: one connected frontier, distinct civilizations, six necessary parallel realms, expressive powers, physical destruction, earned relics and allies. Current build is a QA candidate, not a certified/shipping AAA release.
+An original 3D action-adventure about fractured histories: a 480 × 640 m connected frontier, distinct civilizations, six necessary parallel realms, expressive powers, physical destruction, earned relics and allies. Current build is a QA candidate, not a certified/shipping AAA release.
 
 ## Start here
 1. Clone this private repository and install the official **Godot 4.8** editor.
@@ -19,4 +19,4 @@ An original 3D action-adventure about fractured histories: one connected frontie
 - `tools/` deterministic integrity/hydration and testing tooling.
 - `main` is the canonical development line; no parallel games, no force push.
 
-APK 0.9 was exported and signed; [owner-only APK](https://chatgpt.com/library?file_id=libfile_6f5c4b5c745c8191a19447780af3552f&account_id=personal). Physical Android performance and acceptance remain unverified. No signing keys, caches, user saves or executables belong in Git. Large artifacts stay in private storage. See [production rules](AGENTS.md).
+The current main development checkpoint is P15 (not the last delivered APK); see [P15 QA results](docs/P15_VALIDATION.md). APK 0.9 was exported and signed; [owner-only APK](https://chatgpt.com/library?file_id=libfile_6f5c4b5c745c8191a19447780af3552f&account_id=personal). Physical Android performance and acceptance remain unverified. No signing keys, caches, user saves or executables belong in Git. Large artifacts stay in private storage. See [production rules](AGENTS.md).

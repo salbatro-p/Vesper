@@ -23,6 +23,7 @@ var frontier_anomalies:Dictionary={}
 const Chronology=preload("res://scripts/chronology_data.gd")
 var frontier_realms:Dictionary={}
 var frontier_concord:=""
+var frontier_southline:Dictionary={}
 var realm_data:Dictionary={}
 var realm_local:=Vector3.ZERO
 var realm_seals:Dictionary={}
@@ -35,11 +36,13 @@ var realm_name:=""
 var realm_color:=Color.CYAN
 var frontier_relic_images:Array[Texture2D]=[]
 var frontier_atlas_texture:Texture2D
+var southline_atlas_texture:Texture2D
 const FrontierAnomaly=preload("res://scripts/frontier_anomaly.gd")
 const FrontierEnc=preload("res://scripts/frontier_encounters.gd")
 const FrontierMap=preload("res://scripts/frontier_map.gd")
 var frontier_mode:=false
 var frontier_region:=-1
+var frontier_southern:=false
 var frontier_hp:=120.0
 var frontier_max_hp:=120.0
 var frontier_danger:=""
@@ -564,7 +567,7 @@ func _draw()->void:
     _panel(Rect2(22,20,300 if frontier_mode else 367,78 if not frontier_mode else 65),Color(.015,.035,.048,.82),zone_color.darkened(.45))
     if frontier_mode:draw_rect(Rect2(22,28,3,48),zone_color)
     _label(Vector2(40,43),"CHRONOLOGY  /  ECHO WORLD" if frontier_mode and not realm_name.is_empty() else "FRONTIERS  /  EXPEDITION" if frontier_mode else "THE BREACH   /   RIFT INCURSION" if rift_mode else "BREAKWATER   /   SURGE" if rush_mode else "QUAY 07     /     RELAY NETWORK",14,MUTED)
-    _fit(Vector2(40,70),(realm_name if frontier_mode and not realm_name.is_empty() else str(FrontierMap.REGIONS[frontier_region].name) if frontier_region>=0 else "EAST GATE") if frontier_mode else ("WAVE %d / %d   •   %d HOSTILES"%[rift_wave,rift_max_wave,rift_remaining]) if rift_mode else ("TIME %02d  /  COMBO ×%d"%[ceili(rush_time),rush_multiplier] if rush_started else "FIRST CAST STARTS THE TRIAL") if rush_mode else objective,19,267. if frontier_mode else 333.,PALE)
+    _fit(Vector2(40,70),(realm_name if frontier_mode and not realm_name.is_empty() else (["SALTWORKS REACH","IRIS TERRACES","SUNFALL RIDGE"][frontier_region] if frontier_southern else str(FrontierMap.REGIONS[frontier_region].name)) if frontier_region>=0 else "EAST GATE") if frontier_mode else ("WAVE %d / %d   •   %d HOSTILES"%[rift_wave,rift_max_wave,rift_remaining]) if rift_mode else ("TIME %02d  /  COMBO ×%d"%[ceili(rush_time),rush_multiplier] if rush_started else "FIRST CAST STARTS THE TRIAL") if rush_mode else objective,19,267. if frontier_mode else 333.,PALE)
     for i in range(5 if rush_mode else 3):
         draw_rect(Rect2(40+i*32,75 if frontier_mode else 80,24,3 if frontier_mode else 4),MINT if (bool(rush_marks[i]) if rush_mode else i<=frontier_region if frontier_mode else i<rift_wave if rift_mode else i<relay_count) else Color(.24,.34,.37))
     _panel(Rect2(w-264,20,178,58),Color(.02,.055,.07,.82),Color(.27,.50,.51,.72))
@@ -1024,7 +1027,7 @@ func _draw_frontier_map(w:float,h:float)->void:
     draw_rect(Rect2(Vector2.ZERO,design_size),Color(.009,.017,.029,.99))
     draw_rect(Rect2(0,0,w,5),MINT)
     _label(Vector2(34,46),"F R O N T I E R   A T L A S",32,PALE,true)
-    _label(Vector2(35,80),"480 m  ×  320 m   /   3 REGIONS   /   DISCOVERED %d OF %d   /   ANOMALIES %d/6"%[frontier_discovered.size(),FrontierMap.POIS.size(),frontier_anomalies.size()],14,MUTED)
+    _label(Vector2(35,80),"%d m × %d m  /  3 NORTHERN & 3 SOUTHERN DISTRICTS  /  SITES %d/%d  /  RECORDS %d/6"%[FrontierMap.WIDTH,FrontierMap.DEPTH,frontier_discovered.size(),FrontierMap.POIS.size(),frontier_southline.size()],14,MUTED)
     var ratio=FrontierMap.WIDTH/FrontierMap.DEPTH
     var width=minf(w-100,(h-270)*ratio)
     var area=Rect2((w-width)*.5,142,width,width/ratio)
@@ -1032,12 +1035,27 @@ func _draw_frontier_map(w:float,h:float)->void:
         var r=FrontierMap.REGIONS[i];var c:Color=r.color
         var rr=Rect2(area.position+Vector2(i*area.size.x/3,0),Vector2(area.size.x/3,area.size.y))
         _panel(rr,Color(c.r*.10,c.g*.10,c.b*.10,.95),Color(c.r,c.g,c.b,.5))
-        _label(rr.position+Vector2(12,-14),str(r.name),22,c,true)
+        _label(rr.position+Vector2(5,-14),["ION","VEIL","CROWN"][i],16,c,true)
         for j in range(1,5):
             draw_line(rr.position+Vector2(rr.size.x*j/5.0,0),rr.position+Vector2(rr.size.x*j/5.0,rr.size.y),Color(c.r,c.g,c.b,.14),1)
     if not is_instance_valid(frontier_atlas_texture):frontier_atlas_texture=load("res://assets/textures/frontier_atlas.png")
     if is_instance_valid(frontier_atlas_texture):
-        draw_texture_rect(frontier_atlas_texture,area,false)
+        var historic=Rect2(area.position,Vector2(area.size.x,area.size.y*FrontierMap.LEGACY_DEPTH/FrontierMap.DEPTH))
+        draw_texture_rect(frontier_atlas_texture,historic,false)
+        if not is_instance_valid(southline_atlas_texture):
+            # Low-resolution topographic preview uses the actual terrain formula.
+            var im=Image.create_empty(72,48,false,Image.FORMAT_RGB8)
+            for py in range(im.get_height()):
+                for px in range(im.get_width()):
+                    var gx=FrontierMap.START_X+FrontierMap.WIDTH*float(px)/(im.get_width()-1);var gz=320.0+320.0*float(py)/(im.get_height()-1)
+                    var ri=FrontierMap.region_index(gx);var elevation=FrontierMap.height(gx,gz)
+                    var col=[Color(.30,.46,.54),Color(.30,.49,.40),Color(.57,.33,.24)][ri]
+                    var relief=clampf(elevation*.024,-.15,.32)
+                    col=col.lightened(relief) if relief>=0.0 else col.darkened(-relief)
+                    im.set_pixel(px,py,col)
+            southline_atlas_texture=ImageTexture.create_from_image(im)
+        draw_texture_rect(southline_atlas_texture,Rect2(Vector2(area.position.x,historic.end.y),Vector2(area.size.x,area.end.y-historic.end.y)),false)
+        draw_line(Vector2(area.position.x,historic.end.y),Vector2(area.end.x,historic.end.y),Color(.83,.89,.88,.7),1.5)
         draw_rect(area,Color(.45,.61,.62,.85),false,1.5)
         for ri in range(1,3):
             var x=area.position.x+ri*area.size.x/3.0
@@ -1056,18 +1074,27 @@ func _draw_frontier_map(w:float,h:float)->void:
     draw_polyline(south,Color(.67,.77,.68,.8),2,true)
     for px in FrontierMap.SOUTH_PASSES:
         draw_dashed_line(_map_pos(px,FrontierMap.route_z(px),area),_map_pos(px,FrontierMap.south_route_z(px),area),Color(.73,.84,.77,.8),2,5,true)
+    for branch in range(2):
+        var ridge=PackedVector2Array()
+        for i in range(97):
+            var x=FrontierMap.START_X+5.0*i
+            ridge.append(_map_pos(x,FrontierMap.southline_route_z(x,branch),area))
+        draw_polyline(ridge,Color(.84,.77,.52,.85),2,true)
+    for px in FrontierMap.SOUTHLINE_PASSES:
+        draw_dashed_line(_map_pos(px,FrontierMap.south_route_z(px),area),_map_pos(px,FrontierMap.southline_route_z(px,1),area),Color(.84,.77,.52,.8),2,5,true)
     for poi in FrontierMap.POIS:
         var at=_map_pos(float(poi.x),float(poi.z),area)
         var known=frontier_discovered.get(poi.id,false);var c:Color=FrontierMap.REGIONS[int(poi.region)].color
         var revealed=frontier_anomalies.has(poi.id)
-        var synced=frontier_arrays.has(poi.id) or revealed
+        var synced=frontier_arrays.has(poi.id) or revealed or frontier_southline.has(poi.id)
         if synced:c=MINT;known=true
         draw_circle(at,7,Color(.02,.045,.065,.98));draw_arc(at,7,0,TAU,24,c if known else MUTED,2,true)
         if known:draw_circle(at,3.1,c)
         var symbol="◆" if known else "?"
         _center(at+Vector2(0,4),symbol,10,c if known else MUTED)
-        _center(at+Vector2(0,-13),"REVEALED" if revealed else "SYNCED" if synced else poi.name if known else "SIGNAL",11,c if known else MUTED)
-        if poi.kind not in ["entry","checkpoint","anomaly"]:
+        _center(at+Vector2(0,-12),"RECORD" if frontier_southline.has(poi.id) else "REVEALED" if revealed else "SYNCED" if synced else poi.name if known else "SIGNAL",9 if poi.kind!="southline" else 10,c if known else MUTED)
+        if poi.kind=="southline":draw_dashed_line(at,_map_pos(float(poi.x),FrontierMap.southline_route_z(float(poi.x),0 if poi.z<480 else 1),area),Color(.82,.74,.48,.5),1.4,4.0,true)
+        elif poi.kind not in ["entry","checkpoint","anomaly"]:
             draw_dashed_line(at,_map_pos(float(poi.x)-12,FrontierMap.route_z(float(poi.x)-12),area),Color(c.r,c.g,c.b,.23),1.3,5.0,true)
     # Compact chronology ledger: never expose unknown rewards as earned.
     if area.position.x>225.0 and w-area.end.x>225.0:
@@ -1092,6 +1119,14 @@ func _draw_frontier_map(w:float,h:float)->void:
         _label(right+Vector2(12,70),"6 essential historic archives",12,PALE)
         _label(right+Vector2(12,91),"Choose your route · every world matters",11,MUTED)
         _label(right+Vector2(12,115),"REVEALED %d / 6"%frontier_anomalies.size(),15,MINT)
+        var lower=right+Vector2(0,148)
+        _panel(Rect2(lower,Vector2(minf(228,w-right.x-25),190)),Color(.022,.038,.052,.96),Color(.54,.48,.28,.7))
+        _label(lower+Vector2(12,24),"SOUTHLINE CULTURAL RECORDS",12,AMBER,true)
+        for i in range(FrontierMap.SOUTHLINE_POIS.size()):
+            var d=FrontierMap.SOUTHLINE_POIS[i]
+            var recorded=frontier_southline.has(d.id)
+            _fit(lower+Vector2(12,48+i*19),("✓ " if recorded else "◇ ")+d.name,11,200,MINT if recorded else PALE)
+        _label(lower+Vector2(12,174),"%d / 6  •  COVENANT"%frontier_southline.size(),13,AMBER)
     for d in Chronology.REALMS:
         var p0=Chronology.gate_pos(d);var at=_map_pos(p0.x,p0.z,area)
         var ready=Chronology.eligible(d,frontier_anomalies,frontier_realms)

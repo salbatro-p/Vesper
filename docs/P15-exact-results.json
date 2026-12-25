@@ -1,0 +1,578 @@
+[
+  {
+    "task": "frontiers/unarmed_bypass",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 35.51,
+    "failures": [],
+    "errors": [],
+    "summary": "PRECISE_STATIC port-container-crane triangles=11999\nQUAY_DECOR_BATCH instances=201 multimesh_groups=17\nUNARMED_SAFE_ROUTE true distance=594.784301877022 player=(536.1469, 8.000823, 73.5715) health=120.0 falls_or_defeats=0 powers_hit=0 visited=3"
+  },
+  {
+    "task": "frontiers/frontier_survival_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 47.52,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Atlas opened via existing journal action\nPASS Atlas returns to uninterrupted exploration\nFRONTIER_SURVIVAL_ROUTE 15/15 distance_m=722.002580046654 discovered=9 builds=108 unloads=93 peak=25 max_build_us=27838 max_prop_us=47508 max_proxy_us=21314 max_warm_us=21683 max_frame_work_us=47534 pending_props=0 hazards=11"
+  },
+  {
+    "task": "frontiers/warden_earned_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 52.7,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Crown Array synced and expedition completed\nPASS finale reward emitted exactly once\nWARDEN_EARNED_EXPEDITION_ROUTE 23/23 walk_m=779.92579215765 casts=13 hostile_hits=4 player_hits=17 hp=176.333333333333 max=200.0 arrays=3"
+  },
+  {
+    "task": "frontiers/expedition_normal_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 56.84,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Crown Array synced and expedition completed\nPASS finale reward emitted exactly once\nEXPEDITION_NORMAL_ROUTE 17/17 walk_m=747.15053832531 casts=11 hostile_hits=5 player_hits=14 hp=156.333333333333 max=180.0 arrays=3"
+  },
+  {
+    "task": "p08/earned_route",
+    "group": "historical",
+    "rc": 1,
+    "seconds": 36.36,
+    "failures": [
+      "FAIL map contains two-fold physical terrain"
+    ],
+    "errors": [],
+    "summary": "PASS returns to same gate via real crossing\nPASS no death or debug relocation in entire route\nP08_EARNED_ROUTE 16/17 input_walk_m=674.112670067698 physical_transitions=1/1 hp=120.0 powers_hit=3 hazards=1 rewards=[\"clockwork\"]"
+  },
+  {
+    "task": "p08/realm_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 35.45,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS save real realm ownership\nPASS independent reload retains all three and rejects invalid or repeat\nP08_REALM_GATE 39/39 moved=479.654274210334 entries=3 exits=3 hits=9 hazards=6 defeats=0 rewards=[\"clockwork\", \"verdant\", \"cairn\"]"
+  },
+  {
+    "task": "p12b2/heritage_route",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 22.66,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS six earned rewards survive independent reload\nPASS invalid and repeat reward rejected\nP12B2_HERITAGE_ROUTE 29/29 rewards=[\"signal_vault\", \"echo_silo\", \"glass_grove\", \"moon_archive\", \"ash_observatory\", \"hollow_cairn\"] actual=(508.0782, 12.938, 269.0006)"
+  },
+  {
+    "task": "gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 2.94,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS charged pulse applies native impulse\nPASS chapter ending activates from beacon proximity\nVESPER_GATE 20/20 failures=0 fixture-based, not full blind playthrough"
+  },
+  {
+    "task": "docking_save_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.04,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS new title has Continue button\nPASS load restores correct relay and score\nDOCK_SAVE_GATE 9/9"
+  },
+  {
+    "task": "touch_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 2.35,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS pause touch changes state\nPASS Resume Button returns to controls\nTOUCH_GATE 10/10 sourced InputEvent fixtures"
+  },
+  {
+    "task": "playthrough",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 6.26,
+    "failures": [],
+    "errors": [],
+    "summary": "FINALE POSITION (-0.027537, 1.040023, -49.63236)\nPASS chapter reveal after walking up beacon ramp\nNORMAL_INPUT_ROUTE 5/5 completed=true route automated, not blind human"
+  },
+  {
+    "task": "witness_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 2.94,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS undiscovered records remain locked\nPASS three archived testimonies change narrative ending\nWITNESS_GATE 14/14 player-position=(-8.270194, 0.000084, 18.35639) fixture obstruction only"
+  },
+  {
+    "task": "p15/southline_gate",
+    "group": "p15",
+    "rc": 0,
+    "seconds": 35.52,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS all rewards persist and prerequisites validate\nPASS atlas UI opens in expanded world\nP15_SOUTHLINE_GATE 34/34 walked_m=324.467948824167 falls=0 active=20 total_builds=190 max_stream_us=53869"
+  },
+  {
+    "task": "witness_playthrough",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 8.21,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS chapter reveal after walking up beacon ramp\nPASS complete witness ending displayed\nWITNESS_NORMAL_INPUT_ROUTE 9/9 completed=true route automated, not blind human"
+  },
+  {
+    "task": "dock_obstruction_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 2.12,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS removing fixture obstruction restores valid Dock\nPASS physical docking after clear path activates relay\nDOCK_OBSTRUCTION_GATE 5/5"
+  },
+  {
+    "task": "crane_collision_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 2.08,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS native player capsule encounters crane using ordinary movement\nCRANE PLAYER FINAL (45.34564, 0.0, -31.0) from (30.0, 1.05, -31.0) target (54.0, 1.05, -31.0)\nCRANE_COLLISION_GATE 4/4 faces=[11999, 11999]"
+  },
+  {
+    "task": "spire_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 2.74,
+    "failures": [],
+    "errors": [],
+    "summary": "SPIRE displ 3.41696000099182 pos=(0.563899, 14.78108, 109.2812) rotation=(0.156965, 0.000976, -0.05597)\nPASS upper section falls or tilts measurably\nSPIRE_GATE 7/7"
+  },
+  {
+    "task": "surge_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 4.48,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS pause freezes challenge time\nPASS clock expiry transitions to result screen\nSURGE_GATE 20/20 score=24440 glass=13 collapse=1"
+  },
+  {
+    "task": "rift_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.64,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS pause freezes encounter\nPASS resume returns to actual fight\nRIFT_GATE 11/11 hostile_hits=1 player_hits=1"
+  },
+  {
+    "task": "rift_behaviour_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.24,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS titan shield absorbs actual game damage before health\nPASS breaking shield then reduces native actor hit points\nRIFT_BEHAVIOUR_GATE 5/5 known fixtures separate from normal route"
+  },
+  {
+    "task": "rift_rig_runtime_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 0.88,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fantasy-giant-with-club imports all seven actual authored clips\nPASS fantasy-giant-with-club actual skeletal motion changes >=3 joint poses\nRIG_RUNTIME_GATE 18/18"
+  },
+  {
+    "task": "surge_normal_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 12.74,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fresh session reloads earned Vault state\nPASS purchased artifact changes actual Vortex duration\nSURGE_NORMAL_ROUTE 17/17 score=21260 no player/cargo transforms or clock skip"
+  },
+  {
+    "task": "rift_normal_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 7.91,
+    "failures": [],
+    "errors": [],
+    "summary": "RIFT_WAVE 2 hp=120.0 score=320 position=(-0.456714, 0.000285, 129.2992)\nRIFT_WAVE 3 hp=120.0 score=800 position=(-2.497602, 0.000285, 142.7167)\nRIFT_NORMAL_ROUTE state=rift_end victory=true waves=3 kills=7 hp=120.0 casts=22 movement_m=24.7539465129375 player_hits=31 enemy_hits=0 ally_hits=6 reward=26"
+  },
+  {
+    "task": "rift_loss_retry",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 8.58,
+    "failures": [],
+    "errors": [],
+    "summary": "PRECISE_STATIC sci-fi-portal-gate triangles=8500\nQUAY_DECOR_BATCH instances=129 multimesh_groups=12\nRIFT_RETRY true fresh encounter"
+  },
+  {
+    "task": "shear_sweep_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.58,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS beam ends on release\nPASS spire upper section released after two seams\nSHEAR_SWEEP_GATE 6/6 hits=3 collapse=1"
+  },
+  {
+    "task": "echo_forge_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 6.97,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS thermal recovery unlocks next cast\nPASS reclaimer yields +5 and exact run progression\nECHO_FORGE_GATE 63/63 purchases=16 native scene and explicit shop fixture"
+  },
+  {
+    "task": "vault_effects_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 6.39,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Solar Prism reaches and damages actual distant support\nPASS Ember Key lowers real beam heat over same held interval\nVAULT_EFFECTS_GATE 9/9 normal_arc_m=3.0666675567627 upgraded_arc_m=3.73332786560059 base_heat=0.62 ember_heat=0.48"
+  },
+  {
+    "task": "frontiers/profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 1.3,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS original story save unchanged\nPASS backup recovers last known valid state\nFRONTIER_PROFILE_GATE 9/9"
+  },
+  {
+    "task": "frontiers/mission_profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 0.95,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS reload derives completed state from valid relics/arrays\nPASS original Chapter save unchanged\nMISSION_PROFILE_GATE 9/9"
+  },
+  {
+    "task": "frontiers/relic_profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 1.45,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS failed persistence rolls back recall\nPASS original chapter save byte-identical\nRELIC_PROFILE_GATE 14/14"
+  },
+  {
+    "task": "frontiers/companion_profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 0.72,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Warden recall persists no active companion\nPASS reload both bonded and recalled\nCOMPANION_PROFILE_GATE 9/9"
+  },
+  {
+    "task": "frontiers/guardian_fixture",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 10.99,
+    "failures": [],
+    "errors": [],
+    "summary": "TITAN pos=(498.1736, 8.009166, 68.55799) guard=72.9 animated=2H_Melee_Attack_Chop hp=390.0\nPASS Ion revisit restores same encounter with bounded actor count\nGUARDIAN_FIXTURE 9/9 spawns=5 unloads=4 peak=2"
+  },
+  {
+    "task": "p11a/extended_route",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 116.04,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS new and old reward ledger persisted\nPASS independent save reload all six and chosen covenant\nP11A_EXTENDED_ROUTE 57/57 walk_m=677.045120790601 entries=3 exits=3 rewards=[\"clockwork\", \"verdant\", \"cairn\", \"tide\", \"mirage\", \"astral\"]"
+  },
+  {
+    "task": "frontiers/expedition_effect_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 5.36,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Recall offered at actual switchyard\nPASS Recall removes active body\nEXPEDITION_EFFECT_GATE 11/11"
+  },
+  {
+    "task": "p12a/earned_currency_route",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 117.39,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS new and old reward ledger persisted\nPASS independent save reload all six and chosen covenant\nP12A_EARNED_CURRENCY_ROUTE 63/63 walk_m=677.119330570102 entries=3 exits=3 rewards=[\"clockwork\", \"verdant\", \"cairn\", \"tide\", \"mirage\", \"astral\"]"
+  },
+  {
+    "task": "frontiers/encounter_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 25.05,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS archive via existing Atlas button\nPASS archive returns to active exploration\nFRONTIER_ENCOUNTER_ROUTE 17/17 walk_m=371.247565805912 casts=6 hostile_hits=1 player_hits=7 spawns=3 hp=104.0"
+  },
+  {
+    "task": "frontiers/architecture_fixture",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 13.67,
+    "failures": [],
+    "errors": [],
+    "summary": "SITE_WALK (503.0, 8.370399, 44.62429)\nPASS Crown court entrance and real floor\nARCHITECTURE_FIXTURE 21/21 director_max_us=96025 prop_max_us=25720"
+  },
+  {
+    "task": "frontiers/warden_fixture",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 13.68,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS optional native shrine record offers decode\nPASS optional record stored from input\nWARDEN_FIXTURE 10/10 actual_warden_hits=2"
+  },
+  {
+    "task": "frontiers/architecture_postcombat_fixture",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 9.46,
+    "failures": [],
+    "errors": [],
+    "summary": "SITE_WALK (503.0, 8.370398, 44.62442)\nPASS Crown court entrance and real floor\nARCHITECTURE_FIXTURE 21/21 director_max_us=42579 prop_max_us=41990"
+  },
+  {
+    "task": "frontiers/lab_earned_interior",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 15.65,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS ascend real mezzanine ramp\nPASS upper floor reached\nLAB_EARNED_INTERIOR 10/10 walk_m=291.613017588854 hp=120.0 casts=1 pos=(197.4032, 2.820416, 32.65038) defeats=0"
+  },
+  {
+    "task": "p08/concord_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 6.41,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS failed write cannot change active covenant\nPASS invalid covenant rejected\nP09_CONCORD_GATE 15/15 selection=free actual_hp=94.3958333333334 max_hp=155.0"
+  },
+  {
+    "task": "p10/landscape_gate",
+    "group": "historical",
+    "rc": 4,
+    "seconds": 1.29,
+    "failures": [
+      "FAIL four runtime families ready, no source fallback",
+      "FAIL factory_blank three descending actual native LOD meshes",
+      "FAIL factory_cornice three descending actual native LOD meshes",
+      "FAIL factory_dado three descending actual native LOD meshes"
+    ],
+    "errors": [],
+    "summary": "PASS fort arch central opening is not blocked by box collider\nPASS fort arch upper structure retains collision\nP10_LANDSCAPE_GATE 53/57 terrain_samples=462 max_error=0.00005021885874 requests=7 max_parse_us=4805"
+  },
+  {
+    "task": "p08/defeat_retry",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 13.65,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS voluntary exit remains possible without victory\nPASS legacy earned archive pair preserved\nP08_DEFEAT_RETRY 8/8 hits=7 defeats=1 entries=2 exits=2 rewards={  }"
+  },
+  {
+    "task": "p08/atlas_reward_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 8.53,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Cinder Heart accelerates actual cooldown by +15%\nPASS release a held ability does not carry it through exit\nP08_ATLAS_REWARD 6/6 cooldown=0.77 atlas_state=play local=(-0.000122, 0.000977, 3.506389)"
+  },
+  {
+    "task": "p10b/asset_landscape_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 0.97,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fort arch central opening is not blocked by box collider\nPASS fort arch upper structure retains collision\nP10B_LANDSCAPE_GATE 57/57 terrain_samples=462 max_error=0.00005021885874 requests=7 max_parse_us=238"
+  },
+  {
+    "task": "p10b/surface_campaign_gate",
+    "group": "historical",
+    "rc": 1,
+    "seconds": 2.03,
+    "failures": [
+      "FAIL all 18 site material identities"
+    ],
+    "errors": [],
+    "summary": "PASS all worlds now required closure gate\nPASS full chronology finishes after all worlds and covenant\nP10B_SURFACE_CAMPAIGN 41/42 identities=24"
+  },
+  {
+    "task": "p07/anomaly_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 22.16,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS six earned rewards survive independent reload\nPASS invalid and repeat reward rejected\nP07_ANOMALY_GATE 23/23 rewards=[\"signal_vault\", \"echo_silo\", \"glass_grove\", \"moon_archive\", \"ash_observatory\", \"hollow_cairn\"] actual=(508.0782, 12.938, 269.0006)"
+  },
+  {
+    "task": "p11a/migration_geometry_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 2.39,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS upgrade save round trip\nPASS new save restores all six and prior covenant\nP11A_MIGRATION_GEOMETRY 23/23 rays=584 max_error_m=0.00005154659796"
+  },
+  {
+    "task": "p10/cache_walk",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 13.81,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS old industrial family evicted when not used\nPASS no loading failures and bounded families\nP10_CACHE_WALK 5/5 walk_m=169.37991976738 clock=46.283333333332 evictions=3 resident=[\"boulder_01\", \"fern_02\", \"root_cluster_01\"] peak=6"
+  },
+  {
+    "task": "p11a/hazard_effect_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 10.32,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS reclaimed world retains unlocked return routes\nPASS environmental motion cleared after return\nP11A_HAZARD_EFFECT 12/12"
+  },
+  {
+    "task": "p11b/cover_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 5.34,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS coil reduces actual current impulse to 35 percent\nPASS return resets physically modeled environmental drift\nP11B_COVER_GATE 13/13 wave_count=0"
+  },
+  {
+    "task": "p10b/cache_walk",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 14.64,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS old industrial family evicted when not used\nPASS no loading failures and bounded families\nP10B_CACHE_WALK 5/5 walk_m=169.37991976738 clock=46.283333333332 evictions=3 resident=[\"boulder_01\", \"root_cluster_01\", \"fern_02\"] peak=6"
+  },
+  {
+    "task": "p12a/device_effect_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 3.86,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS ordinary discovery radius does not record 12m landmark\nPASS Survey Scope records actual landmark from extended 15m radius\nP12A_DEVICE_EFFECT_GATE 9/9"
+  },
+  {
+    "task": "p11b/tool_effect_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 6.02,
+    "failures": [],
+    "errors": [],
+    "summary": "WIND AFTER 0.19321295619011\nPASS harness applies actual reduced crosswind velocity\nP11B_TOOL_EFFECT_GATE 8/8"
+  },
+  {
+    "task": "p11b/ridge_combat",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 8.91,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS second ridge beast actually defeatable\nPASS fight route independently resolves same ridge contract\nP11B_RIDGE_COMBAT 7/7 walk_m=40.8160284906626 local_attacks=3"
+  },
+  {
+    "task": "p12a/responsive_input_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 2.33,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS (2400.0, 1080.0) scaled pause works\nPASS (2400.0, 1080.0) resume restores active input\nP12A_RESPONSIVE_INPUT_GATE 21/21"
+  },
+  {
+    "task": "p12a/economy_layout_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 3.97,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS inspect actual world detail row 5\nPASS journal closes directly into play\nP12A_ECONOMY_LAYOUT_GATE 105/105 sample_layouts=51 balance=990"
+  },
+  {
+    "task": "p12b/asset_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 1.13,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS marble_cliff_01 nor_gl 1K compressed + mipmaps\nPASS marble_cliff_01 Rough 1K compressed + mipmaps\nP12B_ASSET_GATE 40/40"
+  },
+  {
+    "task": "p12b2/field_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 2.37,
+    "failures": [],
+    "errors": [],
+    "summary": "FIELD_GROUP Rift count=18 solids=4 support=4 bad=0\nFIELD_MEM_RESOURCE_COUNT 7 support_cache=3 load_us={ \"chinese_console_table\": 3856, \"vintage_radio_transceiver\": 5977, \"brass_diya_lantern\": 5602, \"industrial_wall_sconce\": 4037, \"industrial_storage_cart\": 4004, \"barrel_03\": 3203, \"book_encyclopedia_set_01\": 5878 }\nP12B2_FIELD_GATE 30/30"
+  },
+  {
+    "task": "p11b/population_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 21.83,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS re-entry retains cleared precinct, residents still present\nPASS return cleans population and actor list\nP11B_POPULATION_GATE 35/35 walk_m=141.589889384806 local_attacks=2 tools=[\"sounding_coil\", \"beam_collimator\", \"ridge_harness\"]"
+  },
+  {
+    "task": "p13/gallery_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 16.85,
+    "failures": [],
+    "errors": [],
+    "summary": "GALLERY_FURNITURE_NATIVE astral count=72 bad=0\nPASS astral native population has 5 real actors\nP13_GALLERY_GATE 69/69"
+  },
+  {
+    "task": "p15/terrain_survey",
+    "group": "p15",
+    "rc": 0,
+    "seconds": 18.5,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS pass 476.0 maximum grade < 35%: 0.16543479905625\nPASS native collision ray agreement across all three passes: 81 rays\nP15_TERRAIN_SURVEY 7/7 max_y_delta=0.00000000000005 seam_error=0.0 collision_error=0.00004991117399 missing=0 meshes=300 native_bodies=9"
+  },
+  {
+    "task": "p15/pass_routes",
+    "group": "p15",
+    "rc": 0,
+    "seconds": 20.09,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS native player crossed passage 316.0 at (316.0034, 3.880069, 363.4409)\nPASS native player crossed passage 476.0 at (475.9995, 8.679763, 363.478)\nP15_PASS_ROUTES 3/3 ordinary_motion_m=249.558904439211 falls=0"
+  }
+]

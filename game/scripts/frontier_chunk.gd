@@ -43,7 +43,7 @@ func configure(owner:Node,t:Vector2i)->void:
     name="Sector_%02d_%02d"%[t.x,t.y]
 func _ready()->void:
     var ri=Map.region_index(coord.x+16)
-    terrain=MeshInstance3D.new();terrain.name="Terrain";terrain.mesh=make_mesh(tile,16);terrain.material_override=director.terrain_materials[ri];add_child(terrain)
+    terrain=MeshInstance3D.new();terrain.name="Terrain";terrain.mesh=make_mesh(tile,16);terrain.material_override=director.terrain_materials[director.terrain_index(tile)];add_child(terrain)
     collider=StaticBody3D.new();collider.name="TerrainCollision";collider.collision_layer=1;collider.collision_mask=1;add_child(collider)
     var col=CollisionShape3D.new();col.shape=terrain.mesh.create_trimesh_shape()
     if col.shape is ConcavePolygonShape3D:col.shape.backface_collision=true
@@ -85,7 +85,7 @@ static func make_mesh(t:Vector2i,divisions:int)->ArrayMesh:
             normals.append(Vector3(-hx,1,-hz).normalized())
             var tangent=Vector3(1,hx,0).normalized();tangents.append_array(PackedFloat32Array([tangent.x,tangent.y,tangent.z,1.0]))
             var w=SurfaceIdentity.weights(x,z)
-            colors.append(Color(1.0-smoothstep(2.6,5.5,Map.route_distance(x,z)),w.x,w.y,w.z))
+            colors.append(Color(1.0-smoothstep(2.6,5.5,Map.visual_route_distance(x,z)),w.x,w.y,w.z))
             uv.append(Vector2(x,z)*.44)
     for iz in range(divisions):
         for ix in range(divisions):
@@ -98,7 +98,7 @@ func _offset_ground(loc:Vector3,dx:float,dz:float)->Vector3:
     return _loc(coord.x+loc.x+dx,coord.y+loc.z+dz)
 
 func _clear(x:float,z:float,clearance:float)->bool:
-    if Map.route_distance(x,z)<clearance or Arch.reserve(x,z):return false
+    if Map.visual_route_distance(x,z)<clearance or Arch.reserve(x,z):return false
     if absf(x-318.0)<11.0 and absf(z-287.0)<7.0:return false
     for d in Chronology.REALMS:
         if absf(x-float(d.x))<9.0 and absf(z-Data_gate_z(d))<11.0:return false
@@ -106,6 +106,7 @@ func _clear(x:float,z:float,clearance:float)->bool:
         if absf(x-d.x)<d.sz.x*.56+1.0 and absf(z-d.z)<d.sz.z*.56+1.0:return false
     for p in Map.POIS:
         if Vector2(x-float(p.x),z-float(p.z)).length()<9.5:return false
+        if p.kind=="southline" and Vector2(x-p.x-16.0,z-p.z-5.0).length()<maxf(p.size.x,p.size.z)*.7+3.0:return false
         if p.kind=="anomaly":
             if Vector2(x-float(p.x)-11.0,z-float(p.z)+10.0).length()<7.5:return false
             var station:Vector2=preload("res://scripts/field_art.gd").HISTORIC_STATIONS[p.id]
@@ -131,7 +132,7 @@ func _rock_collision(local:Vector3,height:float)->void:
 func _plan_props(ri:int)->void:
     var rng=RandomNumberGenerator.new();rng.seed=5603+tile.x*8191+tile.y*3211
     var picks=([["poly-moss-rock-01",1.4],["poly-moss-rock-04",1.5]] if ri==0 else [["poly-real-tree",9.5],["poly-real-tree",8.2],["green-fern-frond",1.0],["poly-moss-rock-04",2.5]]) if ri<2 else [["poly-ash-tree",7.0],["poly-crown-rock",4.0],["poly-crown-rock",2.3]]
-    var desired=([7,30,16] if tile.y<5 else [10,23,20])[ri]
+    var desired=([7,30,16] if tile.y<5 else [10,23,20] if tile.y<10 else [12,16,13])[ri]
     var accepted:Array[Vector2]=[]
     for j in range(desired*4):
         if prop_plan.size()>=desired:break
@@ -217,6 +218,11 @@ func _place_landmark(ri:int,poi:Dictionary)->void:
     var loc=_loc(x,z);landmark_count+=1
     var color:Color=Map.REGIONS[ri].color
     if poi.kind=="anomaly":return # interactive shrine belongs to anomaly director
+    if poi.kind=="southline":
+        # Actual authored structure with solid collision sits behind the interaction court.
+        _old_model(poi.slug,_offset_ground(loc,16.0,5.0),poi.size,0.0,true)
+        _marker(_offset_ground(loc,-5.5,-2.0),poi.name,poi.color)
+        return
     if poi.kind=="hero_backdrop":
         _hero_backdrop(poi,loc);return
     if poi.kind=="industrial_site":
