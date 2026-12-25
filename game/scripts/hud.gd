@@ -242,7 +242,7 @@ func to_design(point:Vector2)->Vector2:return (point-ui_offset)/maxf(ui_scale,.0
 func _layout()->void:
     if ui!=null:_measure_ui();show_state(state)
 func _world_inspect(i:int)->void:
-    world_selection=clampi(i,0,Chronology.REALMS.size()-1);show_state("frontier_map")
+    world_selection=clampi(i,0,Chronology.ALL_REALMS.size()-1);show_state("frontier_map")
 func _map_page(i:int)->void:
     frontier_page=i;frontier_archive=i==1;show_state("frontier_map")
 func _vault_card_rect(index:int)->Rect2:
@@ -318,17 +318,17 @@ func show_state(next:String)->void:
     elif next=="frontier_map":
         if frontier_page==2:
             var roww=minf(374.,w*.30)
-            var rowh=minf(75.,(h-200.)/6.)
-            for i in range(Chronology.REALMS.size()):
-                var d=Chronology.REALMS[i]
-                var state0="TRUTH RESTORED" if frontier_realms.has(d.id) else "SEAM ACCESSIBLE" if Chronology.eligible(d,frontier_anomalies,frontier_realms) else "SEALED"
+            var rowh=minf(75.,(h-200.)/float(Chronology.ALL_REALMS.size()))
+            for i in range(Chronology.ALL_REALMS.size()):
+                var d=Chronology.ALL_REALMS[i]
+                var state0="TRUTH RESTORED" if frontier_realms.has(d.id) else "SEAM ACCESSIBLE" if Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord) else "SEALED"
                 var label=("%02d  "%(i+1))+str(d.name)+"\n"+state0
                 var b=_button(label,Vector2(34,108+i*rowh),Vector2(roww,rowh-9),func():_world_inspect(i),i==world_selection)
-                b.icon=null;b.add_theme_font_size_override("font_size",20);b.add_theme_stylebox_override("normal",_style(Color(.09,.17,.19) if i==world_selection else Color(.035,.065,.086),d.color if i==world_selection else Color(.18,.28,.33),2))
+                b.icon=null;b.add_theme_font_size_override("font_size",15);b.add_theme_stylebox_override("normal",_style(Color(.09,.17,.19) if i==world_selection else Color(.035,.065,.086),d.color if i==world_selection else Color(.18,.28,.33),2))
         var start=w-862.
         _button("MAP" if frontier_page!=0 else "MAP / ACTIVE",Vector2(start,h-60),Vector2(162,44),func():_map_page(0),frontier_page==0)
         var relic_tab=_button("RELIC ARCHIVE",Vector2(start+174,h-60),Vector2(173,44),func():_map_page(1),frontier_page==1);relic_tab.add_theme_font_size_override("font_size",16)
-        _button("WORLDS / 6",Vector2(start+359,h-60),Vector2(188,44),func():_map_page(2),frontier_page==2)
+        _button("WORLDS / %d"%Chronology.ALL_REALMS.size(),Vector2(start+359,h-60),Vector2(188,44),func():_map_page(2),frontier_page==2)
         _button("RETURN TO PLAY",Vector2(w-302,h-60),Vector2(270,44),func():journal_close_requested.emit(),true)
     elif next=="journal":
         _button("BACK TO SIGNAL  ›",Vector2(w-250,h-70),Vector2(224,48),func():journal_close_requested.emit(),true)
@@ -590,7 +590,7 @@ func _draw()->void:
         _label(Vector2(229,109),"%d/%d"%[ceili(frontier_hp),int(frontier_max_hp)],13,MINT)
         draw_rect(Rect2(36,116,272,6),Color(.17,.20,.28))
         draw_rect(Rect2(36,116,272*clampf(frontier_hp/frontier_max_hp,0,1),6),MINT.lerp(Color(1,.24,.15),1-frontier_hp/frontier_max_hp))
-        _fit(Vector2(36,142),realm_status.split("  •  ",true,1)[1] if not realm_status.is_empty() and "  •  " in realm_status else "RELICS %d/9   ·   TRUTHS %d/6"%[owned,frontier_realms.size()],13,272.,PALE)
+        _fit(Vector2(36,142),realm_status.split("  •  ",true,1)[1] if not realm_status.is_empty() and "  •  " in realm_status else "RELICS %d/9   ·   TRUTHS %d/9"%[owned,frontier_realms.size()],13,272.,PALE)
         var companion="RETURN THROUGH THE SEAM" if frontier_mode and not realm_name.is_empty() else "SCOUT ACTIVE" if frontier_scout else "WARDEN ACTIVE" if frontier_warden else "SIGNAL RESTORED" if frontier_complete else "%d/%d DISCOVERED"%[frontier_discovered.size(),FrontierMap.POIS.size()]
         _label(Vector2(36,157),companion,11,zone_color)
         if not frontier_danger.is_empty():
@@ -822,6 +822,17 @@ func _realm_mark(c:Vector2,id:String,radius:float,tint:Color)->void:
         "mirage":
             var pts=PackedVector2Array([c+Vector2(0,-radius*.74),c+Vector2(radius*.53,0),c+Vector2(0,radius*.74),c+Vector2(-radius*.53,0),c+Vector2(0,-radius*.74)])
             draw_polyline(pts,tint,2,true);draw_line(pts[1],pts[3],tint,2,true);draw_line(pts[0],pts[2],tint,1.4,true)
+        "stormworks":
+            var pts=PackedVector2Array([c+Vector2(-radius*.21,-radius*.72),c+Vector2(radius*.36,-radius*.19),c+Vector2(-radius*.05,-radius*.19),c+Vector2(radius*.22,radius*.71),c+Vector2(-radius*.36,radius*.10),c+Vector2(radius*.0,radius*.10),c+Vector2(-radius*.21,-radius*.72)])
+            draw_polyline(pts,tint,2.5,true)
+        "silva":
+            for side in [-1,1]:
+                draw_arc(c+Vector2(side*radius*.20,0),radius*.48,-PI*.95,PI*.95,24,tint,2,true)
+            draw_line(c+Vector2(0,-radius*.65),c+Vector2(0,radius*.64),tint,2,true)
+        "embervault":
+            for j in range(6):
+                var v=Vector2.from_angle(j*TAU/6);draw_line(c+v*radius*.33,c+v*radius*.80,tint,2,true)
+            draw_circle(c,radius*.24,tint)
         "astral":
             for j in range(4):
                 var v=Vector2.from_angle(j*TAU/4.)
@@ -831,18 +842,18 @@ func _draw_world_ledger(w:float,h:float)->void:
     draw_rect(Rect2(Vector2.ZERO,design_size),Color(.009,.024,.039,.99))
     draw_rect(Rect2(0,0,w,5),AMBER)
     _label(Vector2(34,48),"CHRONOLOGY / WORLD LEDGER",33,PALE,true)
-    _label(Vector2(35,77),"NECESSARY TRUTHS  %d / 6    •    HISTORIC ARCHIVES  %d / 6    •    FIELD TOOLS  %d / 3"%[frontier_realms.size(),frontier_anomalies.size(),frontier_tools.size()],14,MINT)
+    _label(Vector2(35,77),"NECESSARY TRUTHS  %d / 9    •    HISTORIC ARCHIVES  %d / 6    •    FIELD TOOLS  %d / 3"%[frontier_realms.size(),frontier_anomalies.size(),frontier_tools.size()],14,MINT)
     var roww=minf(374.,w*.30)
-    var rowh=minf(75.,(h-200.)/6.)
-    for i in range(Chronology.REALMS.size()):
-        var d0=Chronology.REALMS[i];var yy=108+i*rowh
+    var rowh=minf(75.,(h-200.)/float(Chronology.ALL_REALMS.size()))
+    for i in range(Chronology.ALL_REALMS.size()):
+        var d0=Chronology.ALL_REALMS[i];var yy=108+i*rowh
         var restored=frontier_realms.has(d0.id)
-        var can_enter=Chronology.eligible(d0,frontier_anomalies,frontier_realms)
+        var can_enter=Chronology.eligible(d0,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord)
         var col=d0.color if can_enter else MUTED
         draw_rect(Rect2(34,yy,3,rowh-9),d0.color if restored or can_enter else Color(.2,.28,.32))
         var state0="TRUTH RESTORED" if restored else "SEAM ACCESSIBLE" if can_enter else "SEALED"
         _label(Vector2(44,yy+rowh-14),state0,10,col)
-    var d=Chronology.REALMS[clampi(world_selection,0,5)]
+    var d=Chronology.ALL_REALMS[clampi(world_selection,0,Chronology.ALL_REALMS.size()-1)]
     var right=34+roww+25.
     var panel=Rect2(right,108,w-right-34,h-202)
     _panel(panel,Color(.019,.037,.053,.98),d.color.darkened(.32))
@@ -850,7 +861,7 @@ func _draw_world_ledger(w:float,h:float)->void:
     _realm_mark(Vector2(panel.end.x-43,153),d.id,25,d.color)
     _fit(Vector2(right+26,142),str(d.name),31,panel.size.x-100,PALE,true)
     _label(Vector2(right+26,165),str(d.era),13,d.color)
-    var restored=frontier_realms.has(d.id);var accessible=Chronology.eligible(d,frontier_anomalies,frontier_realms)
+    var restored=frontier_realms.has(d.id);var accessible=Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord)
     var status="TRUTH RESTORED" if restored else "AVAILABLE / DISCOVER THE SEAM" if accessible else "SEALED / COMPLETE REQUIREMENTS"
     _label(Vector2(right+26,197),status,15,MINT if restored else AMBER)
     var nexty=_paragraph(str(d.lore),Vector2(right+26,225),panel.size.x-52,16,PALE)
@@ -862,6 +873,9 @@ func _draw_world_ledger(w:float,h:float)->void:
     for id in d.req:
         var mark="✓" if frontier_anomalies.has(id) else "○"
         needs.append(mark+" "+String(id).replace("_"," ").to_upper())
+    if d.has("southline_req"):
+        needs.append(("✓ " if frontier_southline.has(d.southline_req) else "○ ")+String(d.southline_req).replace("_"," ").to_upper())
+        needs.append(("✓ " if not frontier_concord.is_empty() else "○ ")+"CORE CONCORD")
     if d.has("previous"):needs.append(("✓ " if frontier_realms.has(d.previous) else "○ ")+String(Chronology.get_realm(d.previous).name))
     _fit(Vector2(right+26,nexty),"REQUIRED  /  "+"    •    ".join(needs),14,panel.size.x-52,MINT if accessible else MUTED)
     nexty+=32.
@@ -882,13 +896,13 @@ func _draw_world_ledger(w:float,h:float)->void:
     var lane_y=panel.end.y-45.
     if nexty<lane_y-35.:
         draw_line(Vector2(right+44,lane_y),Vector2(panel.end.x-195,lane_y),Color(.32,.48,.53,.48),2,true)
-        for i in range(Chronology.REALMS.size()):
-            var dd=Chronology.REALMS[i]
-            var xx=lerpf(right+44,panel.end.x-195,float(i)/5.)
+        for i in range(Chronology.ALL_REALMS.size()):
+            var dd=Chronology.ALL_REALMS[i]
+            var xx=lerpf(right+44,panel.end.x-195,float(i)/float(Chronology.ALL_REALMS.size()-1))
             _realm_mark(Vector2(xx,lane_y),dd.id,17,dd.color if frontier_realms.has(dd.id) else MUTED.darkened(.42))
         _label(Vector2(panel.end.x-165,lane_y-7),"THE CONCORD",13,AMBER)
         _fit(Vector2(panel.end.x-165,lane_y+15),"SEALED / %d OF 6"%frontier_realms.size() if frontier_realms.size()<6 else "CHOOSE COVENANT" if frontier_concord.is_empty() else frontier_concord.to_upper(),13,150,MINT)
-    _label(Vector2(34,h-26),"6 TRUTHS + COVENANT  /  ORDER IS YOURS",12,MUTED)
+    _label(Vector2(34,h-26),"6 CORE + 3 SECOND ACT TRUTHS  /  LIVING ACCORD",12,MUTED)
 
 func _input(event:InputEvent)->void:
     if state=="vault" and event is InputEventScreenDrag:
@@ -1127,9 +1141,9 @@ func _draw_frontier_map(w:float,h:float)->void:
             var recorded=frontier_southline.has(d.id)
             _fit(lower+Vector2(12,48+i*19),("✓ " if recorded else "◇ ")+d.name,11,200,MINT if recorded else PALE)
         _label(lower+Vector2(12,174),"%d / 6  •  COVENANT"%frontier_southline.size(),13,AMBER)
-    for d in Chronology.REALMS:
+    for d in Chronology.ALL_REALMS:
         var p0=Chronology.gate_pos(d);var at=_map_pos(p0.x,p0.z,area)
-        var ready=Chronology.eligible(d,frontier_anomalies,frontier_realms)
+        var ready=Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord)
         var tint=d.color if ready else MUTED
         var shape=PackedVector2Array([at+Vector2(0,-7),at+Vector2(6,0),at+Vector2(0,7),at+Vector2(-6,0),at+Vector2(0,-7)])
         draw_polyline(shape,tint,2.0,true)

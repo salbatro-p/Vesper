@@ -396,9 +396,9 @@ func _physics_process(dt:float)->void:
             safe_timer=0.0
             if player.is_on_floor() and p.z>10 and p.z<Map.DEPTH-10.0 and p.x<544 and danger_label.is_empty():last_safe=p+Vector3.UP*.7
         hazard_time+=dt;_update_hazards(dt)
-        max_hp=(150.0 if player.upgrades.get("reserve",false) else 120.0)+(20.0 if profile.owned("veil_hunter") else 0.0)+(35.0 if profile.owned("crown_titan") else 0.0)+(25.0 if profile.expedition_complete else 0.0)+(15.0 if profile.anomalies.has("hollow_cairn") else 0.0)+(20.0 if profile.realm_rewards.has("verdant") else 0.0)+(10.0 if profile.concord=="reunite" else 0.0)+(15.0 if profile.southline_rewards.has("rain_archive") else 0.0)
+        max_hp=(150.0 if player.upgrades.get("reserve",false) else 120.0)+(20.0 if profile.owned("veil_hunter") else 0.0)+(35.0 if profile.owned("crown_titan") else 0.0)+(25.0 if profile.expedition_complete else 0.0)+(15.0 if profile.anomalies.has("hollow_cairn") else 0.0)+(20.0 if profile.realm_rewards.has("verdant") else 0.0)+(10.0 if profile.concord=="reunite" else 0.0)+(15.0 if profile.southline_rewards.has("rain_archive") else 0.0)+(15.0 if profile.realm_rewards.has("silva") else 0.0)
         recovery=maxf(0,recovery-dt)
-        if recovery<=0:hp=minf(max_hp,hp+dt*(7.0 if player.upgrades.get("medic",false) else 4.0)*(1.35 if profile.owned("veil_watcher") else 1.0)*(1.25 if profile.anomalies.has("moon_archive") else 1.0)*(1.25 if profile.realm_rewards.has("tide") else 1.0)*(1.15 if profile.southline_rewards.has("iron_cistern") else 1.0))
+        if recovery<=0:hp=minf(max_hp,hp+dt*(7.0 if player.upgrades.get("medic",false) else 4.0)*(1.35 if profile.owned("veil_watcher") else 1.0)*(1.25 if profile.anomalies.has("moon_archive") else 1.0)*(1.25 if profile.realm_rewards.has("tide") else 1.0)*(1.15 if profile.southline_rewards.has("iron_cistern") else 1.0)*(1.15 if profile.realm_rewards.has("stormworks") else 1.0))
         if hp<=0:
             _respawn()
     elif active and p.x<56:

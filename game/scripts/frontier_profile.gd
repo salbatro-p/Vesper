@@ -56,9 +56,14 @@ func select_concord(id:String,save:bool)->bool:
     var old=concord;concord=id
     if save and persist()!=OK:concord=old;return false
     return true
+func chapter_two_complete()->bool:
+    if not world_story_complete() or not southline_complete():return false
+    for d in Chronology.SECOND_REALMS:
+        if not realm_rewards.has(d.id):return false
+    return true
 func complete_realm(id:String,save:bool)->bool:
     var d=Chronology.get_realm(id)
-    if d.is_empty() or realm_rewards.has(id) or not Chronology.eligible(d,anomalies,realm_rewards):return false
+    if d.is_empty() or realm_rewards.has(id) or not Chronology.eligible(d,anomalies,realm_rewards,southline_rewards,concord):return false
     realm_rewards[id]=true
     if save and persist()!=OK:realm_rewards.erase(id);return false
     return true
@@ -187,6 +192,11 @@ func load_profile()->void:
     concord=""
     var saved_concord=str(cfg.get_value("frontier","concord",""))
     if saved_concord in ["shelter","reunite","free"] and realm_rewards.has("clockwork") and realm_rewards.has("verdant") and realm_rewards.has("cairn"):concord=saved_concord
+    # Second-act records are validated only after the core truths, Southline
+    # prerequisites and original Concord have been independently recovered.
+    if saved_realms is Dictionary:
+        for d in Chronology.SECOND_REALMS:
+            if saved_realms.get(d.id,false)==true and Chronology.eligible(d,anomalies,realm_rewards,southline_rewards,concord):realm_rewards[d.id]=true
     var saved_relays=cfg.get_value("frontier","relays",{})
     if saved_relays is Dictionary:
         for d in Story.RELAYS:

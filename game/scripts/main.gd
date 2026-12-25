@@ -637,7 +637,7 @@ func _sync_frontiers()->void:
     hud.frontier_southline=f.profile.southline_rewards.duplicate()
     hud.realm_data=f.realms.realm.duplicate() if f.realms.active else {}
     hud.realm_local=player.position-Vector3(2000,0,0) if f.realms.active else Vector3.ZERO
-    hud.realm_seals=(f.realms.extension.circuit.duplicate() if f.realms.realm.has("style") else f.realms.seals_found.duplicate()) if f.realms.active else {}
+    hud.realm_seals=(f.realms.second_act.done.duplicate() if preload("res://scripts/chronology_data.gd").second(f.realms.realm.id) else f.realms.extension.circuit.duplicate() if f.realms.realm.has("style") else f.realms.seals_found.duplicate()) if f.realms.active else {}
     hud.realm_guardian=(f.realms.guardian.position-Vector3(2000,0,0)) if f.realms.active and is_instance_valid(f.realms.guardian) and not f.realms.guardian.dead else Vector3.INF
     hud.realm_contract=f.realms.population.contract.duplicate() if f.realms.active else {}
     hud.realm_testimony=f.realms.population.contract.get("story","") if f.realms.active and f.profile.realm_lore.has(f.realms.realm.id) else ""

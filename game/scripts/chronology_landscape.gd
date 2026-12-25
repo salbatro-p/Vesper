@@ -21,6 +21,20 @@ static func corridor(id:String,x:float,z:float)->float:
  return maxf(0,distance)
 static func height(id:String,x:float,z:float)->float:
  var d=corridor(id,x,z)
+ if Data.second(id):
+  var district=Data.get_realm(id);var shoulder=INF
+  for q in district.sites:
+   for side in [-1,1]:
+    var center=Vector2(side*(absf(q.x)+13.0),q.y)
+    shoulder=minf(shoulder,Vector2(x,z).distance_to(center))
+  d=minf(d,shoulder)
+ if id=="stormworks":
+  # Metal valley with hills and spaced power basins, graded central path.
+  return (2.9*sin(x*.12+z*.07)+3.0*pow(absf(cos(z*.064-x*.07)),2.1))*smoothstep(4.0,16.0,d)
+ if id=="silva":
+  return (clampf(z,0.,162.)*.035+3.5*sin(x*.13-z*.052)*smoothstep(3.5,13.0,d))*smoothstep(-3.0,6.0,z)
+ if id=="embervault":
+  return (clampf(z,0.,175.)*.043+4.7*pow(absf(sin(x*.12+z*.055)),1.9)*smoothstep(4.0,17.0,d))*smoothstep(-3.0,7.0,z)
  if id=="tide":
   var bank=minf(absf(z-31.0),absf(z-60.0))
   var ramp=smoothstep(28.,35.,x)
@@ -162,7 +176,10 @@ static func material(id:String)->ShaderMaterial:
   var recipes={
    "tide":["damp_beach_sand","cobblestone_floor_04","seaworn_sandstone_brick","weathered_planks"],
    "mirage":["sand_01","red_sandstone_pavement","large_sandstone_blocks","red_sandstone_pavement"],
-   "astral":["snow_01","snow_03","marble_cliff_01","snow_03"]
+   "astral":["snow_01","snow_03","marble_cliff_01","snow_03"],
+   "stormworks":["weathered_planks","cobblestone_floor_04","seaworn_sandstone_brick","weathered_planks"],
+   "silva":["cobblestone_floor_04","red_sandstone_pavement","marble_cliff_01","cobblestone_floor_04"],
+   "embervault":["red_sandstone_pavement","large_sandstone_blocks","large_sandstone_blocks","red_sandstone_pavement"]
   }
   var recipe:Array=recipes[id]
   for j in range(3):
@@ -173,24 +190,30 @@ static func material(id:String)->ShaderMaterial:
    if j<2:m.set_shader_parameter(prefix+"_rough",load(path+"Rough.jpg"))
   m.set_shader_parameter("plaza_albedo",load("res://assets/textures/p12b/"+recipe[3]+"/Diffuse.jpg"))
   m.set_shader_parameter("plaza_normal",load("res://assets/textures/p12b/"+recipe[3]+"/nor_gl.jpg"))
-  m.set_shader_parameter("culture",["tide","mirage","astral"].find(id)+1)
+  m.set_shader_parameter("culture",["tide","mirage","astral","stormworks","silva","embervault"].find(id)%3+1)
   m.set_shader_parameter("ground_tint",Color(1.0,1.0,1.0))
   m.set_shader_parameter("path_tint",Color(1.0,1.0,1.0))
   m.set_shader_parameter("ground_scale",1.35 if id=="tide" else 1.7 if id=="mirage" else 1.1)
 
  return m
-static func build(id:String,parent:Node3D)->Dictionary:
- var surface_path="res://assets/models/p10/terrain_"+id+".res"
- var surface=load(surface_path) as ArrayMesh if ResourceLoader.exists(surface_path) else null
+static func terrain_path(id:String,collision:bool=false)->String:
+ return ("res://assets/models/p17/" if Data.second(id) else "res://assets/models/p10/")+"terrain_"+id+("_collision.res" if collision else ".res")
+static func build(id:String,parent:Node3D,preloaded:Dictionary={})->Dictionary:
+ var begin=Time.get_ticks_usec()
+ var surface_path=terrain_path(id)
+ var surface=preloaded.get("mesh") as ArrayMesh
+ if not surface and ResourceLoader.exists(surface_path):surface=load(surface_path) as ArrayMesh
+ var baked=is_instance_valid(surface)
  if not surface:surface=ArrayMesh.new();surface.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays(id))
  var root=StaticBody3D.new();root.name="SculptedTerrain";parent.add_child(root)
  var visual=MeshInstance3D.new();visual.name="TerrainRender";visual.mesh=surface;visual.material_override=material(id);root.add_child(visual)
- var shape_path="res://assets/models/p10/terrain_"+id+"_collision.res"
- var shape=load(shape_path) as ConcavePolygonShape3D if ResourceLoader.exists(shape_path) else null
+ var shape_path=terrain_path(id,true)
+ var shape=preloaded.get("collision") as ConcavePolygonShape3D
+ if not shape and ResourceLoader.exists(shape_path):shape=load(shape_path) as ConcavePolygonShape3D
  if not shape:shape=surface.create_trimesh_shape();shape.backface_collision=true
  var collision=CollisionShape3D.new();collision.name="TerrainMatch";collision.shape=shape;root.add_child(collision)
  var ext=Data.extent(id);var width=int(ext.x)*2+1;var depth=int(ext.y)+4
- return {"root":root,"visual":visual,"collision":collision,"vertices":width*depth,"triangles":(width-1)*(depth-1)*2}
+ return {"root":root,"visual":visual,"collision":collision,"vertices":width*depth,"triangles":(width-1)*(depth-1)*2,"baked":baked,"build_us":Time.get_ticks_usec()-begin}
 static func hazard_ring(id:String,c:Vector2,r0:float,r1:float)->ArrayMesh:
  var verts=PackedVector3Array();var ids=PackedInt32Array()
  for i in range(49):

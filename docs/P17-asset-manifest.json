@@ -1,0 +1,122 @@
+{
+  "archive": "libfile_bbfa83cfa4b88191b419970ca9465b54",
+  "sha256": "d7532e08c2f253e8e924139d3e9384792e1de35ea816dd60a9a516c0c49c982b",
+  "files": {
+    "game/scripts/frontier_combat.gd": {
+      "sha256": "2c975bc69b81f12d5103d36639105cfdb68f771cb8efe3363e505831c9327f11",
+      "bytes": 21019
+    },
+    "game/scripts/frontier_profile.gd": {
+      "sha256": "d66a704aa2b0be13e14c0e8ef6c289c7693f044516ae0c738640f78e34a546b8",
+      "bytes": 12680
+    },
+    "game/scripts/main.gd": {
+      "sha256": "eefca5dea3a2f9729644753ba24fe71612498d4fcdfc5ac2f020f78e843c98f9",
+      "bytes": 29966
+    },
+    "game/scripts/chronology_dressing.gd": {
+      "sha256": "653e08f077397da341e8209bf684a3325264812dc729c61aac6d2a948705914b",
+      "bytes": 9255
+    },
+    "game/scripts/chronology_second_act.gd.uid": {
+      "sha256": "b84aea8a8741ee4512ee6e602425fa2bc8c9ce7736c14c6c80532f5d8f1a6cfa",
+      "bytes": 20
+    },
+    "game/scripts/frontier_map.gd": {
+      "sha256": "535e13ed56094baf871e078637308e603fdaf0213eedd64c48b1f4eef41e1afd",
+      "bytes": 14405
+    },
+    "game/scripts/chronology_second_act.gd": {
+      "sha256": "6189dfab6ccfe404702a843a679da63764af927c2a8240835270068e91e1bd2f",
+      "bytes": 12165
+    },
+    "game/scripts/frontiers.gd": {
+      "sha256": "6cb0ccd9c72b356c62d969d6f88e24aac6090d4a438e80a1303f4b38efe07f8c",
+      "bytes": 30072
+    },
+    "game/scripts/chronology_costume.gd": {
+      "sha256": "1c055aa34b0b8e35de1e0a7cf8c7e19365deb667d3c92c8880e1d069eb2aee60",
+      "bytes": 6546
+    },
+    "game/scripts/chronology_data.gd": {
+      "sha256": "3ded2c41b0bb79c073fd28acf6139d9c9c318e999fc73243f0355e42a5ffe714",
+      "bytes": 10299
+    },
+    "game/scripts/vault.gd": {
+      "sha256": "70e8ba302b42aaca65b4103bf170c04d42a7c2a7048301df23e787a9f071c01f",
+      "bytes": 12360
+    },
+    "game/scripts/frontier_chunk.gd": {
+      "sha256": "3228cbedaab4bbb033bedca0f54bd08ae56a3001cdebcac740ef75ef9a2c2191",
+      "bytes": 18496
+    },
+    "game/scripts/chronology_realms.gd": {
+      "sha256": "30d2b1ac34268b13b1b2b7b305ae38b8ed0473516eee89f6355d42654cf09841",
+      "bytes": 40484
+    },
+    "game/scripts/chronology_landscape.gd": {
+      "sha256": "15508bd21a91bb601f7a8a513255b8839821e07bdd0df9fb01d77456de9e22eb",
+      "bytes": 13471
+    },
+    "game/scripts/hud.gd": {
+      "sha256": "82d99efc444125d0de49469a48e116369e5bde27ae9f814be32d4fa049671f0c",
+      "bytes": 74980
+    },
+    "game/qa/p17/world_ledger_gate.gd": {
+      "sha256": "42e6b14385b27dbb1ae44ae3b8034706c4226188fababc3aa3acea8c0ededf8b",
+      "bytes": 2604
+    },
+    "game/qa/p17/prepare_blender_review.py": {
+      "sha256": "003897cb0eb72428b6aff567704afde8886a2e3a0b9ad41f5bbe0efc6689fc91",
+      "bytes": 1814
+    },
+    "game/qa/p17/second_act_geometry.gd": {
+      "sha256": "a8d682e318f2199374bdb4204637a339160c7ca17b96d460bb94d3599c86c6ed",
+      "bytes": 3524
+    },
+    "game/qa/p17/bake_second_act.gd": {
+      "sha256": "789227a0ea1cc020669270a3f189f7b3a36b8db579980c6154dd4d0faf01d49f",
+      "bytes": 1099
+    },
+    "game/qa/p17/second_act_route.gd": {
+      "sha256": "15f869571d8a448e2164a0ce5f8f1da2959f12f68e48e0c31046bc3f3df6cb68",
+      "bytes": 9087
+    },
+    "game/qa/p17/export_second_act.gd": {
+      "sha256": "1eea61efca27c4ba0c83850efb2e6d0b586d43d2be92c2bee30996a55d45dee6",
+      "bytes": 2792
+    },
+    "game/qa/p17/return_probe.gd": {
+      "sha256": "479657b6350ec284645fdb22329b3d2935cecef20217930719c70924d370ba28",
+      "bytes": 1128
+    },
+    "game/qa/p17/review_second_act.py": {
+      "sha256": "d99f29a6cdf9789c3ef65ed3db1c4fd70d3b1c9478a7fa0a6551c2306b1d41e9",
+      "bytes": 1788
+    },
+    "game/assets/models/p17/terrain_silva_collision.res": {
+      "sha256": "f132ec1d3536c643589d7b24ef81ee82662a600e32abaef951c4ad9bbd4538c6",
+      "bytes": 297089
+    },
+    "game/assets/models/p17/terrain_stormworks_collision.res": {
+      "sha256": "04e6e142c0e495e0034934425ba0e4fea6a9505bcaf9eec1dcc5a85ae295ee9d",
+      "bytes": 267631
+    },
+    "game/assets/models/p17/terrain_stormworks.res": {
+      "sha256": "e275e08d482d97421e435327aee24bcdb430d4c6962fe6e35ef4387bdfe7c71a",
+      "bytes": 312945
+    },
+    "game/assets/models/p17/terrain_embervault_collision.res": {
+      "sha256": "7b346adafd5f20411e960d42e9671505b37be606c14bd4aacfa556aee3c2564c",
+      "bytes": 334506
+    },
+    "game/assets/models/p17/terrain_embervault.res": {
+      "sha256": "68374c0dcdebd9a18ceb3fbd42ef79ded43da24add9b6ba44ade1fc1ba135768",
+      "bytes": 396518
+    },
+    "game/assets/models/p17/terrain_silva.res": {
+      "sha256": "fc5fc9bbb7e9bded97c6d34d29bdd5ae4d57c25ef80e894f1bd8cb7b9721d2f4",
+      "bytes": 345946
+    }
+  }
+}

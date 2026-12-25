@@ -100,7 +100,7 @@ func _offset_ground(loc:Vector3,dx:float,dz:float)->Vector3:
 func _clear(x:float,z:float,clearance:float)->bool:
     if Map.visual_route_distance(x,z)<clearance or Arch.reserve(x,z):return false
     if absf(x-318.0)<11.0 and absf(z-287.0)<7.0:return false
-    for d in Chronology.REALMS:
+    for d in Chronology.ALL_REALMS:
         if absf(x-float(d.x))<9.0 and absf(z-Data_gate_z(d))<11.0:return false
     for d in BACKDROPS:
         if absf(x-d.x)<d.sz.x*.56+1.0 and absf(z-d.z)<d.sz.z*.56+1.0:return false
@@ -118,7 +118,7 @@ func _clear(x:float,z:float,clearance:float)->bool:
         var radius=9.0 if d.role=="giant" else 4.0
         if Vector2(x-float(d.x),z-float(d.z)).length()<radius:return false
     return true
-func Data_gate_z(d:Dictionary)->float:return Map.south_route_z(d.x)+8.0
+func Data_gate_z(d:Dictionary)->float:return float(d.get("gate_z",Map.south_route_z(d.x)+8.0))
 func _ground_prop(body:StaticBody3D,shape:Shape3D,pos:Vector3)->void:
     body.position=pos;body.collision_layer=1;body.collision_mask=1;add_child(body)
     var col=CollisionShape3D.new();col.shape=shape;body.add_child(col)

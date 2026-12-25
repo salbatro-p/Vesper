@@ -7,12 +7,16 @@ const Dressing=preload("res://scripts/chronology_dressing.gd")
 var dressing=Dressing.new()
 const Extension=preload("res://scripts/chronology_extension.gd")
 var extension=Extension.new()
+const SecondAct=preload("res://scripts/chronology_second_act.gd")
+var second_act=SecondAct.new()
 const Population=preload("res://scripts/chronology_population.gd")
 var population=Population.new()
 var per_actor_attack:Dictionary={}
 var hit_feedback:Dictionary={}
 var local_attacks:=0
 var terrain_record:Dictionary={}
+var second_mesh_warm:Dictionary={}
+var second_mesh_cache:Dictionary={}
 var ring_center:=Vector2.ZERO
 var next_ring_update:=0.0
 const Map=preload("res://scripts/frontier_map.gd")
@@ -54,12 +58,15 @@ const TESTIMONIES={
  "cairn":"The first sun did not die. The three nations heard the same warning at different moments and each sealed its own door. The thing beneath the seams feeds on isolation, not on time. Carry our oath into the White Meridian.",
  "tide":"Our charts show the same refugees reaching different centuries. It is not time that has erased them: the closed seams divided their memories. The Compass will keep you steady as you return.",
  "mirage":"Three lenses project three true histories. None can replace the others. A single account of the catastrophe is itself a trap. Carry this Cipher; you need every truth.",
+ "stormworks":"The storm cities did not generate power by stealing time. They shared it over three bridges. The first catastrophe began when someone broke that agreement; this core reconnects the living signal.",
+ "silva":"The forest remembers every traveler, not just one chosen ruler. The arches keep the nomads' promise: nobody is excluded from the routes between worlds.",
+ "embervault":"The titans made an oath that no era could be sacrificed to protect another. The nine truths now agree. The seal is not a weapon against another civilization but a promise that each history will survive.",
  "astral":"The observatory measured a space outside all six histories. The seam does not need to imprison them. At the Concord, your covenant will determine whether they share their futures. Take our Anchor."
 }
 signal information(message:String)
 signal transmission(title:String,line:String)
 
-func setup(f:Node)->void:frontier=f;world=f.world;player=f.player;extension.setup(self);population.setup(self)
+func setup(f:Node)->void:frontier=f;world=f.world;player=f.player;extension.setup(self);population.setup(self);second_act.setup(self)
 func _exit_tree()->void:dressing.drain()
 func _flat(a:Vector3,b:Vector3)->float:return Vector2(a.x-b.x,a.z-b.z).length()
 func _mat(c:Color,rough:float=.68,metal:float=.18,emission:float=0.0)->StandardMaterial3D:return world._mat(c,rough,metal,emission)
@@ -107,7 +114,7 @@ func _animate_fold(f:Dictionary,amount:float)->void:
   var erected=Vector3(side*(2.4+.13*sin(tier)),.9+tier*1.78,0)
   piece.position=collapsed.lerp(erected,amount)
   piece.rotation=Vector3(0.0,side*(1.1-amount*.95),side*(.75-amount*.7)+sin(clock*1.1+j)*.08*(1.0-amount))
-func _available(d:Dictionary)->bool:return Data.eligible(d,frontier.profile.anomalies,frontier.profile.realm_rewards)
+func _available(d:Dictionary)->bool:return Data.eligible(d,frontier.profile.anomalies,frontier.profile.realm_rewards,frontier.profile.southline_rewards,frontier.profile.concord)
 func _create_gate(d:Dictionary)->void:
  var r=Node3D.new();r.name="Chronology_"+d.id;r.position=Data.gate_pos(d);add_child(r)
  var title=_label(r,Vector3(0,5.9,0),d.name,d.color)
@@ -122,27 +129,47 @@ func _create_gate(d:Dictionary)->void:
   var mark=_label(r,pos+Vector3.UP*2.2,Data.gate_names(d)[d.order.find(j)],d.color,24)
   nodes.append({"point":pos+Vector3.UP*1.45,"body":column,"gem":gem,"label":mark})
  gates[d.id]={"root":r,"fold":fold,"title":title,"nodes":nodes,"progress":0,"opening":0.0,"prev":player.position.z-r.position.z}
+func _request_second_terrain(id:String)->void:
+ if second_mesh_cache.has(id) or second_mesh_warm.has(id):return
+ var paths={"mesh":Land.terrain_path(id),"collision":Land.terrain_path(id,true)}
+ if not ResourceLoader.exists(paths.mesh) or not ResourceLoader.exists(paths.collision):return
+ var accepted=true
+ for path in paths.values():
+  if ResourceLoader.load_threaded_request(path)!=OK:accepted=false
+ if accepted:second_mesh_warm[id]=paths
+func _poll_second_terrain()->void:
+ for id in second_mesh_warm.keys():
+  var paths=second_mesh_warm[id]
+  if ResourceLoader.load_threaded_get_status(paths.mesh)==ResourceLoader.THREAD_LOAD_LOADED and ResourceLoader.load_threaded_get_status(paths.collision)==ResourceLoader.THREAD_LOAD_LOADED:
+   second_mesh_cache[id]={"mesh":ResourceLoader.load_threaded_get(paths.mesh),"collision":ResourceLoader.load_threaded_get(paths.collision)}
+   second_mesh_warm.erase(id)
+  elif ResourceLoader.load_threaded_get_status(paths.mesh)==ResourceLoader.THREAD_LOAD_FAILED or ResourceLoader.load_threaded_get_status(paths.collision)==ResourceLoader.THREAD_LOAD_FAILED:
+   second_mesh_warm.erase(id)
+func _second_ready(id:String)->bool:
+ return not Data.second(id) or not ResourceLoader.exists(Land.terrain_path(id)) or not ResourceLoader.exists(Land.terrain_path(id,true)) or second_mesh_cache.has(id)
 func _physics_process(dt:float)->void:
- clock+=dt
+ clock+=dt;_poll_second_terrain()
  dressing.advance(dt,String(realm.get("id","")) if active else "")
  dressing.poll()
  if active:
   _tick_realm(dt);return
  if not frontier.active:return
- for d in Data.REALMS:
+ for d in Data.ALL_REALMS:
   var at=Data.gate_pos(d);var dist=_flat(player.position,at)
   # Never warm locked second-tier ecosystems; avoid evicting shared LODs
   # simply because adjacent gates are nearby.
-  if dist<62 and (not Data.extended(d.id) or _available(d)):dressing.request(d.id)
+  if dist<62 and (not Data.extended(d.id) or _available(d)):
+   dressing.request(d.id)
+   if Data.second(d.id):_request_second_terrain(d.id)
   if not gates.has(d.id) and dist<45 and frontier.chunk_roots.has(Map.tile_at(at)):_create_gate(d)
   if not gates.has(d.id):continue
   var g=gates[d.id]
   if dist>60:
    g.root.queue_free();gates.erase(d.id);continue
-  var ready=_available(d) and g.progress==3 and dressing.ready(d.id)
+  var ready=_available(d) and g.progress==3 and dressing.ready(d.id) and _second_ready(d.id)
   g.opening=move_toward(float(g.opening),1.0 if ready else 0.0,dt*.83)
   _animate_fold(g.fold,g.opening)
-  g.title.text=d.name+"\n"+("WALK THROUGH THE SEAM" if g.opening>.95 else "PREPARING REALM" if g.progress==3 and not dressing.ready(d.id) else "ALIGN "+ " → ".join(Data.gate_names(d))+"  %d/3"%g.progress if _available(d) else ("RECLAIM "+Data.get_realm(d.previous).name if d.has("previous") else "RECOVER BOTH LOCAL HISTORIC ARCHIVES"))
+  g.title.text=d.name+"\n"+("WALK THROUGH THE SEAM" if g.opening>.95 else "PREPARING REALM" if g.progress==3 and not dressing.ready(d.id) else "ALIGN "+ " → ".join(Data.gate_names(d))+"  %d/3"%g.progress if _available(d) else ("COMPLETE CONCORD + "+d.southline_req.replace("_"," ").to_upper() if Data.second(d.id) else "RECLAIM "+Data.get_realm(d.previous).name if d.has("previous") else "RECOVER BOTH LOCAL HISTORIC ARCHIVES"))
   for j in range(3):
    var gem:MeshInstance3D=g.nodes[j].gem;gem.rotation.y+=dt*.5
    gem.scale=Vector3.ONE*(1.22 if d.order.find(j)<g.progress else .83)
@@ -162,6 +189,10 @@ func interaction()->String:
  if active:
   if is_instance_valid(witness) and not witness.dead and _visible(witness.position+Vector3.UP*1.4,witness):
    target={"kind":"witness"};return "SPEAK TO "+realm.witness_name
+  if Data.second(realm.id):
+   var second_action=second_act.interaction()
+   if not second_action.is_empty():target={"kind":"second"}
+   return second_action
   if Data.extended(realm.id):
    var action=extension.interaction()
    if not action.is_empty():target={"kind":"extension"};return action
@@ -177,7 +208,7 @@ func interaction()->String:
   return ""
  var best:float=-INF
  var action:String=""
- for d in Data.REALMS:
+ for d in Data.ALL_REALMS:
   if not gates.has(d.id):continue
   var g=gates[d.id]
   for i in range(3):
@@ -194,7 +225,7 @@ func interact()->bool:
  match target.kind:
   "align":
    var d=Data.get_realm(target.id);var g=gates[d.id]
-   if not _available(d):information.emit("SEALED / PRECEDING WORLD TRUTH REQUIRED" if d.has("previous") else "SEALED / TWO LOCAL HISTORIC ARCHIVES REQUIRED");return true
+   if not _available(d):information.emit("SEALED / CONCORD AND SOUTHLINE RECORD REQUIRED" if Data.second(d.id) else "SEALED / PRECEDING WORLD TRUTH REQUIRED" if d.has("previous") else "SEALED / TWO LOCAL HISTORIC ARCHIVES REQUIRED");return true
    if g.progress==3:return true
    if target.index==d.order[g.progress]:
     g.progress+=1;information.emit("CHRONOLOGY ALIGNED  %d/3"%g.progress)
@@ -202,6 +233,7 @@ func interact()->bool:
    else:g.progress=0;bad_alignments+=1;information.emit("TIME FRACTURE / BEGIN WITH "+Data.gate_names(d)[0])
   "witness":transmission.emit(realm.witness_name,TESTIMONIES[realm.id] if guardian_down or claimed else realm.witness_line)
   "extension":return extension.interact()
+  "second":return second_act.interact()
   "population":return population.interact()
   "seal":
    var i=int(target.index)
@@ -228,7 +260,9 @@ func _enter(d:Dictionary)->void:
  if is_instance_valid(sky):
   sky.set_shader_parameter("zenith",d.sky);sky.set_shader_parameter("horizon",d.fog);sky.set_shader_parameter("sun_color",d.color);sky.set_shader_parameter("sun_dir",Vector3(.38,.28,.52))
  var env=world.world_environment.environment;env.ambient_light_color=d.fog.lightened(.2);env.ambient_light_energy=.75;env.fog_light_color=d.fog;env.fog_density=.009;world.sun.light_color=d.color;world.sun.light_energy=.72
- if Data.extended(d.id):
+ if Data.second(d.id):
+  world.sun.light_color=d.color.lightened(.65);world.sun.light_energy=1.1;env.ambient_light_color=d.fog.lightened(.45);env.ambient_light_energy=.75;env.fog_density=.005;world.sun.rotation_degrees=Vector3(-35,85,0)
+ elif Data.extended(d.id):
   world.sun.light_color=Color(.76,.89,1.) if d.id=="tide" else Color(1.,.92,.77) if d.id=="mirage" else Color(.86,.91,1.)
   world.sun.light_energy=1.21 if d.id=="mirage" else 1.14
   env.ambient_light_color=Color(.53,.70,.78) if d.id=="tide" else Color(.80,.64,.44) if d.id=="mirage" else Color(.61,.70,.91)
@@ -382,7 +416,7 @@ func _build_extended()->void:
  var metal=_mat(Color.WHITE,.82,.0)
  var tex="res://assets/textures/p12b/"+border_skin+"/"
  metal.albedo_texture=load(tex+"Diffuse.jpg");metal.normal_enabled=true;metal.normal_texture=load(tex+"nor_gl.jpg");metal.roughness_texture=load(tex+"Rough.jpg");metal.uv1_triplanar=true;metal.uv1_scale=Vector3(.38,.38,.38)
- terrain_record=Land.build(realm.id,realm_root)
+ terrain_record=Land.build(realm.id,realm_root,second_mesh_cache.get(realm.id,{}))
  # Bound the authored environment with physical low perimeter walls segmented
  # along the grade, not invisible clipping through a canyon.
  for side in [-1,1]:
@@ -397,6 +431,7 @@ func _build_extended()->void:
    _box(realm_root,Vector3(x,y+1.3,z),Vector3(5.3,2.6,.7),metal,true)
  var f=_fold(realm_root,Vector3.ZERO,realm.color);_animate_fold(f,1.0)
  _label(realm_root,Vector3(0,5.8,0),"RETURN SEAM",realm.color)
+ if Data.second(realm.id):second_act.build();return
  extension.build()
  preload("res://scripts/chronology_culture_art.gd").new().build(self)
  population.spawn()
@@ -473,14 +508,15 @@ func _spawn(faction0:String,role0:String,slug0:String,name0:String,p:Vector3,siz
  elif role0=="giant":a.attack_clip="2H_Melee_Attack_Chop"
  add_child(a);a.set_meta("realm_actor",true)
  if Data.extended(realm.id):preload("res://scripts/chronology_costume.gd").apply(a,realm.id)
+ if Data.second(realm.id):a._tint_art(a.art,realm.color.lightened(.4))
  actors.append(a);a.defeated.connect(_defeated);return a
 func _tick_realm(dt:float)->void:
  cooldown=maxf(0,cooldown-dt);hazard_cd=maxf(0,hazard_cd-dt)
  var pos=player.position-ORIGIN
  var danger=false
  if Data.extended(realm.id):
-  extension.tick(dt,pos)
-  population.tick(dt)
+  if Data.second(realm.id):second_act.tick(dt,pos)
+  else:extension.tick(dt,pos);population.tick(dt)
   frontier.recovery=maxf(0,frontier.recovery-dt)
   if frontier.recovery<=0:frontier.hp=minf(frontier.max_hp,frontier.hp+3.0*dt*(1.25 if frontier.profile.realm_rewards.has("tide") else 1.0))
   var extent=Data.extent(realm.id)
@@ -523,7 +559,8 @@ func _leave(success:bool)->void:
   if is_instance_valid(a):a.queue_free()
  actors.clear();guardian=null;witness=null;per_actor_attack.clear();hit_feedback.clear();population.reset()
  if is_instance_valid(realm_root):realm_root.queue_free()
- seals.clear();hazard_meshes.clear();seals_found.clear();dressing.clear_placements();terrain_record.clear();extension.reset()
+ seals.clear();hazard_meshes.clear();seals_found.clear();dressing.clear_placements();terrain_record.clear();extension.reset();second_act.reset()
+ if Data.second(realm.id):second_mesh_cache.erase(realm.id)
  active=false;exits+=1
  player.position=gateway_return
  frontier.last_safe=gateway_return+Vector3.UP*.6
@@ -570,7 +607,7 @@ func perform_attack(a:CharacterBody3D,target0:Node3D)->void:
  player.velocity+=(player.position-a.position).normalized()*2.0
 func player_damage(a:Node,amount:float,force:Vector3)->bool:
  if not active or not is_instance_valid(a) or a.arena!=self or a.faction!="hostile" or a.dead:return false
- if a.receive_hit(amount*34.0*(1.15 if frontier.profile.realm_rewards.has("clockwork") else 1.0)*(1.10 if frontier.profile.concord=="free" else 1.0),force,true):
+ if a.receive_hit(amount*34.0*(1.15 if frontier.profile.realm_rewards.has("clockwork") else 1.0)*(1.10 if frontier.profile.concord=="free" else 1.0)*(1.10 if frontier.profile.realm_rewards.has("embervault") else 1.0),force,true):
   real_hits+=1
   if a.get_meta("realm_precinct",false):
    population.local_hits+=1
@@ -604,6 +641,7 @@ func vortex_pull(center:Vector3,radius:float,dt:float)->void:
    if not world.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():continue
   a.knock=(a.knock+off.normalized()*dt*(7.0 if a.role=="giant" else 20.0)).limit_length(10)
 func _defeated(a:CharacterBody3D)->void:
+ if Data.second(realm.id):second_act.on_defeat(a);return
  if a==guardian:
   guardian_down=true;information.emit("GUARDIAN DEFEATED / RECLAIM THE HISTORIC HEART")
  elif a.has_meta("realm_enemy_id"):population.on_defeat(a)

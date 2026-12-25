@@ -45,7 +45,7 @@ var last_error:=OK
 var latest_award:=0
 func _valid_reward_keys()->Dictionary:
     var keys={}
-    for d in Data.REALMS:keys["truth:"+d.id]=12
+    for d in Data.ALL_REALMS:keys["truth:"+d.id]=12
     for id in Profile.REALM_TOOL_REALMS:keys["tool:"+id]=8
     for id in ["tide","mirage","astral"]:keys["lore:"+id]=4
     for d in Map.POIS:

@@ -253,7 +253,7 @@ func perform_attack(a:CharacterBody3D,target:Node3D)->void:
    if a==warden:warden_hits+=1
 func player_damage(a:Node,amount:float,force:Vector3)->bool:
  if not active or not is_instance_valid(a) or a.arena!=self or a.faction!="hostile" or a.dead:return false
- if a.receive_hit(amount*34*(1.1 if frontier.profile.owned("crown_oracle") else 1.0)*(1.08 if frontier.profile.anomalies.has("echo_silo") else 1.0)*(1.15 if frontier.profile.realm_rewards.has("clockwork") else 1.0)*(1.10 if frontier.profile.concord=="free" else 1.0),force,true):player_hits+=1;return true
+ if a.receive_hit(amount*34*(1.1 if frontier.profile.owned("crown_oracle") else 1.0)*(1.08 if frontier.profile.anomalies.has("echo_silo") else 1.0)*(1.15 if frontier.profile.realm_rewards.has("clockwork") else 1.0)*(1.10 if frontier.profile.concord=="free" else 1.0)*(1.10 if frontier.profile.realm_rewards.has("embervault") else 1.0),force,true):player_hits+=1;return true
  return false
 func _visible(from:Vector3,to:Vector3,exclude:Array[RID])->bool:
  return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from,to,1,exclude)).is_empty()

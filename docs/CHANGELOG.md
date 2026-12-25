@@ -14,3 +14,6 @@
 
 ## P16 — Cultural architecture
 - Six inhabited culture sites; 12 accessible galleries, 60 props, 3 animated dialogue NPCs. Final native 40/40 art/support/entry and repeat 60/63 full QA (explicit historical failures retained). Offline visual bar still open. See P16_VALIDATION.md.
+
+## P17 — Nine necessary worlds
+- Added three actual parallel realms with distinct mechanisms, guardians, earned truths and persistence. Native route 48/48, ledger 15/15, geometry 9/9. Historical 59/63; four outdated contracts retained. No AAA acceptance or APK. See P17_VALIDATION.md.

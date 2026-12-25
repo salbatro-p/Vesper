@@ -16,7 +16,10 @@ const NEED={
  "cairn":["modular_fort_01","boulder_01"],
  "tide":["modular_industrial_pipes_01","boulder_01","power_box_01","bronze_whale_statue"],
  "mirage":["modular_fort_01","boulder_01","wooden_bookshelf_worn"],
- "astral":["boulder_01","modular_industrial_pipes_01","power_box_01","rock_face_01"]
+ "astral":["boulder_01","modular_industrial_pipes_01","power_box_01","rock_face_01"],
+ "stormworks":["modular_industrial_pipes_01","modular_factory_facade","power_box_01","boulder_01"],
+ "silva":["root_cluster_01","boulder_01","fern_02"],
+ "embervault":["modular_fort_01","rock_face_01","boulder_01"]
 }
 const P12_FAMILIES=["bronze_whale_statue","wooden_bookshelf_worn","rock_face_01"]
 const NEW_FAMILIES=["modular_factory_facade","fern_02","power_box_01"]

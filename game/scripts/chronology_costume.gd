@@ -42,7 +42,25 @@ static func apply(actor:Node3D,id:String)->bool:
  var back=-.27
  # Role-specific silhouettes: paired diver cylinders, lens-disc harness, or
  # compact insulated pack and tether reel. No changes to shape or AI.
- if id=="tide":
+ if id=="stormworks":
+  casing(shape_root,Vector3(0,.0,back),Vector3(.44,.55,.22),metal)
+  for side in [-1,1]:
+   cylinder(shape_root,Vector3(side*.18,.06,back-.14),.085,.56,metal)
+   for j in range(3):ring(shape_root,Vector3(side*.18,-.13+j*.15,back-.14),.10,blue)
+  ring(shape_root,Vector3(0,0,front),.14,blue,Vector3(PI*.5,0,0))
+ elif id=="silva":
+  var leaf=material(Color(.31,.59,.35),.18,.68,.16)
+  casing(shape_root,Vector3(0,.03,back),Vector3(.24,.46,.17),cloth)
+  for side in [-1,1]:
+   var prism=PrismMesh.new();prism.size=Vector3(.18,.38,.09)
+   part(shape_root,prism,Vector3(side*.20,.06,front),Vector3(0,0,-side*.38),leaf)
+   ring(shape_root,Vector3(side*.18,-.12,back),.10,gold)
+ elif id=="embervault":
+  var bronze=material(Color(.59,.28,.12),.67,.44)
+  casing(shape_root,Vector3(0,0,front),Vector3(.42,.41,.14),bronze)
+  ring(shape_root,Vector3(0,.02,front+.085),.13,orange,Vector3(PI*.5,0,0))
+  for side in [-1,1]:casing(shape_root,Vector3(side*.31,.13,0),Vector3(.17,.23,.33),gold)
+ elif id=="tide":
   if actor.role=="sentinel":
    for side in [-1,1]:
     cylinder(shape_root,Vector3(side*.27,.04,back),.095,.55,metal)

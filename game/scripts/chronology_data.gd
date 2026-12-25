@@ -10,20 +10,32 @@ const EXTENDED_REALMS=[
  {"id":"mirage","name":"THE LIBRARY OF SECOND SUNS","era":"AGE V / THE GLASS EXILES","x":362.0,"req":["glass_grove","moon_archive"],"previous":"verdant","order":[1,2,0],"gate_names":["SHADOW","REFLECTION","LIGHT"],"color":Color(1,.76,.32),"sky":Color(.29,.14,.09),"fog":Color(.58,.36,.20),"reward":"PRISM CIPHER / 20% LESS SHEAR HEAT","lore":"The glass exiles refused to choose which remembered future was real. Their library holds three lenses that focus different versions of the same event. Restore the convergence without destroying the archive.","sites":[Vector2(-19,24),Vector2(18,44),Vector2(-16,65)],"symbols":["WESTERN LENS","EASTERN LENS","MERIDIAN LENS"],"witness":"rift-detail-female-elf-warrior","witness_name":"THE EXILED OPTICIAN","witness_line":"Each mirror has a receiver across from it. Turn the lens until its beam meets the receiver and the ring shines green. Three aligned lights unlock the chamber. The exposed sand is dangerous at noon.","extent":Vector2(43,103),"terminal":Vector2(0,94),"style":"mirage"},
  {"id":"astral","name":"THE WHITE MERIDIAN","era":"AGE VI / THE STELLAR CARTOGRAPHERS","x":522.0,"req":["ash_observatory","hollow_cairn"],"previous":"cairn","order":[0,1,2],"gate_names":["NADIR","HORIZON","ZENITH"],"color":Color(.69,.79,1),"sky":Color(.065,.075,.20),"fog":Color(.28,.36,.52),"reward":"MERIDIAN ANCHOR / 15% LESS ENVIRONMENTAL HARM","lore":"On the last mountain, the astronomers did not see stars. They saw the spaces between worlds become empty. Their records reveal the way the seam can make isolation itself into a prison.","sites":[Vector2(-6,26),Vector2(6,52),Vector2(-5,79)],"symbols":["LOW STAR","POLAR STAR","LAST STAR"],"witness":"rift-detail-fantasy-dwarf-king","witness_name":"THE SILENT ASTRONOMER","witness_line":"Calibrate each station in ascending order, then remain beside its pillar until the star fixes. If you leave during the reading, it resets. Wait behind stone windbreaks when the ridge begins to glow.","extent":Vector2(36,114),"terminal":Vector2(0,104),"style":"astral"}
 ]
+# Keep core six explicit: existing Concord and legacy QA must remain valid.
 const REALMS=LEGACY_REALMS+EXTENDED_REALMS
+const SECOND_REALMS=[
+ {"id":"stormworks","name":"THE THUNDER CITADEL","era":"AGE VII / THE STORM ENGINEERS","x":156.0,"gate_z":596.0,"req":["signal_vault","echo_silo"],"previous":"tide","southline_req":"iron_cistern","order":[1,2,0],"gate_names":["SPARK","CURRENT","GROUND"],"color":Color(.30,.84,1),"sky":Color(.06,.14,.24),"fog":Color(.22,.38,.52),"reward":"TEMPEST CORE / 15% FASTER FRONTIER RECOVERY","lore":"The storm engineers built a moving circuit between their floating cities. The fracture drained their grid. Carry a live charge from the generator to each relay before it fades; defend the final transmission.","sites":[Vector2(-8,24),Vector2(12,66),Vector2(-5,110)],"symbols":["CHARGE","RELAY A","RELAY B"],"witness":"rift-detail-factory-worker-character","witness_name":"ENGINEER NEREV","witness_line":"Take a charge at the first console. Deliver it to the next relay before 45 seconds have passed. Each relay renews the charge. The archive guardian watches the final court.","extent":Vector2(50,150),"terminal":Vector2(0,139),"style":"stormworks","chapter":2,"mechanic":"relay"},
+ {"id":"silva","name":"THE FOREST OF TURNED SKIES","era":"AGE VIII / THE LIVING NOMADS","x":316.0,"gate_z":596.0,"req":["glass_grove","moon_archive"],"previous":"mirage","southline_req":"rain_archive","order":[2,0,1],"gate_names":["BLOOM","WIND","SEED"],"color":Color(.53,1,.68),"sky":Color(.045,.19,.17),"fog":Color(.24,.44,.34),"reward":"CANOPY HEART / +15 EXPEDITION VITALITY","lore":"The nomads used living arches to navigate eras. The forest remembers a route only when a traveler actually passes through its gates. The sentry was once its protector, now bound to a broken memory.","sites":[Vector2(-9,27),Vector2(10,74),Vector2(-6,119)],"symbols":["SEED ARCH","RAIN ARCH","CANOPY ARCH"],"witness":"rift-detail-female-elf-warrior","witness_name":"ROVAN THE WAYFINDER","witness_line":"Walk through the three living arches in order, from their marked entrance to their far side. Approaching a marker is not enough. Secure the canopy guardian at the end.","extent":Vector2(52,162),"terminal":Vector2(0,150),"style":"silva","chapter":2,"mechanic":"cross"},
+ {"id":"embervault","name":"THE VAULT OF LAST OATHS","era":"AGE IX / THE BRONZE TITANS","x":476.0,"gate_z":596.0,"req":["ash_observatory","hollow_cairn"],"previous":"astral","southline_req":"sun_vault","order":[0,2,1],"gate_names":["BRONZE","OATH","DAWN"],"color":Color(1,.52,.23),"sky":Color(.21,.06,.075),"fog":Color(.47,.24,.14),"reward":"DAWN SIGIL / 10% MORE EXPEDITION POWER DAMAGE","lore":"The titans' last sanctuary is guarded by three war machines. They hold the seals of the old oath. Defeat each keeper, claim each seal, and return the records to the living world.","sites":[Vector2(-10,30),Vector2(10,79),Vector2(-7,128)],"symbols":["BRONZE SEAL","EMBER SEAL","DAWN SEAL"],"witness":"rift-detail-fantasy-dwarf-king","witness_name":"MASTER OF THE LAST OATH","witness_line":"The three seals are protected by real keepers. Face each one, collect its seal only after victory, then approach the archive. Listen for the vent warnings.","extent":Vector2(55,175),"terminal":Vector2(0,162),"style":"embervault","chapter":2,"mechanic":"guard"}
+]
+const ALL_REALMS=REALMS+SECOND_REALMS
 static func gate_names(d:Dictionary)->Array:return d.get("gate_names",["PAST","PRESENT","FUTURE"])
-static func eligible(d:Dictionary,anomalies:Dictionary,rewards:Dictionary)->bool:
+static func eligible(d:Dictionary,anomalies:Dictionary,rewards:Dictionary,southline:Dictionary={},concord:String="")->bool:
  if d.is_empty():return false
  for id in d.req:
   if not anomalies.has(id):return false
+ if d.has("southline_req"):
+  if not southline.has(d.southline_req) or concord not in ["shelter","reunite","free"]:return false
+  for core in REALMS:
+   if not rewards.has(core.id):return false
  return not d.has("previous") or rewards.has(d.previous)
 static func extent(id:String)->Vector2:return get_realm(id).get("extent",Vector2(29,59))
 static func terminal(id:String)->Vector2:return get_realm(id).get("terminal",Vector2(0,50))
 static func extended(id:String)->bool:return get_realm(id).has("style")
+static func second(id:String)->bool:return get_realm(id).get("chapter",1)==2
 static func gate_pos(d:Dictionary)->Vector3:
- var x=float(d.x);var z=Map.south_route_z(x)+8.0
+ var x=float(d.x);var z=float(d.get("gate_z",Map.south_route_z(x)+8.0))
  return Map.world_point(x,z)
 static func get_realm(id:String)->Dictionary:
- for d in REALMS:
+ for d in ALL_REALMS:
   if d.id==id:return d
  return {}

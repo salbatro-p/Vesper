@@ -16,6 +16,7 @@ const REGIONS=[
 ]
 ## Three culturally distinct southern districts, two meaningful field stations each.
 const SOUTHLINE_PASSES=[156.0,316.0,476.0]
+const SECOND_GATE_Z:=596.0
 const SOUTHLINE_POIS=[
     {"id":"salt_exchange","region":0,"name":"SALT EXCHANGE","x":156.0,"z":386.0,"kind":"southline","trial":"pulse","sequence":[],"requires":"","color":Color(.27,.86,1),"slug":"abandoned-warehouse-building","size":Vector3(12,8,10),"lore":"The exchange kept coastal caravans alive by recording the tide in brass. Stabilize two clear beats to recover their warning.","reward":"TIDE SIGNAL"},
     {"id":"iron_cistern","region":0,"name":"IRON CISTERN","x":183.0,"z":548.0,"kind":"southline","trial":"pulse","sequence":[],"requires":"salt_exchange","color":Color(.33,.78,.93),"slug":"industrial-factory-building","size":Vector3(16,11,12),"lore":"Under the refinery lies the first shelter built for refugees. Its pumps respond only to the signal recovered at the Exchange.","reward":"FLOOD SEAL"},
@@ -77,7 +78,7 @@ static func southline_distance(x:float,z:float)->float:
     var p=Vector2(x,z)
     var d=minf(absf(z-southline_route_z(x,0)),absf(z-southline_route_z(x,1)))
     for px in SOUTHLINE_PASSES:
-        d=minf(d,_segment_dist(p,Vector2(px,south_route_z(px)),Vector2(px,southline_route_z(px,1))))
+        d=minf(d,_segment_dist(p,Vector2(px,south_route_z(px)),Vector2(px,SECOND_GATE_Z+3.0)))
     for poi in SOUTHLINE_POIS:
         var branch=0 if poi.z<480.0 else 1
         d=minf(d,_segment_dist(p,Vector2(poi.x,southline_route_z(poi.x,branch)),Vector2(poi.x,poi.z)))
@@ -133,6 +134,10 @@ static func height(x:float,z:float)->float:
             var sx=poi.x+24.0;var sz=poi.z+5.0
             var excess=maxf(maxf(absf(x-sx)-poi.size.x*.5-1.0,absf(z-sz)-poi.size.z*.5-1.0),0.0)
             if excess<5.0:base=lerpf(natural_height(sx,sz),base,smoothstep(0.0,5.0,excess))
+    if z>580.0:
+        for px in SOUTHLINE_PASSES:
+            var dist=Vector2(x-px,z-SECOND_GATE_Z).length()
+            if dist<14.0:base=lerpf(natural_height(px,SECOND_GATE_Z),base,smoothstep(8.0,14.0,dist))
     return base
 static func natural_height(x:float,z:float)->float:
     var raw=_natural_ungraded(x,z)
