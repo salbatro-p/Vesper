@@ -3,6 +3,8 @@ extends Node3D
 ## Three mechanisms deliberately have different player actions: timing, sequencing,
 ## and continuous stabilization. Rewards are only granted by successful interactions.
 const Map=preload("res://scripts/frontier_map.gd")
+const CultureArt=preload("res://scripts/southline_art.gd")
+var culture_art=CultureArt.new()
 const SYMBOLS=["RAIN","ROOT","SUN"]
 var frontier:Node
 var p:CharacterBody3D
@@ -14,7 +16,7 @@ var target_index:=-1
 signal information(message:String)
 signal transmission(title:String,line:String)
 func setup(f:Node)->void:
-    frontier=f;p=f.player
+    frontier=f;p=f.player;culture_art.setup(f)
 func definition(id:String)->Dictionary:
     for d in Map.SOUTHLINE_POIS:
         if d.id==id:return d
@@ -54,6 +56,7 @@ func _build(d:Dictionary)->void:
         var label=Label3D.new();label.font_size=34;label.pixel_size=.009;label.outline_size=8;label.position=local+Vector3.UP*2.22;label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.modulate=d.color;label.visibility_range_end=26;root.add_child(label)
         points.append({"base":base,"gem":gem,"point":local+Vector3.UP*1.53,"label":label})
     var title=Label3D.new();title.text=d.name+"\n"+d.reward;title.pixel_size=.013;title.font_size=36;title.outline_size=8;title.position=Vector3(0,3.7,0);title.billboard=BaseMaterial3D.BILLBOARD_ENABLED;title.modulate=d.color;title.visibility_range_end=36;root.add_child(title)
+    culture_art.detail(root,d)
     sites[d.id]={"root":root,"points":points,"glow":glow,"green":green,"title":title}
 func _ready_for(d:Dictionary)->bool:
     return d.requires=="" or frontier.profile.southline_rewards.has(d.requires)

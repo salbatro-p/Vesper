@@ -125,10 +125,12 @@ static func height(x:float,z:float)->float:
         base=lerpf(pad.z,base,smoothstep(0.0,6.0,excess))
     if z>340.0:
         for poi in SOUTHLINE_POIS:
-            if absf(x-poi.x)>36 or absf(z-poi.z)>23:continue
-            var distance=Vector2(x-poi.x,z-poi.z).length()
-            if distance<17.0:base=lerpf(natural_height(poi.x,poi.z),base,smoothstep(11.0,17.0,distance))
-            var sx=poi.x+16.0;var sz=poi.z+5.0
+            if absf(x-poi.x)>42 or absf(z-poi.z)>26:continue
+            # Surveyed court pad includes both side galleries and ramp entries,
+            # so the Iris terraces do not become inaccessible elevated plinths.
+            var excess_court=maxf(maxf(absf(x-poi.x)-10.5,absf(z-poi.z-2.0)-7.5),0.0)
+            if excess_court<6.0:base=lerpf(natural_height(poi.x,poi.z),base,smoothstep(0.0,6.0,excess_court))
+            var sx=poi.x+24.0;var sz=poi.z+5.0
             var excess=maxf(maxf(absf(x-sx)-poi.size.x*.5-1.0,absf(z-sz)-poi.size.z*.5-1.0),0.0)
             if excess<5.0:base=lerpf(natural_height(sx,sz),base,smoothstep(0.0,5.0,excess))
     return base

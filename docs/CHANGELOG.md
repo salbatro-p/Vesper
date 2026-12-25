@@ -11,3 +11,6 @@
 - Two-fold expansion of real connected terrain; six authored cultural sites with three distinct interactions, weather hazards, map and persistent rewards.
 - Exact full QA 60/63, including 34/34 legacy and 3/3 new jobs; remaining three are explicit historical contracts. See P15_VALIDATION.md.
 - Art review not accepted: working on P16 culture architecture and population. No new APK distributed.
+
+## P16 — Cultural architecture
+- Six inhabited culture sites; 12 accessible galleries, 60 props, 3 animated dialogue NPCs. Final native 40/40 art/support/entry and repeat 60/63 full QA (explicit historical failures retained). Offline visual bar still open. See P16_VALIDATION.md.

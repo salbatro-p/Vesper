@@ -106,7 +106,8 @@ func _clear(x:float,z:float,clearance:float)->bool:
         if absf(x-d.x)<d.sz.x*.56+1.0 and absf(z-d.z)<d.sz.z*.56+1.0:return false
     for p in Map.POIS:
         if Vector2(x-float(p.x),z-float(p.z)).length()<9.5:return false
-        if p.kind=="southline" and Vector2(x-p.x-16.0,z-p.z-5.0).length()<maxf(p.size.x,p.size.z)*.7+3.0:return false
+        if p.kind=="southline" and absf(x-p.x)<12.0 and absf(z-p.z-2.0)<9.0:return false
+        if p.kind=="southline" and Vector2(x-p.x-24.0,z-p.z-5.0).length()<maxf(p.size.x,p.size.z)*.7+3.0:return false
         if p.kind=="anomaly":
             if Vector2(x-float(p.x)-11.0,z-float(p.z)+10.0).length()<7.5:return false
             var station:Vector2=preload("res://scripts/field_art.gd").HISTORIC_STATIONS[p.id]
@@ -220,7 +221,7 @@ func _place_landmark(ri:int,poi:Dictionary)->void:
     if poi.kind=="anomaly":return # interactive shrine belongs to anomaly director
     if poi.kind=="southline":
         # Actual authored structure with solid collision sits behind the interaction court.
-        _old_model(poi.slug,_offset_ground(loc,16.0,5.0),poi.size,0.0,true)
+        _old_model(poi.slug,_offset_ground(loc,24.0,5.0),poi.size,0.0,true)
         _marker(_offset_ground(loc,-5.5,-2.0),poi.name,poi.color)
         return
     if poi.kind=="hero_backdrop":
