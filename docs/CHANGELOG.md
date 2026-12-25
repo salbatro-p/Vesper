@@ -20,3 +20,6 @@
 
 ## P18 — Earned relic economy
 - Expanded to 36 actual artifacts, 12 categories and 12 functional record-dependent upgrades. UI/economy 104/104, equipment 13/13 after real active companion damage fix. Full historical 58/63 (five outdated contracts retained); five affected routes rechecked. No AAA acceptance or APK. See P18_VALIDATION.md.
+
+## P19 — Accord 1.0.0 QA
+- Eighteen monumental groups, revised cultural landscapes, nine earned narrative transmissions, authored artifact PBR detail and animated sleeve correction. Native 49/49 story, 9/9 monument, 8/8 arm; exact hydrated 1721/1721, 104/104 + 13/13 economy/equipment, fresh import. Historical 58/63; five outdated jobs retained. Signed separate Android QA APK, source and real raster evidence privately pinned. No physical-device or AAA acceptance. See P19_VALIDATION.md and RESTORE_ACCORD_1_0.md.

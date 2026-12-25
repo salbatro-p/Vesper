@@ -490,7 +490,7 @@ func _draw()->void:
         _label(Vector2(51,h*.34),"S I G N A L   Z E R O",27,AMBER,true)
         if state=="menu":
             _paragraph("At 04:17, gravity failed. The harbour remembers the silence. You remember the voice.",Vector2(51,h*.42),minf(470,w*.43),20,PALE)
-            _label(Vector2(51,h*.54),"SIX WORLDS. ONE FRACTURED HISTORY.",15,AMBER)
+            _label(Vector2(51,h*.54),"NINE WORLDS. ONE FRACTURED HISTORY.",15,AMBER)
             draw_rect(Rect2(0,h-174,w,174),Color(.006,.016,.027,.92))
             draw_line(Vector2(0,h-174),Vector2(w,h-174),Color(.28,.59,.61,.55),1,true)
             var cw=(w-100.0)/4.0
@@ -636,7 +636,7 @@ func _draw()->void:
     var jc=_journal_center()
     if frontier_mode:
         _panel(Rect2(jc-Vector2(86,22),Vector2(172,44)),Color(.02,.06,.08,.88),MINT)
-        _center(jc+Vector2(0,5),"ATLAS   %d / 6"%frontier_realms.size(),15,MINT)
+        _center(jc+Vector2(0,5),"ATLAS   %d / %d"%[frontier_realms.size(),Chronology.ALL_REALMS.size()],15,MINT)
     elif not rift_mode and not rush_mode:
         _panel(Rect2(jc-Vector2(74,22),Vector2(148,44)),Color(.02,.06,.08,.88))
         _center(jc+Vector2(0,5),"ARCHIVE  %d / 3"%witness_records.count(true),15,MINT)

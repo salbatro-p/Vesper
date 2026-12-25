@@ -1,8 +1,14 @@
 extends RefCounted
-## Three reusable live viewports; 24 unique original functional-item models.
+## Three reusable live viewports; 36 original functional-item models and authored material families.
 static func material(c:Color,glow:float=0.0)->StandardMaterial3D:
     var m:=StandardMaterial3D.new();m.albedo_color=c;m.roughness=.38;m.metallic=.48
     if glow>0:m.emission_enabled=true;m.emission=c;m.emission_energy_multiplier=glow
+    if glow<=0:
+        var family="gunmetal" if c.r<.2 else "bronze" if c.r>c.b*1.3 else "silver"
+        m.albedo_texture=load("res://assets/textures/forge/"+family+"_albedo.png")
+        m.normal_enabled=true;m.normal_texture=load("res://assets/textures/forge/"+family+"_normal.png")
+        m.normal_scale=.65
+        m.roughness_texture=load("res://assets/textures/forge/"+family+"_roughness.png")
     return m
 static func put(root:Node3D,mesh:Mesh,mat:Material,pos:Vector3,rot:Vector3=Vector3.ZERO)->MeshInstance3D:
     var i:=MeshInstance3D.new();i.mesh=mesh;i.material_override=mat;i.position=pos;i.rotation=rot;i.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;root.add_child(i);return i
@@ -272,9 +278,7 @@ static func design(n:Node3D,i:int)->void:
             torus(n,.21,.035,steel,Vector3(PI*.5,0,0),Vector3(0,.64,0))
         29: # flared acoustic horn on a curved pedestal
             tube(n,.12,.21,.54,steel,Vector3(0,-.25,0),Vector3(0,0,.4))
-            tube(n,.17,.48,.65,gold,Vector3(.0,.24,.11),Vector3(PI*.5,0,0))
             torus(n,.49,.06,neon,Vector3(PI*.5,0,0),Vector3(0,.24,.44))
-            sphere(n,.12,dark,Vector3(0,.24,.46))
             cube(n,Vector3(.64,.12,.35),dark,Vector3(0,-.51,0))
         30: # governor gear with radial teeth and offset crank
             tube(n,.49,.49,.20,steel,Vector3.ZERO,Vector3(PI*.5,0,0))
@@ -317,12 +321,168 @@ static func design(n:Node3D,i:int)->void:
                 var rune=PrismMesh.new();rune.size=Vector3(.15,.29,.16)
                 put(n,rune,dark if j%2==0 else steel,Vector3(cos(a)*.55,sin(a)*.55,.02),Vector3(0,0,a-PI*.5))
                 sphere(n,.051,neon,Vector3(cos(a)*.49,sin(a)*.49,.17))
+    if i>=24:authored_details(n,i,dark,steel,gold,neon)
+static func detail_line(n:Node3D,a:Vector3,b:Vector3,r:float,m:Material)->void:
+    var v=b-a
+    if v.length()<.001:return
+    var pipe=CylinderMesh.new();pipe.top_radius=r;pipe.bottom_radius=r;pipe.height=v.length();pipe.radial_segments=8
+    var part=put(n,pipe,m,(a+b)*.5)
+    part.basis=Basis(Quaternion(Vector3.UP,v.normalized()))
+static func fastener(n:Node3D,pos:Vector3,r:float,m:Material,slot:Material)->void:
+    var hex=CylinderMesh.new();hex.top_radius=r;hex.bottom_radius=r;hex.height=r*.52;hex.radial_segments=6
+    put(n,hex,m,pos,Vector3(PI*.5,0,0))
+    cube(n,Vector3(r*1.35,r*.18,r*.12),slot,pos+Vector3(0,0,r*.30))
+static func collar(n:Node3D,pos:Vector3,r:float,metal:Material,accent:Material)->void:
+    torus(n,r,.031,metal,Vector3(PI*.5,0,0),pos)
+    for k in range(8):
+        var a=k*TAU/8.
+        fastener(n,pos+Vector3(cos(a)*r*.96,sin(a)*r*.96,.028),.027,accent,metal)
+static func engraving(n:Node3D,center:Vector3,scale0:float,ink:Material,pattern:int)->void:
+    # Individually authored geometric runes, incised appearance; no texture labels.
+    var paths=[PackedVector2Array([Vector2(-1,-1),Vector2(-1,1),Vector2(1,-1),Vector2(1,1)]),PackedVector2Array([Vector2(-1,1),Vector2(0,-1),Vector2(1,1),Vector2(-1,1)]),PackedVector2Array([Vector2(-1,-1),Vector2(1,-1),Vector2(0,0),Vector2(1,1),Vector2(-1,1)]),PackedVector2Array([Vector2(0,-1),Vector2(-1,0),Vector2(0,1),Vector2(1,0),Vector2(0,-1)])]
+    var path=paths[posmod(pattern,paths.size())]
+    for j in range(path.size()-1):detail_line(n,center+Vector3(path[j].x,path[j].y,0)*scale0,center+Vector3(path[j+1].x,path[j+1].y,0)*scale0,.008,ink)
+static func authored_details(n:Node3D,i:int,dark:Material,steel:Material,gold:Material,neon:Material)->void:
+    match i:
+        24: # Emergency reel: end-plate apertures, load-bearing yoke, ratchet and cable terminal.
+            for side in [-1,1]:
+                tube(n,.25,.25,.065,gold,Vector3(side*.46,0,0),Vector3(0,0,PI*.5))
+                tube(n,.112,.112,.11,dark,Vector3(side*.51,0,0),Vector3(0,0,PI*.5))
+                for j in range(10):
+                    var a=j*TAU/10
+                    cube(n,Vector3(.05,.095,.084),gold,Vector3(side*.47,cos(a)*.34,sin(a)*.34),Vector3(a,0,0))
+                detail_line(n,Vector3(side*.47,-.42,0),Vector3(side*.47,-.12,.36),.055,steel)
+            detail_line(n,Vector3(-.34,-.48,.09),Vector3(.34,-.48,.09),.062,gold)
+            detail_line(n,Vector3(.21,.16,.30),Vector3(.27,.52,.44),.035,neon)
+            torus(n,.115,.033,steel,Vector3(PI*.5,0,.3),Vector3(.27,.54,.45))
+        25: # Tread boots: articulated ankle, stacked toe plates, lateral hinges, traction studs.
+            for side in [-1,1]:
+                var x=side*.28
+                sphere(n,.18,dark,Vector3(x,-.17,.16),Vector3(.92,.85,1.58))
+                for k in range(3):
+                    cube(n,Vector3(.29,.074,.16),steel,Vector3(x,-.19,.13+k*.12),Vector3(-.12*k,0,0))
+                for k in range(5):
+                    cube(n,Vector3(.36,.071,.085),gold if k%2==0 else dark,Vector3(x,-.44,-.20+k*.13))
+                for edge in [-1,1]:
+                    tube(n,.108,.108,.055,gold,Vector3(x+edge*.17,-.14,-.04),Vector3(0,0,PI*.5))
+                    detail_line(n,Vector3(x+edge*.17,-.22,-.05),Vector3(x+edge*.15,.28,-.13),.034,dark)
+                for k in range(3):fastener(n,Vector3(x,.03+k*.13,.067),.035,gold,dark)
+        26: # Apothecary vial: visible suspended inner capsule, helical botanical cage, tap.
+            var crystal=material(Color(.19,.67,.38),.4)
+            sphere(n,.23,crystal,Vector3(0,0,.34),Vector3(.73,1.65,.34))
+            for side in [-1,1]:
+                for j in range(5):
+                    var y=-.32+j*.15
+                    var a=Vector3(side*.18,y,.36);var b=Vector3(side*.29,y+.085,.28)
+                    detail_line(n,a,b,.023,gold)
+                    sphere(n,.045,neon,b,Vector3(1.2,.6,.82))
+                detail_line(n,Vector3(side*.25,-.35,.23),Vector3(side*.25,.34,.23),.022,steel)
+            tube(n,.14,.17,.14,gold,Vector3(0,.57,0))
+            torus(n,.19,.035,neon,Vector3.ZERO,Vector3(0,.54,0))
+            tube(n,.085,.11,.095,steel,Vector3(0,.69,0))
+            engraving(n,Vector3(0,-.44,.34),.052,dark,1)
+        27: # Carrier: conductor bus, ceramic insulator rings, ceramic ribbing, toggle panel.
+            for side in [-1,1]:
+                var x=side*.22
+                for k in range(6):
+                    torus(n,.222,.018,gold,Vector3.ZERO,Vector3(x,-.37+k*.145,0))
+                detail_line(n,Vector3(x,-.45,.16),Vector3(x,.45,.16),.029,dark)
+                for y in [-.48,.48]:
+                    fastener(n,Vector3(x,y,.245),.045,gold,dark)
+                detail_line(n,Vector3(x,.55,.15),Vector3(side*.40,.57,.26),.035,gold)
+            cube(n,Vector3(.59,.24,.073),steel,Vector3(0,0,.23))
+            for k in range(5):cube(n,Vector3(.056,.052,.026),neon if k<4 else dark,Vector3(-.18+k*.09,0,.28))
+            fastener(n,Vector3(0,.14,.29),.039,gold,dark)
+        28: # Lantern: layered crown filigree, glass supports, handle and etched trim.
+            for j in range(6):
+                var a=j*TAU/6.;var b=a+TAU/6
+                var p=Vector3(cos(a)*.37,-.29,sin(a)*.37)
+                var q=Vector3(cos(a)*.29,.31,sin(a)*.29)
+                detail_line(n,p,q,.025,gold)
+                detail_line(n,Vector3(cos(a)*.35,-.23,sin(a)*.35),Vector3(cos(b)*.31,.23,sin(b)*.31),.018,steel)
+                sphere(n,.047,steel,Vector3(cos(a)*.38,-.41,sin(a)*.38))
+                cube(n,Vector3(.07,.13,.07),dark,Vector3(cos(a)*.31,.47,sin(a)*.31),Vector3(0,-a,0))
+            tube(n,.09,.14,.13,dark,Vector3(0,.53,0))
+            torus(n,.23,.033,gold,Vector3(PI*.5,0,.2),Vector3(0,.71,0))
+            engraving(n,Vector3(0,-.42,.45),.045,dark,3)
+        29: # Horn: a genuinely open multi-walled flare and weighted instrument base.
+            # Replace the sealed cone with an annular profile, interior scroll and resonator.
+            var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+            for k in range(32):
+                var a=k*TAU/32;var b=(k+1)*TAU/32
+                for j in range(7):
+                    var t=float(j)/7.;var u=float(j+1)/7.
+                    var r0=.115+.35*t*t;var r1=.115+.35*u*u
+                    for wall in [0.,-.037]:
+                        var v0=Vector3(cos(a)*(r0+wall),.24+sin(a)*(r0+wall),-.25+t*.72)
+                        var v1=Vector3(cos(b)*(r0+wall),.24+sin(b)*(r0+wall),-.25+t*.72)
+                        var v2=Vector3(cos(b)*(r1+wall),.24+sin(b)*(r1+wall),-.25+u*.72)
+                        var v3=Vector3(cos(a)*(r1+wall),.24+sin(a)*(r1+wall),-.25+u*.72)
+                        for v in ([v0,v1,v2,v0,v2,v3] if wall==0. else [v0,v2,v1,v0,v3,v2]):st.add_vertex(v)
+            st.generate_normals();put(n,st.commit(),gold,Vector3.ZERO)
+            for z in [.11,.29,.42]:
+                var radius=.115+.35*pow((z+.25)/.72,2)
+                torus(n,radius+.035,.028,dark,Vector3(PI*.5,0,0),Vector3(0,.24,z))
+            for side in [-1,1]:fastener(n,Vector3(side*.23,-.49,.19),.040,gold,dark)
+        30: # Escapement: keyed hub, pinion, spring bridge and numerical dial marks.
+            collar(n,Vector3(0,0,.16),.36,gold,dark)
+            tube(n,.13,.13,.15,steel,Vector3(0,0,.22),Vector3(PI*.5,0,0))
+            cube(n,Vector3(.13,.075,.05),dark,Vector3(0,0,.31))
+            for j in range(12):
+                var a=j*TAU/12.
+                cube(n,Vector3(.046,.080,.035),dark,Vector3(cos(a)*.43,sin(a)*.43,.135),Vector3(0,0,a-PI*.5))
+            detail_line(n,Vector3(0,0,.32),Vector3(.43,.22,.32),.037,gold)
+            sphere(n,.075,neon,Vector3(.43,.22,.32),Vector3(1,1,.65))
+        31: # Cargo harness: pivot axles, piston shafts, and replaceable rubber jaws.
+            for side in [-1,1]:
+                var x=side*.50
+                tube(n,.12,.12,.13,steel,Vector3(x,.28,.02),Vector3(PI*.5,0,0))
+                fastener(n,Vector3(x,.28,.11),.079,gold,dark)
+                tube(n,.085,.085,.44,dark,Vector3(x,.02,.16),Vector3(0,0,side*.32))
+                detail_line(n,Vector3(x+side*.05,.16,.17),Vector3(x-side*.10,-.31,.17),.039,steel)
+                for j in range(4):
+                    cube(n,Vector3(.055,.126,.074),dark,Vector3(side*(.22+j*.073),-.45,.13),Vector3(0,0,side*.22))
+                fastener(n,Vector3(side*.35,-.32,.19),.055,steel,dark)
+            collar(n,Vector3(0,.39,.22),.21,steel,gold)
+        32: # Anchor soles: interleaved traction tread, resilient ribs, adjustable plates.
+            for side in [-1,1]:
+                var x=side*.26
+                for y in [-.112,.11]:
+                    for j in range(6):
+                        cube(n,Vector3(.29,.049,.058),steel,Vector3(x,y,-.31+j*.12))
+                for edge in [-1,1]:
+                    detail_line(n,Vector3(x+edge*.18,-.08,-.35),Vector3(x+edge*.18,-.08,.35),.028,gold)
+                    for j in range(3):sphere(n,.043,dark,Vector3(x+edge*.16,.12,-.26+j*.26))
+                cube(n,Vector3(.20,.073,.18),gold,Vector3(x,.13,.40))
+        33: # Compass: concentric numbered scale, raised bezel, independent forked needles.
+            collar(n,Vector3(0,-.03,.22),.43,steel,gold)
+            for j in range(24):
+                var a=j*TAU/24.
+                cube(n,Vector3(.018,.055 if j%3==0 else .030,.028),neon if j%3==0 else gold,Vector3(cos(a)*.37,-.03+sin(a)*.37,.247),Vector3(0,0,a-PI*.5))
+            sphere(n,.07,steel,Vector3(0,-.03,.36),Vector3(1,1,.50))
+            for j in range(3):engraving(n,Vector3(-.28+j*.28,-.37,.15),.036,neon,j)
+        34: # Warden insignia: heraldic riveted rim and nested insignia with ceremony marks.
+            var pts=[Vector3(-.43,.32,.14),Vector3(0,.48,.14),Vector3(.43,.32,.14),Vector3(.32,-.19,.14),Vector3(0,-.49,.14),Vector3(-.32,-.19,.14),Vector3(-.43,.32,.14)]
+            for j in range(pts.size()-1):
+                detail_line(n,pts[j],pts[j+1],.027,gold);fastener(n,pts[j]+Vector3(0,0,.028),.036,steel,dark)
+            for side in [-1,1]:
+                engraving(n,Vector3(side*.22,.01,.29),.085,neon,side+1)
+                for j in range(3):detail_line(n,Vector3(side*.12,-.21+j*.14,.19),Vector3(side*.39,-.12+j*.14,.19),.016,gold)
+        35: # Accord dial: nine inset runes on individual bronze wedges, orbit cage.
+            torus(n,.30,.027,steel,Vector3(.6,.4,0))
+            torus(n,.66,.025,dark,Vector3(PI*.5,0,0))
+            for j in range(9):
+                var a=j*TAU/9.
+                var p=Vector3(cos(a)*.55,sin(a)*.55,.13)
+                cube(n,Vector3(.117,.19,.040),gold,p,Vector3(0,0,a-PI*.5))
+                engraving(n,p+Vector3(0,0,.027),.039,dark,j)
+                sphere(n,.031,neon,Vector3(cos(a)*.65,sin(a)*.65,.03))
 static func create(parent:Node,i:int)->Dictionary:
     var vp:=SubViewport.new();vp.size=Vector2i(320,260);vp.own_world_3d=true;vp.transparent_bg=true;vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
     parent.add_child(vp)
     var scene:=Node3D.new();vp.add_child(scene)
     var artifact:=Node3D.new();scene.add_child(artifact);design(artifact,i)
-    var camera:=Camera3D.new();scene.add_child(camera);camera.position=Vector3(1.55,1.15,2.65);camera.look_at(Vector3.ZERO);camera.fov=29;camera.current=true
+    var camera:=Camera3D.new();scene.add_child(camera);camera.position=Vector3(1.35,.85,2.75);camera.look_at(Vector3(0,.025,0));camera.fov=30;camera.current=true
     var sun:=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-33,-35,0);sun.light_energy=1.9;sun.light_color=Color(.80,.87,1);scene.add_child(sun)
     var fill:=OmniLight3D.new();fill.position=Vector3(-1,1,1);fill.light_color=palette(i);fill.light_energy=1.45;fill.omni_range=4;scene.add_child(fill)
     var rear:=DirectionalLight3D.new();rear.rotation_degrees=Vector3(-15,144,0);rear.light_color=Color(.73,.80,1);rear.light_energy=1.15;scene.add_child(rear)

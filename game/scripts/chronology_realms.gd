@@ -261,7 +261,10 @@ func _enter(d:Dictionary)->void:
   sky.set_shader_parameter("zenith",d.sky);sky.set_shader_parameter("horizon",d.fog);sky.set_shader_parameter("sun_color",d.color);sky.set_shader_parameter("sun_dir",Vector3(.38,.28,.52))
  var env=world.world_environment.environment;env.ambient_light_color=d.fog.lightened(.2);env.ambient_light_energy=.75;env.fog_light_color=d.fog;env.fog_density=.009;world.sun.light_color=d.color;world.sun.light_energy=.72
  if Data.second(d.id):
-  world.sun.light_color=d.color.lightened(.65);world.sun.light_energy=1.1;env.ambient_light_color=d.fog.lightened(.45);env.ambient_light_energy=.75;env.fog_density=.005;world.sun.rotation_degrees=Vector3(-35,85,0)
+  world.sun.light_color=Color(.72,.85,1.) if d.id=="stormworks" else Color(.81,.92,.60) if d.id=="silva" else Color(1.,.68,.36)
+  world.sun.light_energy=.80 if d.id=="stormworks" else .95 if d.id=="silva" else .87
+  env.ambient_light_color=d.fog.lightened(.23);env.ambient_light_energy=.55;env.fog_density=.011
+  world.sun.rotation_degrees=Vector3(-28,112,0) if d.id=="stormworks" else Vector3(-42,135,0) if d.id=="silva" else Vector3(-18,-62,0)
  elif Data.extended(d.id):
   world.sun.light_color=Color(.76,.89,1.) if d.id=="tide" else Color(1.,.92,.77) if d.id=="mirage" else Color(.86,.91,1.)
   world.sun.light_energy=1.21 if d.id=="mirage" else 1.14
@@ -413,7 +416,10 @@ func _build_realm()->void:
 func _build_extended()->void:
  var ext=Data.extent(realm.id)
  var border_skin="seaworn_sandstone_brick" if realm.id=="tide" else "large_sandstone_blocks" if realm.id=="mirage" else "marble_cliff_01"
- var metal=_mat(Color.WHITE,.82,.0)
+ if Data.second(realm.id):
+  border_skin="seaworn_sandstone_brick" if realm.id=="stormworks" else "cobblestone_floor_04" if realm.id=="silva" else "large_sandstone_blocks"
+ var border_tint=Color.WHITE if not Data.second(realm.id) else Color(.44,.54,.59) if realm.id=="stormworks" else Color(.40,.48,.29) if realm.id=="silva" else Color(.61,.34,.20)
+ var metal=_mat(border_tint,.86,.0)
  var tex="res://assets/textures/p12b/"+border_skin+"/"
  metal.albedo_texture=load(tex+"Diffuse.jpg");metal.normal_enabled=true;metal.normal_texture=load(tex+"nor_gl.jpg");metal.roughness_texture=load(tex+"Rough.jpg");metal.uv1_triplanar=true;metal.uv1_scale=Vector3(.38,.38,.38)
  terrain_record=Land.build(realm.id,realm_root,second_mesh_cache.get(realm.id,{}))

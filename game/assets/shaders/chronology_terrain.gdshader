@@ -15,6 +15,8 @@ uniform sampler2D plaza_albedo : source_color,filter_linear_mipmap_anisotropic,r
 uniform sampler2D plaza_normal : hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform vec4 ground_tint : source_color=vec4(1.);
 uniform vec4 path_tint : source_color=vec4(1.);
+uniform vec4 plaza_tint : source_color=vec4(1.);
+uniform float normal_depth=.88;
 float zone_pattern(vec2 p,float motif){
  vec2 f=fract(p*vec2(.38,.38));vec2 e=min(f,1.-f);
  if(motif<1.5)return smoothstep(.015,.048,min(e.x,e.y));
@@ -42,14 +44,14 @@ void fragment(){
  }
  if(culture>0){
   // Actual material at the mechanism courts, coherent with its culture.
-  vec3 inset=texture(plaza_albedo,UV*1.42).rgb;
+  vec3 inset=texture(plaza_albedo,UV*1.42).rgb*plaza_tint.rgb;
   col=mix(col,inset,plaza*.90);
  }
  ALBEDO=col;
  vec3 n=mix(texture(ground_normal,UV*ground_scale).rgb,texture(path_normal,UV*1.13).rgb,blend);
  NORMAL_MAP=mix(n,texture(rock_normal,UV*.73).rgb,steep);
  if(culture>0){NORMAL_MAP=mix(NORMAL_MAP,texture(plaza_normal,UV*1.42).rgb,plaza*.9);}
- NORMAL_MAP_DEPTH=.88;
+ NORMAL_MAP_DEPTH=normal_depth;
  ROUGHNESS=clamp(mix(texture(ground_rough,UV*ground_scale).r,texture(path_rough,UV*1.13).r,blend)+steep*.10,.30,1.);
  METALLIC=blend*path_metal;
 }

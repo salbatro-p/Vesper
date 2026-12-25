@@ -22,9 +22,16 @@ var glow:Material
 var dark:Material
 var success:Material
 var warning_nodes:Array=[]
+var monument_records:Array[Dictionary]=[]
+const Monuments=preload("res://scripts/chronology_monuments.gd")
+const SITE_STORY={
+ "stormworks":["Nerev's first array lit homes without a central king. The charge was public property.","The second bridge linked two nations separated by a perpetual storm. They chose mutual dependence.","The thunder engine was designed to power evacuation, not war. Take its core back to the living world."],
+ "silva":["The seed arch preserves a route rather than a map. The nomads never owned the forest they traveled.","The rain choir carved no names in stone: a living chorus carried their stories across centuries.","The canopy archive reveals that the rifts preserved civilizations rather than destroying them."],
+ "embervault":["The bronze keeper was forged as a shield for refugees; centuries of isolation made it forget its oath.","The prophet carried the second oath: no ruler could own the passage between worlds.","The dawn seal was hidden from the titans themselves. Its final oath belongs to the traveler who releases the worlds."]
+}
 func setup(owner0:Node3D)->void:r=owner0
 func reset()->void:
- nodes.clear();done.clear();guards.clear();defeated.clear();selected=-1;receiver=null;receiver_label=null;charge=0.;initial_tick=true;reset_count=0;hazard_cd=0.;warning_nodes.clear()
+ nodes.clear();done.clear();guards.clear();defeated.clear();selected=-1;receiver=null;receiver_label=null;charge=0.;initial_tick=true;reset_count=0;hazard_cd=0.;warning_nodes.clear();monument_records.clear()
 func at(q:Vector2,up:float=0.)->Vector3:return Land.point(r.realm.id,Vector3(q.x,up,q.y))
 func ring(parent:Node3D,pos:Vector3,rad:float,material:Material,vertical:bool=false)->MeshInstance3D:
  var m=TorusMesh.new();m.inner_radius=rad*.89;m.outer_radius=rad;m.rings=32;m.ring_segments=8
@@ -113,6 +120,7 @@ func build()->void:
    var slug=["rift-Skeleton_Warrior","rift-Skeleton_Mage","frontier-detail-fantasy-giant-with-club"][i]
    var a=r._spawn("hostile",role,slug,["BRONZE WARDEN","EMBER PROPHET","DAWN SENTINEL"][i],Vector3(spawn.x,0,spawn.y),[2.25,2.55,4.0][i],[145.,185.,260.][i],[3.8,2.8,2.5][i],[3.0,9.0,5.0][i],[16.,17.,21.][i],[.85,1.2,1.5][i])
    a.set_meta("second_guard",i);guards[i]=a
+ monument_records=Monuments.new().build(r)
  var terminal=Data.terminal(r.realm.id)
  var t=at(terminal)
  r._box(root,t+Vector3.UP*.25,Vector3(7.,.50,5.6),floor_skin,true)
@@ -174,6 +182,7 @@ func interact()->bool:
   if i!=done.size() or (i>0 and charge<=0.):r.information.emit("START AT THE GENERATOR / FOLLOW THE LIVE CIRCUIT");return true
   charge=75.0 if r.player.upgrades.get("live_carrier",false) else 55.0
  done[i]=true;r.information.emit("MECHANISM RESTORED  %d / %d"%[done.size(),nodes.size()])
+ r.transmission.emit(r.realm.symbols[i]+" / REMEMBERED",SITE_STORY[r.realm.id][i])
  return true
 func tick(dt:float,pos:Vector3)->void:
  r.player.realm_flow=Vector2.ZERO
@@ -186,7 +195,7 @@ func tick(dt:float,pos:Vector3)->void:
   if i<nodes.size():
    var q:Vector2=r.realm.sites[i]
    if crossing_previous.z<q.y and pos.z>=q.y and absf(pos.x-q.x)<2.4 and absf(pos.y-Land.height(r.realm.id,pos.x,pos.z))<2.0:
-    done[i]=true;r.information.emit("LIVING ARCH CROSSED  %d / %d"%[done.size(),nodes.size()])
+    done[i]=true;r.information.emit("LIVING ARCH CROSSED  %d / %d"%[done.size(),nodes.size()]);r.transmission.emit(r.realm.symbols[i]+" / REMEMBERED",SITE_STORY[r.realm.id][i])
  crossing_previous=pos;initial_tick=false
  var danger=false
  for n in warning_nodes:

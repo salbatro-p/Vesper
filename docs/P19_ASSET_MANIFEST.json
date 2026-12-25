@@ -1,0 +1,47 @@
+{
+  "full_source_library_id": "libfile_e4b68ceda8e88191ba5457e60201890d",
+  "full_source_sha256": "43f62a457f93bbcc79ec4862be860659ec2e4e6bce30226e07d19d504915fa1c",
+  "source_files": 1721,
+  "delta_evidence_library_id": "libfile_72bcab2b8bd481919f095deb237bb636",
+  "delta_evidence_sha256": "3aca10d41d213a885e20271c75d0851d087d0a05ab17611c5d4ca168a827fc81",
+  "new_binary_assets": {
+    "game/assets/textures/forge/silver_roughness.png": {
+      "sha256": "dcc2cf25b364b4da92e97411e714ca5e8bdfac158d0596b9f81d3b584a73658c",
+      "bytes": 118680
+    },
+    "game/assets/textures/forge/bronze_normal.png": {
+      "sha256": "de84859ce6d42dd3a2157ca62f703236ec5423daf6f0408f946563d4acd0252f",
+      "bytes": 191987
+    },
+    "game/assets/textures/forge/silver_normal.png": {
+      "sha256": "187bab06013894faaaa1cb878af7152a3bb4350dcb9c6d423f23ee181ebe7cdb",
+      "bytes": 189768
+    },
+    "game/assets/textures/forge/bronze_roughness.png": {
+      "sha256": "77ba8f502ce73cfbeebfcfee9e2162865f72b00afc3f5e91d46b34efaa1f2763",
+      "bytes": 118688
+    },
+    "game/assets/textures/forge/silver_albedo.png": {
+      "sha256": "94fafa1829807b94d2234819ecf4ec33357b6dd141d3a261c7cb929a16cbf1d4",
+      "bytes": 89463
+    },
+    "game/assets/textures/forge/gunmetal_roughness.png": {
+      "sha256": "b8baaafcfc0860587a431bc10565ce9b002128b197b23618d1f1513b6f81de09",
+      "bytes": 126751
+    },
+    "game/assets/textures/forge/bronze_albedo.png": {
+      "sha256": "95121dfce6effde7e14d4395d257106af27a45d6a9b4ac478db933101ee5eb36",
+      "bytes": 119357
+    },
+    "game/assets/textures/forge/gunmetal_albedo.png": {
+      "sha256": "7210842a5f6130a5b3345b511bd4dfb3324ee878ebedbb37d65afdbc65629e35",
+      "bytes": 111992
+    },
+    "game/assets/textures/forge/gunmetal_normal.png": {
+      "sha256": "dd593c1783826a3c8aeefdbe982c2607ac9d5d75b14edd2e7fa65191c87243b0",
+      "bytes": 191591
+    }
+  },
+  "generator": "game/qa/p19/generate_forge_materials.py",
+  "rights": "Original generated PBR maps; existing licensed asset provenance retained"
+}

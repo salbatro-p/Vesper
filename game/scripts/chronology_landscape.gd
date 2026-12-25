@@ -194,6 +194,29 @@ static func material(id:String)->ShaderMaterial:
   m.set_shader_parameter("ground_tint",Color(1.0,1.0,1.0))
   m.set_shader_parameter("path_tint",Color(1.0,1.0,1.0))
   m.set_shader_parameter("ground_scale",1.35 if id=="tide" else 1.7 if id=="mirage" else 1.1)
+  if Data.second(id):
+   # The native raster review exposed inappropriate pale cobbles in the
+   # industrial world and identical hard paving throughout the living woods.
+   # Keep baked geometry untouched; use realm-specific real PBR surface sets.
+   var style={
+    "stormworks":["frontiers/gravel_ground_01","frontier_architecture/metal_plate","frontiers/rock_ground_02","frontier_architecture/rusty_metal_sheet"],
+    "silva":["frontiers/forest_leaves_02","frontiers/rock_ground_02","frontier_architecture/mossy_stone_wall","frontiers/forest_leaves_02"],
+    "embervault":["frontiers/cracked_red_ground","p12b/red_sandstone_pavement/","frontiers/rock_ground_02","p12b/red_sandstone_pavement/"]
+   }[id]
+   for j in range(4):
+    var prefix:String=["ground","path","rock","plaza"][j]
+    var path:String="res://assets/textures/"+style[j]
+    if not path.ends_with("/"):path+="_"
+    m.set_shader_parameter(prefix+"_albedo",load(path+"Diffuse.jpg"))
+    m.set_shader_parameter(prefix+"_normal",load(path+"nor_gl.jpg"))
+    if j<2:m.set_shader_parameter(prefix+"_rough",load(path+"Rough.jpg"))
+   var tint:Color={"stormworks":Color(.48,.62,.70),"silva":Color(.55,.68,.40),"embervault":Color(.69,.38,.23)}[id]
+   var path_color:Color={"stormworks":Color(.64,.72,.77),"silva":Color(.62,.67,.40),"embervault":Color(.75,.48,.34)}[id]
+   m.set_shader_parameter("ground_tint",tint);m.set_shader_parameter("path_tint",path_color)
+   m.set_shader_parameter("plaza_tint",path_color)
+   m.set_shader_parameter("ground_scale",1.65 if id=="silva" else 1.48 if id=="stormworks" else 1.35)
+   m.set_shader_parameter("path_metal",.34 if id=="stormworks" else 0.)
+   m.set_shader_parameter("normal_depth",.60)
 
  return m
 static func terrain_path(id:String,collision:bool=false)->String:

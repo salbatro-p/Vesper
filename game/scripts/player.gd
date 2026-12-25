@@ -431,7 +431,10 @@ func _physics_process(delta:float)->void:
         5:right_pose=Vector3(-71,-19,-11)
     hand.rotation_degrees=hand.rotation_degrees.lerp(right_pose,minf(1,delta*10))
     left_hand.rotation_degrees=left_hand.rotation_degrees.lerp(left_pose,minf(1,delta*10))
-    if is_instance_valid(left_sleeve):left_sleeve.visible=left_hand.visible
+    if is_instance_valid(right_sleeve):_align_sleeve(right_sleeve,hand,1.0)
+    if is_instance_valid(left_sleeve):
+        left_sleeve.visible=left_hand.visible
+        _align_sleeve(left_sleeve,left_hand,-1.0)
     power_fx.update_charge(charging,charge)
     if is_instance_valid(held):
         if held.freeze or not held.is_in_group("manipulable"):
@@ -523,10 +526,27 @@ func cast_arc()->void:
     ability_used.emit("ARC");_hand_react(.22)
 
 func _make_sleeve(side:float)->Node3D:
-    var holder:=Node3D.new();holder.position=Vector3(side*.36,-.72,-.83);camera.add_child(holder)
-    var shell:=MeshInstance3D.new();var taper:=CylinderMesh.new();taper.top_radius=.09;taper.bottom_radius=.118;taper.height=.36;taper.radial_segments=12;shell.mesh=taper
-    var m:=StandardMaterial3D.new();m.albedo_color=Color(.075,.15,.20);m.metallic=.60;m.roughness=.42;shell.material_override=m
-    shell.rotation.x=-.52;holder.add_child(shell)
-    var cuff:=MeshInstance3D.new();var mesh:=CylinderMesh.new();mesh.top_radius=.104;mesh.bottom_radius=.11;mesh.height=.055;mesh.radial_segments=12;cuff.mesh=mesh;cuff.position=Vector3(0,.13,-.05);cuff.rotation.x=-.52
-    var glow:=StandardMaterial3D.new();glow.albedo_color=Color(.075,.4,.43);glow.metallic=.70;glow.roughness=.48;glow.emission_enabled=true;glow.emission=Color(.07,.55,.52);glow.emission_energy_multiplier=.22;cuff.material_override=glow;holder.add_child(cuff)
+    var holder:=Node3D.new();holder.name="LinkedArmourSleeve";camera.add_child(holder)
+    var m:=StandardMaterial3D.new();m.albedo_color=Color(.075,.12,.15);m.metallic=.16;m.roughness=.85
+    var metal:=StandardMaterial3D.new();metal.albedo_color=Color(.11,.19,.23);metal.metallic=.6;metal.roughness=.47
+    var accent:=StandardMaterial3D.new();accent.albedo_color=Color(.065,.24,.25);accent.metallic=.64;accent.roughness=.58
+    # Local +Y terminates at the imported gauntlet cuff. The arm extends
+    # continuously behind the near camera plane instead of a separate tube.
+    var shell:=MeshInstance3D.new();var taper:=CylinderMesh.new();taper.top_radius=.106;taper.bottom_radius=.142;taper.height=1.;taper.radial_segments=24;shell.mesh=taper;shell.material_override=m;holder.add_child(shell)
+    for j in range(4):
+        var band:=MeshInstance3D.new();var mesh:=CylinderMesh.new();mesh.top_radius=.117+(.04-float(j)*.012);mesh.bottom_radius=mesh.top_radius+.007;mesh.height=.056 if j<3 else .095;mesh.radial_segments=24
+        band.mesh=mesh;band.position.y=-.35+j*.265;band.material_override=metal if j%2==0 else accent;holder.add_child(band)
+    for j in range(3):
+        var plate:=MeshInstance3D.new();var shape:=BoxMesh.new();shape.size=Vector3(.132,.19,.045);plate.mesh=shape;plate.position=Vector3(side*.035,-.25+j*.22,.125-j*.01);plate.rotation.x=-.05;plate.material_override=metal;holder.add_child(plate)
     return holder
+
+func _align_sleeve(sleeve:Node3D,gauntlet:Node3D,side:float)->void:
+    # Gauntlet imported bounds normalized by world.visual: wrist is local -Y.
+    # Pose-dependent socket follows every tween/rotation; the continuous
+    # tapered mesh overlaps the wrist a little to avoid an exposed end cap.
+    var wrist:Vector3=gauntlet.transform*Vector3(0,-.158,0)
+    var elbow=Vector3(side*.43,-.88,.12)
+    var direction=wrist-elbow
+    if direction.length()<.001:return
+    sleeve.position=(wrist+elbow)*.5
+    sleeve.basis=Basis(Quaternion(Vector3.UP,direction.normalized())).scaled_local(Vector3(1,direction.length(),1))
