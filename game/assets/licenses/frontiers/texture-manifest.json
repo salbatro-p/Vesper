@@ -1,0 +1,98 @@
+[
+  {
+    "file": "forest_leaves_02_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_02/forest_leaves_02_diffuse_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/forest_leaves_02",
+    "license": "CC0 1.0",
+    "md5": "13e9bfac07cb72ca143e153cc2f589a8",
+    "sha256": "2bac85cdc76927fa7dc311037bbbc4dfa2633ea56eb0a24c9cabe163a68c9aa5"
+  },
+  {
+    "file": "forest_leaves_02_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_02/forest_leaves_02_nor_gl_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/forest_leaves_02",
+    "license": "CC0 1.0",
+    "md5": "72002432222467c74cd9980cbddb25a4",
+    "sha256": "cf6a40ab24f44d3e891a92a1c252416ed1192af54ac92a5704bdfbda0805e290"
+  },
+  {
+    "file": "forest_leaves_02_Rough.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_02/forest_leaves_02_rough_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/forest_leaves_02",
+    "license": "CC0 1.0",
+    "md5": "578e637510d8fdd7acf97afc6f329e9d",
+    "sha256": "3d2163acb9e22801caa4d34cb3e9bb443dfd0e6f2bebbd559c61e9b14f945dd4"
+  },
+  {
+    "file": "gravel_ground_01_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_diff_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/gravel_ground_01",
+    "license": "CC0 1.0",
+    "md5": "ee99ef89fb50cfeb198db369bb7151f0",
+    "sha256": "c3a12b0e3a9399913158dd5cfa1d67ede066970acd1f99e5b89969ac13f89089"
+  },
+  {
+    "file": "gravel_ground_01_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_nor_gl_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/gravel_ground_01",
+    "license": "CC0 1.0",
+    "md5": "8a54072ce38665da29081d57dc10cb69",
+    "sha256": "3a832b27276d1457031b164147434558bd245469dc27fd1ff6ae075bde0b12b2"
+  },
+  {
+    "file": "gravel_ground_01_Rough.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_rough_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/gravel_ground_01",
+    "license": "CC0 1.0",
+    "md5": "65bfe11a3fa71c9ac3f07ca09a4dbd88",
+    "sha256": "49030879da62c9fe5def030e33be2262c8b68c7c50cd189c4bab0f16c229e410"
+  },
+  {
+    "file": "rock_ground_02_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground_02/rock_ground_02_diff_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/rock_ground_02",
+    "license": "CC0 1.0",
+    "md5": "3820a229d3cb7a625f8e31a5b41c26df",
+    "sha256": "b3ea55a57b73f89de3ee43cc37f074b3a9fb8bca7301776139be0c5469564a11"
+  },
+  {
+    "file": "rock_ground_02_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground_02/rock_ground_02_nor_gl_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/rock_ground_02",
+    "license": "CC0 1.0",
+    "md5": "11c91ded28ff24b887602a87c825dc14",
+    "sha256": "2dbdc55716072d03d409dbd1f9ee9517d1210d2463e26e92bb0a12b81738e564"
+  },
+  {
+    "file": "rock_ground_02_Rough.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground_02/rock_ground_02_rough_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/rock_ground_02",
+    "license": "CC0 1.0",
+    "md5": "db85eba239af058d9acb16bd1d8f4eab",
+    "sha256": "4cdb996e0c06e5dcbbf003a821187f72006a2d2c883c456ad484fd9d54ea6b2e"
+  },
+  {
+    "file": "cracked_red_ground_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cracked_red_ground/cracked_red_ground_diff_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/cracked_red_ground",
+    "license": "CC0 1.0",
+    "md5": "991a0e3d10abd7c4f19a1113d60a2c3e",
+    "sha256": "36f41dc2e889c5473c784f3316baf6ac0d4f4e6ad21205781c60e767aa640644"
+  },
+  {
+    "file": "cracked_red_ground_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cracked_red_ground/cracked_red_ground_nor_gl_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/cracked_red_ground",
+    "license": "CC0 1.0",
+    "md5": "d1bce528e7f47be613ed3c8dcb4601d6",
+    "sha256": "2ca767265e31ee3be95c82ee8892cc1e278ce6655026915678c01aa58894c199"
+  },
+  {
+    "file": "cracked_red_ground_Rough.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cracked_red_ground/cracked_red_ground_rough_1k.jpg",
+    "asset_page": "https://polyhaven.com/a/cracked_red_ground",
+    "license": "CC0 1.0",
+    "md5": "c1a810313f5ac9602f687e43d4fa0395",
+    "sha256": "a92b09ac6730b615787afba883e1f586af4472439e79107a762ed217d0db5e24"
+  }
+]

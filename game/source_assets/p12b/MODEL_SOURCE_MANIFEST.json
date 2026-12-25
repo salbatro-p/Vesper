@@ -1,0 +1,297 @@
+{
+  "wooden_bookshelf_worn": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/wooden_bookshelf_worn",
+    "publisher_metadata": {
+      "donated": true,
+      "type": 2,
+      "date_published": 1684108800,
+      "name": "Wooden Bookshelf Worn",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "info": null,
+      "categories": [
+        "furniture",
+        "shelves",
+        "collection: the_shed"
+      ],
+      "tags": [
+        "old",
+        "wooden",
+        "wood",
+        "worn",
+        "garage",
+        "shed",
+        "rustic",
+        "antique",
+        "distressed",
+        "aged",
+        "weathered",
+        "bookcase",
+        "shelves",
+        "carpentry",
+        "vintage",
+        "storage"
+      ],
+      "max_resolution": [
+        4096,
+        4096
+      ],
+      "polycount": 10106,
+      "texel_density": 761.2948053157476,
+      "dimensions": [
+        1373.95179271698,
+        581.3020169734955,
+        2063.442051410675
+      ],
+      "files_hash": "7db4a47cb5d2cf4dccb714c4ada6008321217fcb",
+      "description": "Free 4K model of a worn wooden bookshelf with multiple shelves, distressed weathered grain, layered plywood edges, visible nail holes and rustic vintage finish.",
+      "sponsors": [
+        "11167855",
+        "26820710"
+      ],
+      "category_id": "306ba141-9b10-54f2-8d06-09031cea8318",
+      "category": "Furniture/Storage Furniture/Shelving & Bookcases",
+      "collections": [
+        "the_shed"
+      ],
+      "attributes": {
+        "condition": [
+          "worn"
+        ],
+        "material": [
+          "wood",
+          "metal"
+        ]
+      },
+      "img_version": "47d9afff",
+      "download_count": 11699,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/wooden_bookshelf_worn.png?width=256&height=256&format=webp&v=47d9afff"
+    },
+    "files": {
+      "wooden_bookshelf_worn.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_1k.gltf",
+        "md5": "f8bb25dfb3c646e5c4f420d800276928",
+        "sha256": "a1c5b3f1e71ae0b5eb73047e8097bceaa5f17e5d2d0d7ae1b8053d5ec0878fc6",
+        "bytes": 2849
+      },
+      "textures/wooden_bookshelf_worn_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_nor_gl_1k.jpg",
+        "md5": "0e6f33c00eec432dd17178a4e5feb4f2",
+        "sha256": "90ffb1b3f7bb638d5a7e1a2b244a260d623e314a6010a6b8c23c57203e510ac9",
+        "bytes": 993276
+      },
+      "wooden_bookshelf_worn.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_bookshelf_worn/wooden_bookshelf_worn.bin",
+        "md5": "3842de1943f58cdafb3a25d384b2400f",
+        "sha256": "170758113b50132380ab46943f6eab18f2714460dead065aae37241a94abf0f9",
+        "bytes": 267964
+      },
+      "textures/wooden_bookshelf_worn_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_arm_1k.jpg",
+        "md5": "7252efe4bd18f6dfdc014a9f4ccdf065",
+        "sha256": "41b3aca38fb55cb300d971016a597c80425da3744a6d33d82fe78f9dbe609eaa",
+        "bytes": 713979
+      },
+      "textures/wooden_bookshelf_worn_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_diff_1k.jpg",
+        "md5": "8f92c92e6473010e7df9b11f32d1234a",
+        "sha256": "970f60178decadd0d8fb1e5872f718350a49b027fd69469210c41ead350cba56",
+        "bytes": 799126
+      }
+    }
+  },
+  "bronze_whale_statue": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/bronze_whale_statue",
+    "publisher_metadata": {
+      "type": 2,
+      "name": "Bronze Whale Statue",
+      "categories": [
+        "decorative",
+        "collection: project_lighthouse"
+      ],
+      "tags": [
+        "sculpture",
+        "ornate",
+        "artwork",
+        "art",
+        "statue",
+        "ornamental",
+        "underwater",
+        "whale",
+        "fish"
+      ],
+      "description": "Free 4K bronze whale statue model with rich patina, polished highlights, and intricate skin folds. Elegant flowing base and fine ornamental detailing.",
+      "authors": {
+        "Tina": "All"
+      },
+      "donated": true,
+      "max_resolution": [
+        4096,
+        4096
+      ],
+      "polycount": 3816,
+      "texel_density": 2430.001648367764,
+      "dimensions": [
+        932.0032000541687,
+        1365.850269794464,
+        1072.9193929582834
+      ],
+      "date_published": 1781913600,
+      "category_id": "7640f984-6f63-523f-8953-8ddc8f33d39a",
+      "category": "Decor & Art/Sculptures & Figurines/Animal Figures",
+      "collections": [
+        "project_lighthouse"
+      ],
+      "attributes": {
+        "condition": [
+          "clean"
+        ],
+        "material": [
+          "metal"
+        ]
+      },
+      "img_version": "668af3ae",
+      "files_hash": "008cef2e26ff90683227e205055de0202e842f85",
+      "download_count": 2517,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/bronze_whale_statue.png?width=256&height=256&format=webp&v=668af3ae"
+    },
+    "files": {
+      "bronze_whale_statue.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bronze_whale_statue/bronze_whale_statue_1k.gltf",
+        "md5": "4a994af2d8f3323c23a25077c28b5c53",
+        "sha256": "97ff882e047f3415601437d6db43a7326a3fa1ac5bddb86ae119b74717888d18",
+        "bytes": 3108
+      },
+      "textures/bronze_whale_statue_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bronze_whale_statue/bronze_whale_statue_nor_gl_1k.jpg",
+        "md5": "e950963915a736ee0ecf8bd76b29d9b0",
+        "sha256": "2ecf3a3065ff56da0924ebd2f1e712c49d5f8e06823839a898857141e858cc92",
+        "bytes": 736986
+      },
+      "textures/bronze_whale_statue_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bronze_whale_statue/bronze_whale_statue_diff_1k.jpg",
+        "md5": "ef35aceb26f077240f71cb4b96b7c746",
+        "sha256": "b7cc4ec674f2c49d09eb66bca291104a10c79a9b384faacb031b49df74c82655",
+        "bytes": 493169
+      },
+      "textures/bronze_whale_statue_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bronze_whale_statue/bronze_whale_statue_arm_1k.jpg",
+        "md5": "386a7521c889b8a7403646c5d4fb2481",
+        "sha256": "76ffa3b4f0e81208ddd23a13d0605a225d82b6502f5c847c270490ab96717a81",
+        "bytes": 854626
+      },
+      "bronze_whale_statue.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/bronze_whale_statue/bronze_whale_statue.bin",
+        "md5": "4e6f9f30384039bb60dc244b5eeeb9d6",
+        "sha256": "675ec5711b4d7653a1bdfd4c25a7ca33652eb173eae1869de8e4759090a1fa21",
+        "bytes": 102352
+      }
+    }
+  },
+  "rock_face_01": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/rock_face_01",
+    "publisher_metadata": {
+      "name": "Rock Face 01",
+      "categories": [
+        "rocks",
+        "nature",
+        "collection: verdant_trail"
+      ],
+      "type": 2,
+      "version_required": {
+        "blend": "4.0.1"
+      },
+      "tags": [
+        "cliff",
+        "landscape",
+        "rock face",
+        "rock",
+        "formation",
+        "geology",
+        "weathered",
+        "lichen",
+        "rugged",
+        "outdoors",
+        "rocky surface",
+        "environment",
+        "natural"
+      ],
+      "authors": {
+        "Dario Barresi": "All"
+      },
+      "info": null,
+      "date_published": 1707177600,
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "polycount": 20174,
+      "texel_density": 855.3811959980296,
+      "dimensions": [
+        7108.232021331787,
+        5624.304533004761,
+        4980.4371148347855
+      ],
+      "sponsors": [
+        "3237733"
+      ],
+      "files_hash": "a39e6911cc84e0ceef097a98b1146885afb4afb3",
+      "description": "Free 8K model of a weathered rock face with layered sedimentary strata, rugged cracks, lichen patches and subtle blue-red mineral tones.",
+      "category_id": "f85e579c-2409-50c7-bac6-f3193d38593d",
+      "category": "Nature/Rocks & Stone/Cliffs & Rock Faces",
+      "collections": [
+        "verdant_trail"
+      ],
+      "attributes": {
+        "condition": [
+          "weathered"
+        ],
+        "material": [
+          "stone"
+        ]
+      },
+      "img_version": "60cb9b51",
+      "download_count": 8427,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/rock_face_01.png?width=256&height=256&format=webp&v=60cb9b51"
+    },
+    "files": {
+      "rock_face_01.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_face_01/rock_face_01_1k.gltf",
+        "md5": "b4855bc7e841a17a94332561a9b301c0",
+        "sha256": "96c332c01d173a2431115f3bac29be101fba341e5500e2a08e384f4edd17299e",
+        "bytes": 2793
+      },
+      "textures/rock_face_01_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_face_01/rock_face_01_arm_1k.jpg",
+        "md5": "5799e7f5546350576b87bf67c34fb49f",
+        "sha256": "59128c79d207a50a69a38002986135ade3b19642d26158cec141eca41578c9ca",
+        "bytes": 693610
+      },
+      "textures/rock_face_01_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_face_01/rock_face_01_nor_gl_1k.jpg",
+        "md5": "46e01f5c3b8ac4463aeef2b4c61d1cd4",
+        "sha256": "9a9d85b9a01f4e24fc9ceec8baf96c019f552bca69591ff544c7a725e28b1d97",
+        "bytes": 1023400
+      },
+      "textures/rock_face_01_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_face_01/rock_face_01_diff_1k.jpg",
+        "md5": "98ee9f024a6383d7e6cab44ed41e1f15",
+        "sha256": "41bd26ed2db1332b1ebb4b1326fd8af4d21f0f0eb57b8ea385033115c722cfdb",
+        "bytes": 853749
+      },
+      "rock_face_01.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_face_01/rock_face_01.bin",
+        "md5": "06caed23e725af568b64f8cbee210c1c",
+        "sha256": "873eac0319333e92bc96ddeedf8ebf69dc3c68ff1dfe32d8c14ddc165cdb20ac",
+        "bytes": 476436
+      }
+    }
+  }
+}

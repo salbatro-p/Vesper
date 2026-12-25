@@ -1,0 +1,23 @@
+{
+  "slug": "poly-ash-tree",
+  "source": "https://polyhaven.com/a/tree_small_02",
+  "license": "CC0 1.0",
+  "derived_from": "poly-real-tree-frontier.glb",
+  "derived_from_sha256": "2ee8257a4d155edab8b1a07678be95f5bb45e4aa0291e217b95738f4e814d67a",
+  "runtime_sha256": "bbd6c17c9b75aaa866a015236265aa11511a20478f3d7572dd2b22615849861d",
+  "lod_triangles": [
+    [
+      "LOD0",
+      11079
+    ],
+    [
+      "LOD1",
+      1476
+    ],
+    [
+      "LOD2",
+      806
+    ]
+  ],
+  "method": "remove actual leaf material faces, retain woody source mesh/UV and introduce lean; native material darkening additionally applied at runtime"
+}

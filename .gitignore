@@ -1,0 +1,27 @@
+**/.godot/
+**/__pycache__/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+.env*
+.qa-home/
+**/user_data/
+# Binary inputs are privately hydrated from version-pinned manifests.
+game/assets/**/*.glb
+game/assets/**/*.jpg
+game/assets/**/*.png
+game/assets/**/*.bin
+game/assets/**/*.res
+game/assets/**/*.ogg
+game/assets/**/*.ttf
+game/source_assets/**/*.bin
+game/source_assets/**/*.jpg
+game/source_assets/**/*.png
+game/source_assets/**/*.glb
+game/qa/**/*.png
+game/source_assets/**/*.gltf
+game/qa/**/*.log

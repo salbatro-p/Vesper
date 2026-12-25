@@ -1,20 +1,22 @@
 # VESPER · Signal Zero
 
-**Private game development repository.** This is the canonical production home of VESPER, an original 3D action-adventure with destructive powers and a connected world of distinct civilizations and parallel realms.
+**Canonical private Godot game repository** | Chronology 0.9 QA baseline (P14)
 
-## Production status
+An original 3D action-adventure about fractured histories: one connected frontier, distinct civilizations, six necessary parallel realms, expressive powers, physical destruction, earned relics and allies. Current build is a QA candidate, not a certified/shipping AAA release.
 
-The last distributed checkpoint is **Chronology 0.9 QA**, not a shipping release or an AAA certification. Its source/evidence archive is preserved in the owner's private Library. The canonical Godot project will be imported as a verified baseline before further gameplay changes.
+## Start here
+1. Clone this private repository and install the official **Godot 4.8** editor.
+2. Download the [verified private baseline asset/source archive](https://chatgpt.com/library?file_id=libfile_123bf8eaf13c8191a6b1fa4a96e7db57&account_id=personal) as the owner. It is **503,768,987 bytes**. Its SHA-256 is pinned in `docs/baseline_manifest.json`.
+3. Run `python tools/hydrate_assets.py path/to/VESPER-Chronology-0.9.0-QA-Source-and-Evidence.zip`. It validates the archive and every binary file without overwriting divergent files. The Git source is authoritative and is not replaced by the archive.
+4. Run `python tools/verify_repo.py --require-assets`.
+5. Open `game/project.godot` in Godot, or run `godot --path game`. See [QA runbook](docs/QA.md). The Godot project is not a second game; it is the one official project.
 
-- One authoritative development line: `main`.
-- Preserve published QA builds and user saves; never force-push, delete unrelated work, or publish publicly.
-- Distinguish runtime implementation, automated Godot tests, visual reviews, and physical-device performance.
-- Version code and licensed assets, retain provenance and evidence, and never commit signing keys or user data.
+## Repository layout
+- `game/` runtime source, scenes, asset import settings and licensing, executable QA cases.
+- `game/assets/` private version-pinned binary runtime assets (hydrated locally), text shaders, import metadata and provenance.
+- `game/source_assets/` original editable donor/source files (hydrated locally), metadata.
+- `docs/` product direction, release gates, immutable archive manifest, QA record.
+- `tools/` deterministic integrity/hydration and testing tooling.
+- `main` is the canonical development line; no parallel games, no force push.
 
-## Direction
-
-Large but meaningful worlds; distinct historical cultures and terrain; non-optional parallel realms with their own discoveries; spectacular, mechanically different powers; rewarding fights, companions, tools and a mysterious useful store. Aim for an original identity rather than copying another game.
-
-## الوضع الحالي
-
-المستودع الرسمي الخاص للعبة VESPER. الإصدار 0.9 نسخة تحقق قابلة للتجربة، وليس اعتماداً نهائياً. ستُسجّل نسخة الأساس المطابقة والاختبارات والتغييرات هنا قبل توسيع اللعبة.
+APK 0.9 was exported and signed; [owner-only APK](https://chatgpt.com/library?file_id=libfile_6f5c4b5c745c8191a19447780af3552f&account_id=personal). Physical Android performance and acceptance remain unverified. No signing keys, caches, user saves or executables belong in Git. Large artifacts stay in private storage. See [production rules](AGENTS.md).

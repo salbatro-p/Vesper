@@ -1,0 +1,42 @@
+[
+  {
+    "name": "abandoned-factory-building",
+    "source_sha256": "6ce70a067c40c13d2ded26fe7b29f65af70b20b94953a6d0f262f1283d80a49d",
+    "runtime_sha256": "ba5fcc4aeab027191f0a97363a01525e71c120b831b0991bb60879866c49c8fc",
+    "source_polygons": 19264,
+    "runtime_triangles": 11499,
+    "bytes": 5278880
+  },
+  {
+    "name": "industrial-factory-building",
+    "source_sha256": "2879a73a6d2507c72d1ff67276daaa54645ed6b76ba6e026b1b606d9fd2bdf32",
+    "runtime_sha256": "fac61e97d30da5867d1668aed02a01c547970f5f022136054bba009f93dfd339",
+    "source_polygons": 18996,
+    "runtime_triangles": 9999,
+    "bytes": 4066404
+  },
+  {
+    "name": "modern-factory-building",
+    "source_sha256": "8bcb44dd5ba367e28e77222d728848f16822bcbc3e522b567a990b783825f131",
+    "runtime_sha256": "367a4cc020ad6ca4c056b76146ee20cb6f9d5913445622a4871fde61469d02e4",
+    "source_polygons": 18728,
+    "runtime_triangles": 9500,
+    "bytes": 3532204
+  },
+  {
+    "name": "red-lighthouse",
+    "source_sha256": "687c8e2186f79bab511f8a619eaaa721d8fa9e67cae2868e60040cba6afa325c",
+    "runtime_sha256": "ecdc923371c42280afb86b64811a4542a9de159d4194e46e989eddadd99a6aa4",
+    "source_polygons": 19480,
+    "runtime_triangles": 10500,
+    "bytes": 4152988
+  },
+  {
+    "name": "metal-water-tower",
+    "source_sha256": "c2ac1e67266743e80bc15d0b7d76c9c35eefa74eb3ba23792c7472842200805b",
+    "runtime_sha256": "67a0a07edcbee756c5fee51695fbc1e7c9f44d43c78ce48b7d1dcb31a4ccbfb1",
+    "source_polygons": 19896,
+    "runtime_triangles": 8500,
+    "bytes": 5986336
+  }
+]

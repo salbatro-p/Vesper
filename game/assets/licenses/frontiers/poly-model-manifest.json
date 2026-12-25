@@ -1,0 +1,43 @@
+[
+  {
+    "slug": "poly-moss-rock-01",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "license": "CC0 1.0",
+    "source_gltf_sha256": "c36675aca9c6b2be7785c2534cf413b03ec82a5a2a5407a2b1c0cdb0346c9727",
+    "runtime_sha256": "b0ab253585b563708d95c8f11315f0c23c789fbcc17b8f97a824d0d3e8b9ebb3",
+    "original_triangles": 11000,
+    "lod_triangles": [
+      8250,
+      2420,
+      660
+    ]
+  },
+  {
+    "slug": "poly-moss-rock-04",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "license": "CC0 1.0",
+    "source_gltf_sha256": "c36675aca9c6b2be7785c2534cf413b03ec82a5a2a5407a2b1c0cdb0346c9727",
+    "runtime_sha256": "d9f6ced00af3f492f6d48f214028165085cd919141ea87e1f9f0d979e831ea4c",
+    "original_triangles": 10589,
+    "lod_triangles": [
+      7941,
+      2328,
+      635
+    ]
+  },
+  {
+    "slug": "poly-real-tree",
+    "source": "https://polyhaven.com/a/tree_small_02",
+    "license": "CC0 1.0",
+    "source_gltf_sha256": "3062a709614c05b80fdc1e56583998bc3cb1027b0d52f956c8ecfb882ff8ca6d",
+    "runtime_sha256": "2ee8257a4d155edab8b1a07678be95f5bb45e4aa0291e217b95738f4e814d67a",
+    "original_wood_triangles": 123107,
+    "source_leaf_vertices": 1698569,
+    "lod_triangles": [
+      18279,
+      3876,
+      1566
+    ],
+    "method": "real woody source decimated, foliage cards sampled from exact original leaf vertices and licensed atlas, no fabricated source quality claim"
+  }
+]

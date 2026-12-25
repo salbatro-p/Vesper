@@ -1,0 +1,107 @@
+[
+  {
+    "family": "industrial_storage_cart",
+    "triangles": [
+      9000,
+      3000,
+      800
+    ],
+    "dimensions_blender": [
+      1.603348731994629,
+      1.102745532989502,
+      1.3773844242095947
+    ],
+    "material_slots": 1,
+    "sha256": "7735eb6d61d0b8bfb3f06adce041e0d4780f8b06beec7071a2553c84a52b4e9a"
+  },
+  {
+    "family": "barrel_03",
+    "triangles": [
+      1473,
+      1473,
+      550
+    ],
+    "dimensions_blender": [
+      0.633943498134613,
+      0.6385995149612427,
+      0.9304736256599426
+    ],
+    "material_slots": 1,
+    "sha256": "a0b321f2be85e9c051692c183935ec12ed8effab4034fa18ddcb05835cdf6685"
+  },
+  {
+    "family": "book_encyclopedia_set_01",
+    "triangles": [
+      3500,
+      1200,
+      350
+    ],
+    "dimensions_blender": [
+      0.5512974262237549,
+      0.16306233406066895,
+      0.23741818964481354
+    ],
+    "material_slots": 2,
+    "sha256": "2e01938670a8f4efaecd1e5fdcf583da7f96637dd1a3d0628c2b73800fcc1104"
+  },
+  {
+    "family": "brass_diya_lantern",
+    "triangles": [
+      5500,
+      1800,
+      450
+    ],
+    "dimensions_blender": [
+      0.12300454080104828,
+      0.12300454080104828,
+      0.3808239698410034
+    ],
+    "material_slots": 4,
+    "sha256": "3ef682395c8793701d58850d59cf0a25fc1401eff0d04fc9b7093a684674282a"
+  },
+  {
+    "family": "chinese_console_table",
+    "triangles": [
+      6999,
+      2200,
+      599
+    ],
+    "dimensions_blender": [
+      1.7196247577667236,
+      0.3387930691242218,
+      0.6607421636581421
+    ],
+    "material_slots": 1,
+    "sha256": "78b04100538194a80e88d558f3a43713bda7e7001d9a4f62f7dce7fb58fbe54a"
+  },
+  {
+    "family": "vintage_radio_transceiver",
+    "triangles": [
+      9000,
+      3000,
+      800
+    ],
+    "dimensions_blender": [
+      0.5739507079124451,
+      0.4130839407444,
+      0.4343927800655365
+    ],
+    "material_slots": 2,
+    "sha256": "bfdfe8a0beb71398d30bc7be4f3df87ba1cc8ae33e905d3b4c0158c06f7a5dd7"
+  },
+  {
+    "family": "industrial_wall_sconce",
+    "triangles": [
+      4500,
+      1500,
+      399
+    ],
+    "dimensions_blender": [
+      0.1503480076789856,
+      0.25157588720321655,
+      0.3417818546295166
+    ],
+    "material_slots": 2,
+    "sha256": "4ee17460678477a13294be6d8b11c205f744e6fd60bf444d110c1316a7f4b5d5"
+  }
+]

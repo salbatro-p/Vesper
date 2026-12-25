@@ -1,0 +1,74 @@
+[
+  {
+    "name": "modern-office-skyscraper",
+    "source_sha256": "f6bab27b34aa3662016b8922b5dfe0c3e0be509fb305601e3f1e55a5e6bc3b30",
+    "runtime_sha256": "0d515d6b933e95a4f148b33373278fcaadc5cefdd1d9d156af19765129d22fb6",
+    "source_polygons": 19700,
+    "runtime_triangles": 6500,
+    "bytes": 4502648
+  },
+  {
+    "name": "modern-office-building",
+    "source_sha256": "a921e261cdf239f5ad7229ecae6c03f13385695c082c4863b7cfc235bd8493df",
+    "runtime_sha256": "98273fc6f642af48596dd4003aca13d749b483a2aa5fe43ac135477028d96bd7",
+    "source_polygons": 19482,
+    "runtime_triangles": 6200,
+    "bytes": 3437896
+  },
+  {
+    "name": "glass-office-building",
+    "source_sha256": "6194cb8879e1e39743f4ae4fe0743246ec42bea68aadfa57aace5c4c88b39b9c",
+    "runtime_sha256": "6aa17fedd0193d5f72a33f32543b0070ab756e6ab2cb01163dd7764aad972407",
+    "source_polygons": 18558,
+    "runtime_triangles": 6199,
+    "bytes": 3573600
+  },
+  {
+    "name": "art-deco-skyscraper",
+    "source_sha256": "d29d703ff27ff61df9416587144380d9789039afcc34fa2a44c7c74c9705ce9e",
+    "runtime_sha256": "9a51a2b15097666dcb82aec522582e7c3af9d917bd1e9dbd431a66d6193d55ff",
+    "source_polygons": 19358,
+    "runtime_triangles": 6499,
+    "bytes": 4648304
+  },
+  {
+    "name": "black-city-car",
+    "source_sha256": "5101a6994ff503a5055d7fc60fb3b7b5bd414ed0907f471ca6adb0f62a7bf601",
+    "runtime_sha256": "b19ebe4014ddb9192671623c2859a289fb53fc46dc95c83c45bc894b187b5c3e",
+    "source_polygons": 19018,
+    "runtime_triangles": 9500,
+    "bytes": 1664376
+  },
+  {
+    "name": "orange-city-car",
+    "source_sha256": "7d152ce6d6bab0cc19fe2e2edd38ccb14e0151131f1ed9cd0cbe3ccfc654f7a4",
+    "runtime_sha256": "62ad569efdee5362693744fdbff601ce35f5791c1b00f7662f7e0698c1d44baa",
+    "source_polygons": 19992,
+    "runtime_triangles": 9500,
+    "bytes": 2279864
+  },
+  {
+    "name": "desktop-computer-monitor",
+    "source_sha256": "0e75757c18d34aaff96fdf02d3824a6563bfc5665bcbe6e71607a45e0eaabaae",
+    "runtime_sha256": "97087a8c6063c430baa9ae5f26e77b1804947324d708e01aed5bfd1d733d57bd",
+    "source_polygons": 18888,
+    "runtime_triangles": 1900,
+    "bytes": 1346988
+  },
+  {
+    "name": "office-desk-chair",
+    "source_sha256": "6e84b2a8843ccfb8ced0bde1d8af4535cbbf1ef511eb17dca00b3907863abfdd",
+    "runtime_sha256": "0113095fdc278e0a9ecf129169bde6476277a43d4a2ca7189901ec31ed02992e",
+    "source_polygons": 19374,
+    "runtime_triangles": 4000,
+    "bytes": 1949408
+  },
+  {
+    "name": "wooden-office-desk",
+    "source_sha256": "685a9a25d6ca7c658e5cb754105dfdb86a3f78603859fe1ec94f7d25fb042f65",
+    "runtime_sha256": "570c944a4aefd61cee5f188f1952c7124c221c967ad6359a10fb0c79d905557c",
+    "source_polygons": 19078,
+    "runtime_triangles": 4200,
+    "bytes": 1398388
+  }
+]

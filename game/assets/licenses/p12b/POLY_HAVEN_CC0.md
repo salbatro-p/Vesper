@@ -1,0 +1,2 @@
+# P12B source attribution
+All new materials and model source files in the P12B manifest are obtained from the creator's official Poly Haven API. Poly Haven grants the CC0 1.0 public-domain dedication to its downloadable 3D assets and textures: https://polyhaven.com/license . Source pages, author metadata, publisher checksums and local SHA-256 values are preserved in source_assets/p12b. Original models are kept separate from derived LOD GLBs. No music or reference game assets were acquired.

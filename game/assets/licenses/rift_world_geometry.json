@@ -1,0 +1,50 @@
+[
+  {
+    "name": "sci-fi-portal-gate",
+    "source_sha256": "8ad1141c756ebf215d8d29cbc9c994e5dc0517117a8017a4f406cec5c94adee5",
+    "runtime_sha256": "530be014c78db603393c362c7c9d082091672e3d17a3b94417e2f9f526de1dac",
+    "source_polygons": 19514,
+    "runtime_triangles": 8500,
+    "bytes": 3039340
+  },
+  {
+    "name": "castle-ruins",
+    "source_sha256": "892074b6489a8ece7910c4c22a2881b1fcbbd23ae1fa7d450449aa45a7882ad4",
+    "runtime_sha256": "6ce712942be70f3fee4ab7e03f0cb8956ebc1e06a4be69e42bc25a5bf3ac7693",
+    "source_polygons": 19016,
+    "runtime_triangles": 7999,
+    "bytes": 4639384
+  },
+  {
+    "name": "ancient-ruins",
+    "source_sha256": "5bbd0e1d29e089704a7f8e58168879688a5b4a9e297ce0ea1bd05845cf922d8f",
+    "runtime_sha256": "34e1f2e414cc58fd91712f4fa05fe7bf1e1491051d295db90533e86938480fce",
+    "source_polygons": 18526,
+    "runtime_triangles": 7500,
+    "bytes": 4751632
+  },
+  {
+    "name": "stone-archway",
+    "source_sha256": "13f4d75909587d6b4ebe871b5ec93b01e1e0f161e839d5d7f78ec5fa99802038",
+    "runtime_sha256": "9d59fbf5943cc2d412ec6855b40fb8e9fae137b18b7d8321752ff9a32e3f8581",
+    "source_polygons": 19308,
+    "runtime_triangles": 5500,
+    "bytes": 3905628
+  },
+  {
+    "name": "quartz-crystal-cluster",
+    "source_sha256": "49befe7f31e5e1f679f1c319d43fab1c947e2d4c6af2cfe40cbaecd4a5ef8258",
+    "runtime_sha256": "8bafbf6d5a02ee414102c00e013c41c6a7c8a565cc8fbca7a5e66e65cea7b0de",
+    "source_polygons": 18982,
+    "runtime_triangles": 2199,
+    "bytes": 3360720
+  },
+  {
+    "name": "ancient-egyptian-obelisk",
+    "source_sha256": "286e4898600e84c3ed9c4e89db258dd3c4726e828016dd10e1883f23daad078b",
+    "runtime_sha256": "1681a015ba548cbb8b50be43adba22ba0c6a65941ee6f91c0bfa32dd0f4a2c89",
+    "source_polygons": 18736,
+    "runtime_triangles": 4499,
+    "bytes": 2703048
+  }
+]

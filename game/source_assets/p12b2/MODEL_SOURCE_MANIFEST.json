@@ -1,0 +1,666 @@
+{
+  "industrial_storage_cart": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/industrial_storage_cart",
+    "publisher_metadata": {
+      "type": 2,
+      "name": "Industrial Storage Cart",
+      "categories": [
+        "collection: project_lighthouse",
+        "table",
+        "furniture",
+        "industrial"
+      ],
+      "tags": [
+        "old",
+        "metal",
+        "steel",
+        "container",
+        "garage",
+        "workshop",
+        "rusted",
+        "shed",
+        "rolling",
+        "workbench",
+        "casters"
+      ],
+      "description": "Free 8K model of a weathered industrial storage cart with riveted steel frame, two trays, lower double-door cabinet, rolling casters, chipped paint and rust.",
+      "authors": {
+        "Jule Bielitz": "All"
+      },
+      "donated": true,
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "polycount": 18902,
+      "texel_density": 1893.046511686561,
+      "dimensions": [
+        1603.3486723899841,
+        1102.7454733848572,
+        1377.3844093084335
+      ],
+      "date_published": 1782777600,
+      "category_id": "42ae5c98-8e4b-5162-a481-57a1eff29af3",
+      "category": "Furniture/Storage Furniture/Carts & Trolleys",
+      "collections": [
+        "project_lighthouse"
+      ],
+      "attributes": {
+        "condition": [
+          "rusted"
+        ],
+        "material": [
+          "steel"
+        ]
+      },
+      "img_version": "c74de7e6",
+      "files_hash": "d2b1ec4d992c8396e8ca8d13622099c97d3209cb",
+      "download_count": 2784,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/industrial_storage_cart.png?width=256&height=256&format=webp&v=c74de7e6"
+    },
+    "files": {
+      "industrial_storage_cart.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_storage_cart/industrial_storage_cart_1k.gltf",
+        "md5": "00a94d9dff97c2c18c7c37764f812d6c",
+        "sha256": "f420b66b2e56513542b9598f038eb5f5ce120746735997807e58552049884043",
+        "bytes": 2878
+      },
+      "textures/industrial_storage_cart_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_nor_gl_1k.jpg",
+        "md5": "818d963a7e4ca6a0d7b0309f80ffa745",
+        "sha256": "a4fcd4309516e6005b5f3636399bd801df72fc75986831fad9cc5c31b737070a",
+        "bytes": 567119
+      },
+      "textures/industrial_storage_cart_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_diff_1k.jpg",
+        "md5": "ed9ac3076458572e50418a76b8742e9f",
+        "sha256": "7e779d7f7385307ebb332aec41bafff10c21972aaf92382f30cacb16957e7d37",
+        "bytes": 553691
+      },
+      "textures/industrial_storage_cart_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_arm_1k.jpg",
+        "md5": "89546cd4242734559608d0ce8584bd46",
+        "sha256": "956ee8d02021aba0b5fdbf393029b0aaabd7d29076caa3a5678e394f79adcca1",
+        "bytes": 849352
+      },
+      "industrial_storage_cart.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/industrial_storage_cart/industrial_storage_cart.bin",
+        "md5": "22c80526ee820188a193b4ea0b91fc2f",
+        "sha256": "ae46bc3aceda8234515054b3b4595db14e7eb72148100b5c2cafe1de7393410c",
+        "bytes": 664580
+      }
+    }
+  },
+  "barrel_03": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/barrel_03",
+    "publisher_metadata": {
+      "donated": true,
+      "type": 2,
+      "tags": [
+        "industrial",
+        "barrel",
+        "oil",
+        "fuel",
+        "truck",
+        "painted",
+        "blue"
+      ],
+      "name": "Barrel 03",
+      "categories": [
+        "industrial",
+        "containers"
+      ],
+      "authors": {
+        "Serhii Khromov": "All"
+      },
+      "date_published": 1632268800,
+      "sponsors": [
+        "20953239"
+      ],
+      "max_resolution": [
+        4096,
+        4096
+      ],
+      "polycount": 1473,
+      "texel_density": 2086.101841193247,
+      "dimensions": [
+        633.943498134613,
+        638.5995149612427,
+        930.4736243899824
+      ],
+      "files_hash": "c57f576af2df8ce2cfefe1190365213b5cb4f1ea",
+      "description": "Free 4K model: weathered blue painted steel barrel with subtle rust, dents, scuffs and detailed surface imperfections; industrial oil/fuel container.",
+      "category_id": "0348a0e9-773f-5146-9dd0-0d34cbdfee62",
+      "category": "Containers & Storage/Barrels & Drums/Metal Drums",
+      "attributes": {
+        "condition": [
+          "weathered"
+        ],
+        "material": [
+          "steel"
+        ]
+      },
+      "img_version": "2b7f1e85",
+      "download_count": 23661,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/barrel_03.png?width=256&height=256&format=webp&v=2b7f1e85"
+    },
+    "files": {
+      "barrel_03.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/barrel_03/barrel_03_1k.gltf",
+        "md5": "204eec2159a38a1dc4b826ef255f9468",
+        "sha256": "80e2faf48b7423bb522b573e459d99c5656a16763285ec8268e957fc7d41f9b8",
+        "bytes": 2638
+      },
+      "textures/barrel_03_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_diff_1k.jpg",
+        "md5": "6e77dc1af60c48787fd80dbbcf125040",
+        "sha256": "62feb27dfa9a0daf3f323fdc1ddc2d8e4a5996cf2c72fe50197b55c2b9cba7f3",
+        "bytes": 149997
+      },
+      "barrel_03.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/barrel_03/barrel_03.bin",
+        "md5": "6993587e3ef8e0603334e615ab292288",
+        "sha256": "10f3202e9ac9acf8dd896f1562c64db58311ffef89efb402d8433e03ad486427",
+        "bytes": 44872
+      },
+      "textures/barrel_03_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_nor_gl_1k.jpg",
+        "md5": "fd181365eb7397d55773987d145f0420",
+        "sha256": "ade97c52985047858a4f38226a9b8a888e3a766ba0434700b4618fb25424c4b6",
+        "bytes": 126707
+      },
+      "textures/barrel_03_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_arm_1k.jpg",
+        "md5": "3520338e30b4d257745db34848098688",
+        "sha256": "2cec2338b36d7322bef55e6a1d0884b223c5ed383cf986a58bfa461478c64c7e",
+        "bytes": 249922
+      }
+    }
+  },
+  "book_encyclopedia_set_01": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+    "publisher_metadata": {
+      "date_published": 1623767600,
+      "sponsors": [
+        "44302755"
+      ],
+      "name": "Book Encyclopedia Set 01",
+      "categories": [
+        "props",
+        "decorative",
+        "books"
+      ],
+      "type": 2,
+      "tags": [
+        "bookshelf",
+        "books",
+        "library",
+        "reading",
+        "encyclopedia",
+        "set"
+      ],
+      "authors": {
+        "John Malcolm": "All"
+      },
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "polycount": 67306,
+      "texel_density": 15321.204426492131,
+      "dimensions": [
+        551.2974057346582,
+        163.06233406066895,
+        237.41818653931634
+      ],
+      "files_hash": "e9912207a0e5af455662c910d23d34ccbabb26ac",
+      "description": "Free 8K set of vintage leather-bound encyclopedia volumes with gold-embossed spines, alphabetic labels and realistic wear, warm brown tones.",
+      "category_id": "69489d99-3ce8-5187-8be1-9a7ef5cdaa94",
+      "category": "Office & Stationery/Books & Documents/Books",
+      "attributes": {
+        "condition": [
+          "worn"
+        ],
+        "material": [
+          "leather",
+          "paper"
+        ]
+      },
+      "img_version": "81c5e12b",
+      "download_count": 49953,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/book_encyclopedia_set_01.png?width=256&height=256&format=webp&v=81c5e12b"
+    },
+    "files": {
+      "book_encyclopedia_set_01.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf",
+        "md5": "d0a77d421a6ea2c9d82bcaaa64e8479b",
+        "sha256": "89eb80fffd619ebbe5043d632bd8cf25b2d68a3614aee2f356e850c69ae498ba",
+        "bytes": 55011
+      },
+      "textures/book_encyclopedia_set_01_cover_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff_1k.jpg",
+        "md5": "00a10b1b5a28efa4670d68a089a64ef3",
+        "sha256": "a456aae6ef0ab24769527cccac5313a802ad253584c49fc10a377ce75969d382",
+        "bytes": 126794
+      },
+      "book_encyclopedia_set_01.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/book_encyclopedia_set_01/book_encyclopedia_set_01.bin",
+        "md5": "ac617be6503e537c5d1a16a94313e866",
+        "sha256": "bbc726698b6e40ab5537b73e082f7bb4db97b9e6f978f52cdaf763dddc85d9ba",
+        "bytes": 2547932
+      },
+      "textures/book_encyclopedia_set_01_paper_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+        "md5": "816a51a0b6520cf5e08751089722fc46",
+        "sha256": "705f4380c654c44d086ceb120595078e562438c6e4ba01458d2d23fd61483d9d",
+        "bytes": 193390
+      },
+      "textures/book_encyclopedia_set_01_cover_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_arm_1k.jpg",
+        "md5": "0e5788b0ee9ce810823356e187c31a8c",
+        "sha256": "ab19b627092da77770de2212a04785940feb2df0957cab8993742a6b8b3f7bff",
+        "bytes": 189997
+      },
+      "textures/book_encyclopedia_set_01_cover_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+        "md5": "488fa9696ad4f1773a2d81f3af7b6c76",
+        "sha256": "17ad410f2d1aab487e47c729a5b988ea4e4d196679c8696331b7960e77a91c17",
+        "bytes": 19941
+      },
+      "textures/book_encyclopedia_set_01_paper_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff_1k.jpg",
+        "md5": "7798b8e38721a4fc1ed45319ecc81b67",
+        "sha256": "b552d6829b75db7a75012bb761068c63507b69e8e944597ea53f6d1a70efa36c",
+        "bytes": 115297
+      },
+      "textures/book_encyclopedia_set_01_paper_roughness_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_roughness_1k.jpg",
+        "md5": "b8e5b8431b0c53b20d83ec0bcff51747",
+        "sha256": "62d875e9427f5d71f1bb4d9dc9569e34465bfd3067b8b13f5644b73e23a09fa3",
+        "bytes": 12684
+      }
+    }
+  },
+  "chinese_console_table": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/chinese_console_table",
+    "publisher_metadata": {
+      "name": "Chinese Console Table",
+      "categories": [
+        "table",
+        "furniture"
+      ],
+      "type": 2,
+      "tags": [
+        "vintage",
+        "antique",
+        "wooden",
+        "ornate",
+        "traditional",
+        "asian"
+      ],
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "polycount": 13648,
+      "texel_density": 3614.814219898978,
+      "dimensions": [
+        1719.6246981620789,
+        338.7930691242218,
+        660.7421338558197
+      ],
+      "date_published": 1718755200,
+      "files_hash": "d2f88e4753957bff4fcf282db5d86af5073eff45",
+      "description": "Free 8K model of a vintage Chinese wooden console table with ornate carvings and traditional Asian styling; antique patina, ideal for period interiors.",
+      "category_id": "0eb01da8-4b18-53fb-8638-2fd1e3868432",
+      "category": "Furniture/Tables/Console Tables",
+      "attributes": {
+        "condition": [
+          "worn"
+        ],
+        "material": [
+          "wood"
+        ]
+      },
+      "img_version": "7c4702a0",
+      "download_count": 5599,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/chinese_console_table.png?width=256&height=256&format=webp&v=7c4702a0"
+    },
+    "files": {
+      "chinese_console_table.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_console_table/chinese_console_table_1k.gltf",
+        "md5": "7afbbc2473741124afb17b8b7a92f1dd",
+        "sha256": "d028085b14277ce3772445d5991572c95e8c80630bcb401f90129d3c972c5425",
+        "bytes": 2861
+      },
+      "textures/chinese_console_table_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_console_table/chinese_console_table_arm_1k.jpg",
+        "md5": "3aa4e460645083b231b20846b4d01df0",
+        "sha256": "c819a43214165b1241392a599f5f3076263569e1aaad54ef92a57ba52e34e47e",
+        "bytes": 851730
+      },
+      "textures/chinese_console_table_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_console_table/chinese_console_table_diff_1k.jpg",
+        "md5": "1b6e339d5610bff8fd018ad8cbd7022c",
+        "sha256": "82ecf04fa7793ffa6a5b11993944bf9a8f9a7179777ffaa63ef70295b044d4a4",
+        "bytes": 731482
+      },
+      "textures/chinese_console_table_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_console_table/chinese_console_table_nor_gl_1k.jpg",
+        "md5": "ae12146cca5c94fd82b9de395e46b994",
+        "sha256": "d07e9efc41896c4a77bc91f003341c4e0a64be05320862bf2457817220c3f86b",
+        "bytes": 700938
+      },
+      "chinese_console_table.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_console_table/chinese_console_table.bin",
+        "md5": "08e53d44d181263d5d4e731f7cd713c3",
+        "sha256": "70be61585b2b44f8496116cb3665a0f2d121dd2dddac6778aec1c01d2ca9d338",
+        "bytes": 505184
+      }
+    }
+  },
+  "brass_diya_lantern": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/brass_diya_lantern",
+    "publisher_metadata": {
+      "donated": true,
+      "type": 2,
+      "tags": [
+        "lighting",
+        "brass",
+        "metal",
+        "lamp",
+        "candle",
+        "light",
+        "cultural",
+        "hanging"
+      ],
+      "name": "Brass Diya Lantern",
+      "categories": [
+        "decorative",
+        "lighting"
+      ],
+      "authors": {
+        "Bhargav Kubal": "All"
+      },
+      "date_published": 1639526400,
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "polycount": 12742,
+      "texel_density": 20723.980962316098,
+      "dimensions": [
+        123.00453707575798,
+        123.00454080104828,
+        380.8239474892616
+      ],
+      "files_hash": "c8a70bbd5dd2708135a561576d895436844aaa25",
+      "description": "Free 8K model of a hanging brass diya lantern featuring aged patina, hexagonal glass panels, star-shaped vents, a chain suspension, and a lit oil bowl.",
+      "category_id": "68f93037-d68a-5cb0-b10f-920243f9adbe",
+      "category": "Lighting/Portable/Oil Lamps",
+      "attributes": {
+        "condition": [
+          "worn"
+        ],
+        "material": [
+          "brass",
+          "glass"
+        ]
+      },
+      "img_version": "48c72cf4",
+      "download_count": 14297,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/brass_diya_lantern.png?width=256&height=256&format=webp&v=48c72cf4"
+    },
+    "files": {
+      "brass_diya_lantern.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/brass_diya_lantern/brass_diya_lantern_1k.gltf",
+        "md5": "b63559d7be74c31db17a87f81f5b0f41",
+        "sha256": "6b908c48f0f5300ba561cbcfe38e938863e8d1d33569e9a1fab6c7e9c16f8e95",
+        "bytes": 10202
+      },
+      "textures/brass_diya_lantern_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_diya_lantern/brass_diya_lantern_nor_gl_1k.jpg",
+        "md5": "532e464289bf6788d2f943c3e47c73ab",
+        "sha256": "a618606a35c73adc13bee3b807502063ba7319517c5616b4728db3729ba65437",
+        "bytes": 263044
+      },
+      "textures/brass_diya_lantern_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_diya_lantern/brass_diya_lantern_arm_1k.jpg",
+        "md5": "25c3e0ffce574e9748754354b5e4eed0",
+        "sha256": "e69d8679e7515c3e65126d93c2d8abc20f5bf3c0a3ad143a640f09d5f5375a66",
+        "bytes": 704276
+      },
+      "brass_diya_lantern.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/brass_diya_lantern/brass_diya_lantern.bin",
+        "md5": "1e09f3575cab311415e85fd76256a067",
+        "sha256": "7060383d23c5ef19eed274ff70ead72001be1c8397c39ba924c35bbeca4795dc",
+        "bytes": 455708
+      },
+      "textures/brass_diya_lantern_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_diya_lantern/brass_diya_lantern_diff_1k.jpg",
+        "md5": "322aec4839a32604193352a4a55616c6",
+        "sha256": "b7d308d1950640e5d0160df5c948e44b3367f7f916922c27715b2a3fb2d19a54",
+        "bytes": 536573
+      }
+    }
+  },
+  "vintage_radio_transceiver": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/vintage_radio_transceiver",
+    "publisher_metadata": {
+      "type": 2,
+      "name": "Vintage Radio Transceiver",
+      "tags": [
+        "military",
+        "army",
+        "communications",
+        "frequency dial",
+        "field radio",
+        "radio",
+        "ww2",
+        "telegraph",
+        "handset",
+        "microphone"
+      ],
+      "description": "Free 4K model of a vintage military radio transceiver with weathered olive-drab case, frequency dial, cables, whip antenna, desk mic and Morse key.",
+      "authors": {
+        "Mateusz Sadek": "All"
+      },
+      "donated": true,
+      "max_resolution": [
+        4096,
+        4096
+      ],
+      "polycount": 42350,
+      "texel_density": 6164.614992279997,
+      "dimensions": [
+        618.1803643703461,
+        417.8741127252579,
+        434.39279100857675
+      ],
+      "date_published": 1776328733,
+      "social_post_pending": false,
+      "categories": [
+        "appliances",
+        "electronics",
+        "collection: project_lighthouse"
+      ],
+      "category_id": "b35ed6a9-9da0-5515-9373-e5bc17cca6b5",
+      "category": "Electronics & Appliances/Audio & Video/Radios & Portable Audio",
+      "collections": [
+        "project_lighthouse"
+      ],
+      "attributes": {
+        "condition": [
+          "weathered"
+        ],
+        "material": [
+          "metal",
+          "plastic"
+        ]
+      },
+      "img_version": "29482940",
+      "files_hash": "ceb9bf15287f4454982deb41a8ca432f51549bc6",
+      "download_count": 3482,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/vintage_radio_transceiver.png?width=256&height=256&format=webp&v=29482940"
+    },
+    "files": {
+      "vintage_radio_transceiver.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_radio_transceiver/vintage_radio_transceiver_1k.gltf",
+        "md5": "abe85407660ef17f41faab948c7833ac",
+        "sha256": "556b668305968576b00d9f809070cb6b193b62d30c39e46b8c05cc34911757c3",
+        "bytes": 25848
+      },
+      "textures/vintage_radio_transceiver_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_nor_gl_1k.jpg",
+        "md5": "854e6576a2f1e61ca311071baa89a435",
+        "sha256": "2f8136500d3a82cdab92efb12f6871656b4f6f920aa85f639156ba22c97b2ce4",
+        "bytes": 575198
+      },
+      "textures/vintage_radio_transceiver_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_diff_1k.jpg",
+        "md5": "368967f76872933710e77959659bda95",
+        "sha256": "a730d1fa041bdead966ed04d501638de839ebde0163a64becac2132d9268bfe6",
+        "bytes": 754292
+      },
+      "textures/vintage_radio_transceiver_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_arm_1k.jpg",
+        "md5": "0bd1286f0c4cebbea0f3498e4453f72e",
+        "sha256": "86e404440f9ccea0d6d554810bb5d98d4d7c6052271a97c82180238f1d0b6450",
+        "bytes": 943816
+      },
+      "textures/vintage_radio_transceiver_accessories_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_accessories_nor_gl_1k.jpg",
+        "md5": "f61ff0918376a7f7a0b40ab3ccbc20ef",
+        "sha256": "0d64ee0718c78f49ad5ef9a13c4eddb92afa9a9dd0f52da1c5bd5778e1367d6b",
+        "bytes": 591038
+      },
+      "textures/vintage_radio_transceiver_accessories_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_accessories_diff_1k.jpg",
+        "md5": "858f7c7cf0c1ab38457b4dc70abbd82b",
+        "sha256": "54b544c6fd2e478ae75e1e5ac0361d95c423b6be393819e6df8965e119d53c3a",
+        "bytes": 739039
+      },
+      "textures/vintage_radio_transceiver_accessories_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_accessories_arm_1k.jpg",
+        "md5": "1951d58a87ae545213f642a0f4b30148",
+        "sha256": "c3aa2b5f4bfe0fbc7409556b400b2159edb14d6b77cd14e501c6b875144db362",
+        "bytes": 932225
+      },
+      "vintage_radio_transceiver.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/vintage_radio_transceiver/vintage_radio_transceiver.bin",
+        "md5": "81b1c00a7fe0254f6d507bb80111368f",
+        "sha256": "392976de8f78517141a42c8a4685463c8db508d3ce4ac04e7235d6a5374c0de1",
+        "bytes": 1740024
+      }
+    }
+  },
+  "industrial_wall_sconce": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/industrial_wall_sconce",
+    "publisher_metadata": {
+      "type": 2,
+      "name": "Industrial Wall Sconce",
+      "categories": [
+        "lighting",
+        "decorative"
+      ],
+      "tags": [
+        "old",
+        "vintage",
+        "antique",
+        "fancy",
+        "farmhouse",
+        "rustic",
+        "brass",
+        "copper",
+        "wall light"
+      ],
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "donated": true,
+      "max_resolution": [
+        4096,
+        4096
+      ],
+      "polycount": 9826,
+      "texel_density": 8048.494109862261,
+      "dimensions": [
+        150.348000228405,
+        251.5759002417326,
+        341.7818397283554
+      ],
+      "date_published": 1742342400,
+      "files_hash": "aa185f8f5968206d2240a1e39b3fce85dc68dff5",
+      "description": "Free 4K model: vintage industrial wall sconce with aged brass/copper backplate, curved arm and black conical shade showing worn, rustic patina.",
+      "category_id": "30d3bf62-e52b-5b8f-9ef0-d600b9067973",
+      "category": "Lighting/Wall/Sconces",
+      "attributes": {
+        "condition": [
+          "worn"
+        ],
+        "material": [
+          "brass",
+          "metal"
+        ]
+      },
+      "img_version": "66f0059e",
+      "download_count": 9542,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/industrial_wall_sconce.png?width=256&height=256&format=webp&v=66f0059e"
+    },
+    "files": {
+      "industrial_wall_sconce.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_wall_sconce/industrial_wall_sconce_1k.gltf",
+        "md5": "39c1dd9ad11422e3a55673989c150270",
+        "sha256": "d36361a9163c9543546f17de223de27db53423ea6aa905b75609142f45af2893",
+        "bytes": 4961
+      },
+      "textures/industrial_wall_sconce_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_wall_sconce/industrial_wall_sconce_nor_gl_1k.jpg",
+        "md5": "7f50c6c2ad0b75cc3b55c6cdf3b4d9b1",
+        "sha256": "5f5e1f2c6028af264fdfcc55d34599a30bf74d8d4828eec10c4fdafb693d83e9",
+        "bytes": 205591
+      },
+      "textures/industrial_wall_sconce_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_wall_sconce/industrial_wall_sconce_diff_1k.jpg",
+        "md5": "00a9741f896c002be1fb4307a16c834d",
+        "sha256": "756fbb7af2d61a092f923804f0f5cf9ef111a38fa5c85a732cc54388c7dcfc77",
+        "bytes": 445573
+      },
+      "textures/industrial_wall_sconce_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_wall_sconce/industrial_wall_sconce_arm_1k.jpg",
+        "md5": "c877d7c8b3199e6c9cbeaa6c86a18d8f",
+        "sha256": "75e1b42f50fda1570955eb40b60089e7857283914584ac71ac8d5155a29d31df",
+        "bytes": 545385
+      },
+      "textures/industrial_wall_sconce_bulb_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_wall_sconce/industrial_wall_sconce_bulb_diff_1k.jpg",
+        "md5": "0ffbe4a8ccece6a89f820ed128827e66",
+        "sha256": "638dfdf1eaa394c7e300c46b9297769669604b98229882130c33b2d7d610ff9c",
+        "bytes": 364889
+      },
+      "industrial_wall_sconce.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/industrial_wall_sconce/industrial_wall_sconce.bin",
+        "md5": "0a3eac103bc90f9eb2d9151e487c1e79",
+        "sha256": "4e015509aa8c1ecfdac50b6cf24336c996dedb2a254f360c20a397cc2b39dc57",
+        "bytes": 275052
+      }
+    }
+  }
+}

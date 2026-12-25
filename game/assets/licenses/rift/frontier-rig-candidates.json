@@ -1,0 +1,59 @@
+[
+  {
+    "name": "black-humanoid-robot",
+    "source_sha256": "f9abfd47f69ba197d35334c8f78618b10c1c129c61b6f880e46a344bafd43588",
+    "runtime_sha256": "dbcfe0066a01531a3a6b21bb29eb212de43824eeedbc7ddf89cd4f3273fa2af4",
+    "vertices": 17775,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Walking_A",
+      "Running_A",
+      "Charge_Prepare",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  },
+  {
+    "name": "fantasy-giant-with-club",
+    "source_sha256": "bdb54c1b895058b26fc7539a55a36b6b215d837b1d14db9bbaba777db7d512c6",
+    "runtime_sha256": "8128d34550fc43f1b86f35533003b49bb609e25569ce8bf1fab6c20285fb9e93",
+    "vertices": 17801,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Walking_A",
+      "Running_A",
+      "Charge_Prepare",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  },
+  {
+    "name": "minotaur-creature",
+    "source_sha256": "6a35920989ce097ea5065ef4331b232468b3214cec87f47f7a90a1271ac7fdca",
+    "runtime_sha256": "a8cdaab855fff6699031a8265aade413038644b1774a19b3773851eb52864d3c",
+    "vertices": 14628,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Walking_A",
+      "Running_A",
+      "Charge_Prepare",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  }
+]

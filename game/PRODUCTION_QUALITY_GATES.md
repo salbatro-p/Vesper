@@ -1,0 +1,34 @@
+# VESPER · 0.9 production acceptance contract
+Owner goal: sustained improvement across all axes, comparable ambition to top survival/action games; do not call an intermediate AAA or use unverified percentages. No public release, no spend, no Work/Codex, preserve 0.8 and user data.
+## P10 — environments & asset quality
+- Native 3D scene with varied biome/era silhouettes, connected architecture rather than isolated blocks, terrain and physical collision sampled together, intentional accessible routes and a clear landmark ahead.
+- Every external asset recorded with author/source, CC0 or verified permission, publisher checksum, source and derived geometry record, material channels, 3 LOD levels and collision. Mesh/material import proved in Godot. No new runtime texture left uncompressed unless justified.
+- Real composition review: native exported geometry rendered offline explicitly as such is useful for geometry/art diagnosis **not Godot gameplay screenshots**. Current P10 layout render found sparse, repetitive industrial horizon and weak focal point. Continue P10B with proper modular facade, actual threshold/courtyard, foreground/detail and skyline, lush layered Verdant biodiversity, believable Cairn architecture. Native GPU 720p/1080p and actual device render remain necessary for visual approval.
+## P11 — combat, powers, actors and animation
+- Genuine differentiated attack roles and readability: anticipation, telegraph, active interval, recovery, reaction; fair damage and collision. Distinct signature abilities, cinematic hit/contact feedback, no unsupported music generation, preserve accessibility/low flash. Use existing authorized sound library and Sound plugin only if available and required; never fetch protected music.
+- Camera motion/aim input, touch controls and keyboard/gamepad; no control regression. Real actor pose/collider/strike and game input tests, meaningful combat scenarios not only isolated damage functions. Existing original survival and realm quests continue.
+## P12 — UI/UX, story and exploration economy
+- A coherent identity before and inside gameplay: visual hierarchy, accessible contrast, text legibility, safe areas, adaptive 720/1080/1440, touch hitzones, useful inventory/shop/categories, clear unique reward powers and anticipation. No manipulative addiction mechanics or coercive retention.
+- Build story as actual events and player agency: distinct civilizations with a necessary main-story timeline, distinct revelations and surprises with rewards and meaningful companion choices. No filler or duplicative generic tasks.
+## P13 — comprehensive validation and packaging
+- Original 34/34 tasks + 107 new checks plus all new P10–P12 gates; preserve failures and fix genuine issues. End-to-end ordinary movement, earned objectives, combat, portals, return, defeat, save/reload, upgrade migration. Explicit fixture vs natural input vs human playtest.
+- Native GPU scene inspection under multiple viewpoints, ability effects, HUD accessible, actual Android phone performance long traversal (target steady 30fps on budget device, evidence for frame-time p95/p99, RAM and thermals; target not claimed). Physical phone and visual GPU availability are separate hard blockers to final quality acceptance. No substitution of Blender asset renders for runtime visuals. User's previous 0.8 APK remains available.
+- Build candidate only after functional evidence, verified package/version/signature, runtime assets, and source/report. No claim of final AAA parity without real art/playtest and performance evidence.
+
+## Owner corrections 06:52–06:57 Turkey
+Every major world is a necessary main-story discovery, including all parallel realms. Maintain freedom of order, but full story closure requires all world-specific truths, not an early optional-world skip. The three existing parallel realms are not enough: extend the architecture to support additional distinct cultures with unique terrain, inhabitants, dangers, exploration, meaningful progression and unrepeated rewards (at least three more concrete worlds targeted in the next expansion stage; not just cloned arenas). Every marked place needs a relevant discovery or meaningful progression/reward; no empty optional filler. Ground/floor identity must vary across main Quay, Surge and Rift zones, each Frontier sublocation, AND each realm interior/site. P10B implements physical material zone recipes without changing terrain collisions; The next expansion stage must make the campaign gate and new worlds genuinely operational while keeping 0.8 saves.
+
+## P11A implemented expansion
+Six actual required parallel worlds, three new distinct physical trials and earned utilities. New floor identity is not final art. Each new area must receive native cultural detail and populated meaningful gameplay rather than becoming only a puzzle area. P11B must enrich in-world actor interactions, combat/power feel and visual composition, preserve the validated trials, old saves, and all-required story closure. See FRONTIERS_P11A_CHECKPOINT.md.
+
+## P11B living court gate
+Six mandatory story worlds preserved. Three new side cultures have physical combat/alternate contracts, unique earned tools with real effects, neutral residents and persisted lore. See FRONTIERS_P11B_CHECKPOINT.md. No final art acceptance; P12 must meaningfully improve interface and world/scene polish, not only ship more checkboxes.
+
+## P12A native interface & economy
+24 functional gear designs, 8 categories, six-world ledger, exploration milestone currency atomic save, adaptive native touch/GUI. 26/26 selected tasks and actual earned truth currency route 63/63. See FRONTIERS_P12A_CHECKPOINT.md. Offline UI review and actual device geometry are not native rendered screens. Next art pass must substantially improve realized environment before integrated packaging.
+
+## P12B culture art gate
+10 source-verified CC0 material families, 30 actual compressed mipmapped maps, 3 model kits × 3 LODs, native 40/40 asset gate. New actual tidal, desert and snow architecture/landscapes, legacy skyline additions, 15 skeleton-attached equipment variants. Selected native suite 20/20; actual exports 57/57 with documented correct MultiMesh evidence. Offline geometry review visibly improved but rejected as final AAA. See FRONTIERS_P12B_CHECKPOINT.md; P12B2 focus on actual foreground detail/main world/art polish, then P13 packaging.
+
+## P12B2 bounded art/foreground
+Seven CC0 model families/21 LODs; actual native source-supported furniture, real dispatch status, main/Rift shelters, every historic archive's work station, all six realm arrival/gallery art. Native selected 25/25 and later 30/30 field, 29/29 six-heritage route; corrected wrong cart collision 60/60 realm contact. Source/evidence documented in FRONTIERS_P12B2_CHECKPOINT.md; P13 exact integrated candidate build next. Not accepted AAA or physical Android.

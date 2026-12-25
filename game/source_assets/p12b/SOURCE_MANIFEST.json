@@ -1,0 +1,759 @@
+{
+  "red_sandstone_pavement": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/red_sandstone_pavement",
+    "publisher_metadata": {
+      "type": 1,
+      "tags": [
+        "weathered",
+        "plaster",
+        "rock",
+        "sandstone",
+        "concrete",
+        "pavement",
+        "floor",
+        "dirty",
+        "discolored",
+        "brown",
+        "red",
+        "rocks",
+        "pathway",
+        "grey"
+      ],
+      "date_published": 1679961600,
+      "name": "Red Sandstone Pavement",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "dimensions": [
+        2150.0000953674316,
+        2150.0000953674316
+      ],
+      "info": null,
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "files_hash": "32d99d2030a56f578ae8d81e478856ed09a0f2d7",
+      "sponsors": [
+        "3237733"
+      ],
+      "description": "Free 8K texture of red sandstone pavement with weathered, discolored blocks, rough grain and eroded mortar joints, showing grit, dirt and muted red-brown-grey tones.",
+      "categories": [
+        "outdoor",
+        "floor",
+        "sandstone",
+        "man made",
+        "rock"
+      ],
+      "category_id": "711f00d1-14a5-537f-addc-52bc3da7cd0e",
+      "category": "Brick & Block/Stone Block & Paver/Sandstone Brick & Block",
+      "attributes": {
+        "surface_use": "paving",
+        "condition": [
+          "weathered",
+          "damaged"
+        ],
+        "origin": "man_made",
+        "setting": "outdoor"
+      },
+      "img_version": "05dad87e",
+      "download_count": 25084,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/red_sandstone_pavement.png?width=256&height=256&format=webp&v=05dad87e"
+    },
+    "files": {
+      "assets/textures/p12b/red_sandstone_pavement/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_sandstone_pavement/red_sandstone_pavement_diff_1k.jpg",
+        "md5": "c2de38e10d06a4576b820af8a474d2b5",
+        "sha256": "7dcb30ec2a5441232be39f24d701c641f1ed0fc62254c6d2e4f1e173ff755ea3",
+        "size": 662808
+      },
+      "assets/textures/p12b/red_sandstone_pavement/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_sandstone_pavement/red_sandstone_pavement_nor_gl_1k.jpg",
+        "md5": "0b961a8ed91b297db7dd75458b70b8d1",
+        "sha256": "f62f68a625e0e14688d23254d38532a61cb1f1ee3e53fe1bb12ed04c620b0fca",
+        "size": 815891
+      },
+      "assets/textures/p12b/red_sandstone_pavement/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_sandstone_pavement/red_sandstone_pavement_rough_1k.jpg",
+        "md5": "3010896be9f01f8939b8b1c46b4247d8",
+        "sha256": "13f0fc536a577bcf0f3c0cb9cc436ea4ffae228192de4a9e5c028dd6082bbcd5",
+        "size": 486090
+      }
+    }
+  },
+  "damp_beach_sand": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/damp_beach_sand",
+    "publisher_metadata": {
+      "type": 1,
+      "name": "Damp Beach Sand",
+      "categories": [
+        "outdoor",
+        "natural"
+      ],
+      "category": "Ground & Terrain/Sand/Beach & Coastal Sand",
+      "attributes": {
+        "surface_use": "ground",
+        "origin": "natural",
+        "setting": "outdoor",
+        "condition": [
+          "dirty"
+        ]
+      },
+      "tags": [
+        "wet",
+        "beach",
+        "sandy",
+        "sandy beach",
+        "compact soil",
+        "beach sediment",
+        "gritty",
+        "pitted",
+        "imprinted"
+      ],
+      "description": "Free 8K texture of damp beach sand: compacted fine grains with subtle ripples, tiny pits and dark speckling, soft sheen and gentle color variation.",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "category_id": "2bed9a9d-8f5f-5f1f-815c-e33cfa63bf69",
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "dimensions": [
+        2000,
+        2000
+      ],
+      "files_hash": "17f20cfa2e45b6ab840f615fd6bc9de75c125163",
+      "date_published": 1787875200,
+      "img_version": "0cb6b880",
+      "download_count": 2018,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/damp_beach_sand.png?width=256&height=256&format=webp&v=0cb6b880"
+    },
+    "files": {
+      "assets/textures/p12b/damp_beach_sand/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/damp_beach_sand/damp_beach_sand_diff_1k.jpg",
+        "md5": "7914af7bb383c00889e0838edd85f1a0",
+        "sha256": "99420d879aa16e6f262a83048bca7cd022e2b41533916d21cb5ccb97b1d3ff0c",
+        "size": 686694
+      },
+      "assets/textures/p12b/damp_beach_sand/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/damp_beach_sand/damp_beach_sand_nor_gl_1k.jpg",
+        "md5": "7d27a3d1448b7b407a8644b32ee19fbc",
+        "sha256": "91e167ebe090703dc05861c296fa897e9e3ddb53227f108e29cc46688bf248b2",
+        "size": 684809
+      },
+      "assets/textures/p12b/damp_beach_sand/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/damp_beach_sand/damp_beach_sand_rough_1k.jpg",
+        "md5": "071a074edf51f2cd9532f5ad9f838896",
+        "sha256": "8c345e51e3b534d1aab90d233a1adc9e09f2e8ac466f9e231448117c388e3d60",
+        "size": 572464
+      }
+    }
+  },
+  "weathered_planks": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/weathered_planks",
+    "publisher_metadata": {
+      "name": "Weathered Planks",
+      "categories": [
+        "outdoor",
+        "wood",
+        "man made",
+        "wall",
+        "floor"
+      ],
+      "type": 1,
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "info": null,
+      "tags": [
+        "wood",
+        "wooden",
+        "bridge",
+        "planks",
+        "old",
+        "weathered",
+        "worn",
+        "damaged",
+        "discolored",
+        "chipped",
+        "stained",
+        "wall",
+        "brown",
+        "cracked",
+        "cabin"
+      ],
+      "dimensions": [
+        2000,
+        2000
+      ],
+      "date_published": 1668470400,
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "files_hash": "d1e9bc9a7a2bfc0d2bd642a7bc18519b539e6339",
+      "description": "Free 8K texture of weathered wooden planks. Dark brown, cracked and chipped boards with nail holes, stains, worn grain and a rough, matte surface.",
+      "category_id": "30ac2613-5076-5364-b4da-130117ad592d",
+      "category": "Wood/Boards & Planks/Weathered Planks",
+      "attributes": {
+        "surface_use": "wall",
+        "condition": [
+          "weathered",
+          "damaged",
+          "cracked"
+        ],
+        "origin": "man_made",
+        "setting": "outdoor"
+      },
+      "img_version": "4cc09f3a",
+      "download_count": 144499,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/weathered_planks.png?width=256&height=256&format=webp&v=4cc09f3a"
+    },
+    "files": {
+      "assets/textures/p12b/weathered_planks/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_diff_1k.jpg",
+        "md5": "5d7c9e7088bfa54490ba03ba15b660d8",
+        "sha256": "01c9a372cfd7a7bf471b59c2458ed3ccecc93448aebf7ba0cc5b3b5b6ed24349",
+        "size": 599581
+      },
+      "assets/textures/p12b/weathered_planks/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_nor_gl_1k.jpg",
+        "md5": "119541f6b143f21f0a6e9774e9208905",
+        "sha256": "381d298f3194ec4961b04b4912b9b6efea4b2ff7b914dac57e24c8b6b0be6a25",
+        "size": 681552
+      },
+      "assets/textures/p12b/weathered_planks/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_rough_1k.jpg",
+        "md5": "4ca50b076e1fc58f6862a5b039a7d5c9",
+        "sha256": "a017728183597417a350d1846a5a46db9702ee6d472a21c5da2f23015d606aa3",
+        "size": 218802
+      }
+    }
+  },
+  "sand_01": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/sand_01",
+    "publisher_metadata": {
+      "type": 1,
+      "tags": [
+        "sand",
+        "uneven",
+        "trampled",
+        "clay",
+        "plaster",
+        "dry"
+      ],
+      "date_published": 1529359200,
+      "name": "Sand 01",
+      "categories": [
+        "terrain",
+        "sand",
+        "outdoor",
+        "natural"
+      ],
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "dimensions": [
+        1500,
+        1500
+      ],
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "files_hash": "0b3004ecd3c542250173e2c28add16fb37539352",
+      "description": "Free 8K texture of dry, trampled sand-clay with uneven, plaster-like surface - rough, compacted grains, shallow footprints and cracked, hard-packed patches.",
+      "category_id": "2262e1f2-20db-5ba4-9915-764041ba9c4c",
+      "category": "Ground & Terrain/Sand/Compacted & Trampled Sand",
+      "attributes": {
+        "surface_use": "ground",
+        "condition": [
+          "cracked"
+        ],
+        "origin": "natural",
+        "setting": "outdoor"
+      },
+      "img_version": "2ac8bc0d",
+      "download_count": 105733,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/sand_01.png?width=256&height=256&format=webp&v=2ac8bc0d"
+    },
+    "files": {
+      "assets/textures/p12b/sand_01/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sand_01/sand_01_diff_1k.jpg",
+        "md5": "c914c8edb419f040e04224081a3f79a5",
+        "sha256": "a73b90eaa6d675ef57e7d48a8cf23e1f412e353ab2e29cf73930b8ecd4e76875",
+        "size": 485088
+      },
+      "assets/textures/p12b/sand_01/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sand_01/sand_01_nor_gl_1k.jpg",
+        "md5": "369b82aa417c77ec85c4c07c4c7b60a0",
+        "sha256": "73984aecdc35b1ffbc322d64b7f8d8165b06970d11f37dd47010609fcb532704",
+        "size": 877821
+      },
+      "assets/textures/p12b/sand_01/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sand_01/sand_01_rough_1k.jpg",
+        "md5": "663d0ddf782a427b7da4e247c939e73b",
+        "sha256": "ccb179b12c56a9032d60e4f4e2da690b3612a58e1784eb14576372690cdcd1cb",
+        "size": 189667
+      }
+    }
+  },
+  "cobblestone_floor_04": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/cobblestone_floor_04",
+    "publisher_metadata": {
+      "type": 1,
+      "tags": [
+        "cobblestone",
+        "moss",
+        "damp",
+        "wet"
+      ],
+      "date_published": 1560989332,
+      "name": "Cobblestone Floor 04",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sponsors": [
+        "3237733"
+      ],
+      "dimensions": [
+        1500,
+        1500
+      ],
+      "categories": [
+        "floor",
+        "outdoor",
+        "dirty",
+        "man made",
+        "cobblestone"
+      ],
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "files_hash": "6e3f61fcc650eb9e004c0596cb35f87c4dcf9e1b",
+      "description": "Free 8K cobblestone texture showing damp, moss-filled joints and worn, slightly glossy stones with soil and small plants between uneven man-made cobbles.",
+      "category_id": "99762fb0-f134-5cd9-93f7-5b876875f7c9",
+      "attributes": {
+        "surface_use": "paving",
+        "condition": [
+          "weathered",
+          "mossy",
+          "worn"
+        ],
+        "origin": "man_made",
+        "setting": "outdoor"
+      },
+      "category": "Stone/Cobblestone & Paving/Rough & Irregular Setts",
+      "img_version": "1b93f088",
+      "download_count": 69257,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/cobblestone_floor_04.png?width=256&height=256&format=webp&v=1b93f088"
+    },
+    "files": {
+      "assets/textures/p12b/cobblestone_floor_04/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_04/cobblestone_floor_04_diff_1k.jpg",
+        "md5": "b57737026948ed8b4fce9b0cb3c91e81",
+        "sha256": "b0662eaec38a2056ef00abc66d1a0e8da421d704ed3ff8f9e268ad4c7b2aa58c",
+        "size": 575440
+      },
+      "assets/textures/p12b/cobblestone_floor_04/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_04/cobblestone_floor_04_nor_gl_1k.jpg",
+        "md5": "583a0f00ea8cb54ed38265ff2db6f022",
+        "sha256": "a5c71dffb3f25b8b33cfeeb1bfc2fc0f158b8ebc04f3987d68f64343868d1065",
+        "size": 781854
+      },
+      "assets/textures/p12b/cobblestone_floor_04/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_04/cobblestone_floor_04_rough_1k.jpg",
+        "md5": "a3a7d7660d212d8d59058451116eae44",
+        "sha256": "2f62e01aa5c2051cd700c20c21ed791ee2d4ab88274b5724dfd852c4bd2264dc",
+        "size": 416114
+      }
+    }
+  },
+  "marble_cliff_01": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/marble_cliff_01",
+    "publisher_metadata": {
+      "type": 1,
+      "name": "Marble Cliff 01",
+      "tags": [
+        "uneven",
+        "weathered",
+        "marble",
+        "cliff",
+        "discolored",
+        "cracked",
+        "fractured",
+        "metamorphic",
+        "fissured",
+        "crag",
+        "cleft",
+        "sedimentary",
+        "strata"
+      ],
+      "description": "Free 8k marble cliff texture: weathered metamorphic rock with creamy-tan veining, deep fissures, cracks and subtle dirt; rough, fractured strata.",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "dimensions": [
+        4299.351692199707,
+        4299.351692199707
+      ],
+      "files_hash": "eb1a0e690c4b2326910e1f2750e502ffa3cbbb7e",
+      "date_published": 1775692800,
+      "categories": [
+        "natural",
+        "rock",
+        "aerial"
+      ],
+      "category_id": "19a0b774-8b0a-5853-a205-8f019fe00ae9",
+      "category": "Stone/Rock & Cliffs/Marble & Metamorphic",
+      "attributes": {
+        "condition": [
+          "weathered",
+          "cracked"
+        ],
+        "origin": "natural",
+        "setting": "outdoor",
+        "aerial": true
+      },
+      "img_version": "a9d702fd",
+      "download_count": 7410,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/marble_cliff_01.png?width=256&height=256&format=webp&v=a9d702fd"
+    },
+    "files": {
+      "assets/textures/p12b/marble_cliff_01/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_cliff_01/marble_cliff_01_diff_1k.jpg",
+        "md5": "1ab41940ad90d0b543730e4fba0bb01e",
+        "sha256": "5bc7718856cdd435feacae77afafe26d315b9e39d9f5d6731a3fe49d2c22c3aa",
+        "size": 869247
+      },
+      "assets/textures/p12b/marble_cliff_01/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_cliff_01/marble_cliff_01_nor_gl_1k.jpg",
+        "md5": "4e7f6ffcd7839f0e33256f572d040692",
+        "sha256": "4a4a5002c69455cabb3a66077142cf75fed1c42a2da480ea94364ebf996b1fac",
+        "size": 870866
+      },
+      "assets/textures/p12b/marble_cliff_01/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_cliff_01/marble_cliff_01_rough_1k.jpg",
+        "md5": "91ed90d7ef9c5e91c2075da802bc84f0",
+        "sha256": "412e80793b7588fbd4b3855d049351ebd0a4445c67b866d5d1e059c311e26325",
+        "size": 606545
+      }
+    }
+  },
+  "snow_01": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/snow_01",
+    "publisher_metadata": {
+      "type": 1,
+      "date_published": 1548287534,
+      "name": "Snow 01",
+      "categories": [
+        "terrain",
+        "natural",
+        "outdoor",
+        "snow"
+      ],
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "dimensions": [
+        2000,
+        2000
+      ],
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "files_hash": "0f733845a3441bcd0204ff2f72449295c757becf",
+      "tags": [
+        "snow",
+        "rough",
+        "uneven",
+        "footprints",
+        "powdery",
+        "trail",
+        "snowfield"
+      ],
+      "description": "Free 8K texture of powdery, uneven snow with footprints and trail ruts, showing rough granular surface, compacted furrows, and subtle wind-blown detail.",
+      "category_id": "6e705b25-3316-525c-9bf4-63b587afeea9",
+      "category": "Ground & Terrain/Snow/Trampled Snow",
+      "attributes": {
+        "surface_use": "ground",
+        "origin": "natural",
+        "setting": "outdoor",
+        "condition": [
+          "worn"
+        ]
+      },
+      "img_version": "257b9ec4",
+      "download_count": 114100,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/snow_01.png?width=256&height=256&format=webp&v=257b9ec4"
+    },
+    "files": {
+      "assets/textures/p12b/snow_01/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_01/snow_01_diff_1k.jpg",
+        "md5": "1e1ad483b74fddd3be67cfb638d42460",
+        "sha256": "bf71d93b7e47fe29bfb6ae11626439535b647da041b979ba5303ce8b0a862d53",
+        "size": 356249
+      },
+      "assets/textures/p12b/snow_01/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_01/snow_01_nor_gl_1k.jpg",
+        "md5": "8f703c74553d494f9e0bb4543431dba5",
+        "sha256": "ce806bc45cae729a211b16c94239018d58570b9a796a8cc890cf8cbce2c8f050",
+        "size": 1370735
+      },
+      "assets/textures/p12b/snow_01/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_01/snow_01_rough_1k.jpg",
+        "md5": "d2b2033f9f4c0eb299cf4e75c2c0289a",
+        "sha256": "c008cd329bda1127d8c6ff2ed8772e563419fbfb836648b2f05e07ab893be1aa",
+        "size": 195503
+      }
+    }
+  },
+  "large_sandstone_blocks": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/large_sandstone_blocks",
+    "publisher_metadata": {
+      "date_published": 1634601600,
+      "name": "Large Sandstone Blocks",
+      "categories": [
+        "wall",
+        "outdoor",
+        "sandstone",
+        "man made",
+        "dirty"
+      ],
+      "type": 1,
+      "dimensions": [
+        3000,
+        3000.000238418579
+      ],
+      "tags": [
+        "grey",
+        "discolored",
+        "blocks",
+        "sandstone",
+        "wall",
+        "trimsheet",
+        "urban",
+        "stained"
+      ],
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "sponsors": [
+        "4714267"
+      ],
+      "files_hash": "30af88ff503fd58680f84125c6231883fa4ed3f5",
+      "description": "Free 8K sandstone texture of large grey blockwork, showing discolored, stained surfaces, worn edges, layered mortar and fine gritty weathering.",
+      "category_id": "711f00d1-14a5-537f-addc-52bc3da7cd0e",
+      "category": "Brick & Block/Stone Block & Paver/Sandstone Brick & Block",
+      "attributes": {
+        "surface_use": "wall",
+        "condition": [
+          "weathered",
+          "worn"
+        ],
+        "origin": "man_made",
+        "setting": "outdoor"
+      },
+      "img_version": "e382db22",
+      "download_count": 21959,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/large_sandstone_blocks.png?width=256&height=256&format=webp&v=e382db22"
+    },
+    "files": {
+      "assets/textures/p12b/large_sandstone_blocks/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_sandstone_blocks/large_sandstone_blocks_diff_1k.jpg",
+        "md5": "fbc24ce12cb1dd05490749c7b951c4bc",
+        "sha256": "2ad242551c841b0c3227bdaec693acc4a4fff3fee6a9576aa501310af2595ee9",
+        "size": 750937
+      },
+      "assets/textures/p12b/large_sandstone_blocks/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_sandstone_blocks/large_sandstone_blocks_nor_gl_1k.jpg",
+        "md5": "59752e8ca6c832c87292825ce53e1ab7",
+        "sha256": "7b258af6729615a78aff76ceaa153b23011bd1df39b370b7a7e06ad6193b5d82",
+        "size": 714290
+      },
+      "assets/textures/p12b/large_sandstone_blocks/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_sandstone_blocks/large_sandstone_blocks_rough_1k.jpg",
+        "md5": "8e92bb0b028aaa04930beaaab6d3e60f",
+        "sha256": "f6ecff09649153976a53a612d8ba1bea02c2cbebc56adf981709af2601d9fb84",
+        "size": 574293
+      }
+    }
+  },
+  "snow_03": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/snow_03",
+    "publisher_metadata": {
+      "type": 1,
+      "tags": [
+        "snow",
+        "uneven",
+        "rough",
+        "trampled",
+        "mud"
+      ],
+      "date_published": 1549169162,
+      "name": "Snow 03",
+      "categories": [
+        "terrain",
+        "natural",
+        "snow",
+        "dirty",
+        "outdoor"
+      ],
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "dimensions": [
+        2000,
+        2000
+      ],
+      "sponsors": [
+        "44302755"
+      ],
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "files_hash": "62cf18c268ad9e24c24be8abbacffb156ce01ee1",
+      "description": "Free 8K texture of uneven, trampled snow with a rough, clumped surface, muddy soil showing through and subtle grass debris.",
+      "category_id": "41640037-7e94-5a3e-bd1c-e77bd5605abe",
+      "category": "Ground & Terrain/Snow/Dirty & Muddy Snow",
+      "attributes": {
+        "surface_use": "ground",
+        "condition": [
+          "damaged"
+        ],
+        "origin": "natural",
+        "setting": "outdoor"
+      },
+      "img_version": "ee63fc4c",
+      "download_count": 43139,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/snow_03.png?width=256&height=256&format=webp&v=ee63fc4c"
+    },
+    "files": {
+      "assets/textures/p12b/snow_03/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_03/snow_03_diff_1k.jpg",
+        "md5": "81c88f59622c1b0bbc80da483a69d0d5",
+        "sha256": "1210d17f1395c030c33c1a2c6dc3f5e0e9edac4c4365d163fc9ebb52416cddc3",
+        "size": 574004
+      },
+      "assets/textures/p12b/snow_03/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_03/snow_03_nor_gl_1k.jpg",
+        "md5": "ef60d989b9942af0d6d03615f2bb2912",
+        "sha256": "f26e3f11af257e6b46920e470299f69e24949e628a4b23059305a87842e9e8be",
+        "size": 1434358
+      },
+      "assets/textures/p12b/snow_03/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_03/snow_03_rough_1k.jpg",
+        "md5": "770eb0ed38b8cf0836770d62cd51adaa",
+        "sha256": "9ccf8f9879d94e0239918cfebbe12611239303277118c71402723f9a195f3866",
+        "size": 229529
+      }
+    }
+  },
+  "seaworn_sandstone_brick": {
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_url": "https://polyhaven.com/a/seaworn_sandstone_brick",
+    "publisher_metadata": {
+      "name": "Seaworn Sandstone Brick",
+      "categories": [
+        "brick",
+        "sandstone",
+        "outdoor",
+        "wall",
+        "man made"
+      ],
+      "type": 1,
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "dimensions": [
+        1690.0001764297485,
+        1690.0001764297485
+      ],
+      "date_published": 1712188800,
+      "max_resolution": [
+        8192,
+        8192
+      ],
+      "files_hash": "eea84d17c3eba870e6a845474c1ff09e37b79375",
+      "tags": [
+        "rough",
+        "worn",
+        "precast",
+        "concrete",
+        "blocks",
+        "brick",
+        "bricks",
+        "sandstone",
+        "rustic",
+        "weathered"
+      ],
+      "description": "Free 8K Seaworn Sandstone Brick texture - rough, weathered sandstone bricks with worn edges, sandy grain, subtle erosion and recessed mortar joints.",
+      "category_id": "711f00d1-14a5-537f-addc-52bc3da7cd0e",
+      "category": "Brick & Block/Stone Block & Paver/Sandstone Brick & Block",
+      "attributes": {
+        "surface_use": "wall",
+        "condition": [
+          "weathered",
+          "worn"
+        ],
+        "origin": "man_made",
+        "setting": "outdoor"
+      },
+      "img_version": "adb418e4",
+      "download_count": 44690,
+      "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/seaworn_sandstone_brick.png?width=256&height=256&format=webp&v=adb418e4"
+    },
+    "files": {
+      "assets/textures/p12b/seaworn_sandstone_brick/Diffuse.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaworn_sandstone_brick/seaworn_sandstone_brick_diff_1k.jpg",
+        "md5": "9e81bb5d1102d334c066f5c9f2c5a294",
+        "sha256": "96639b45ce8582420ea91801922c61ed3201b82cecc1487d51cb203f85c9499e",
+        "size": 545378
+      },
+      "assets/textures/p12b/seaworn_sandstone_brick/nor_gl.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaworn_sandstone_brick/seaworn_sandstone_brick_nor_gl_1k.jpg",
+        "md5": "5bc8867f0c9a39eb68fdbb44b8e74e03",
+        "sha256": "09fea7d7b77ee0941a915c0f5add59b681a09270e42b6c0de9fcb9190588910f",
+        "size": 963960
+      },
+      "assets/textures/p12b/seaworn_sandstone_brick/Rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaworn_sandstone_brick/seaworn_sandstone_brick_rough_1k.jpg",
+        "md5": "9e9b0db912194d694fe6092e126f0561",
+        "sha256": "faaeb650af1bd47ea1aca11056536bb7622ce5a4bf1219a773d6a2788efceb08",
+        "size": 280971
+      }
+    }
+  }
+}

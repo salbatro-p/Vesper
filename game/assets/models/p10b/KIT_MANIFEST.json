@@ -1,0 +1,162 @@
+[
+  {
+    "family": "modular_factory_facade",
+    "slug": "factory_blank",
+    "triangles": [
+      1152,
+      1152,
+      349
+    ],
+    "material_slots": 1,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      3.0,
+      0.0,
+      3.0
+    ]
+  },
+  {
+    "family": "modular_factory_facade",
+    "slug": "factory_window",
+    "triangles": [
+      2278,
+      1800,
+      350
+    ],
+    "material_slots": 3,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      3.0,
+      0.2383,
+      3.0
+    ]
+  },
+  {
+    "family": "modular_factory_facade",
+    "slug": "factory_tall",
+    "triangles": [
+      2624,
+      1800,
+      350
+    ],
+    "material_slots": 4,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      3.0,
+      0.2678,
+      3.0
+    ]
+  },
+  {
+    "family": "modular_factory_facade",
+    "slug": "factory_cornice",
+    "triangles": [
+      28,
+      28,
+      28
+    ],
+    "material_slots": 1,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      3.0,
+      0.1731,
+      0.16
+    ]
+  },
+  {
+    "family": "modular_factory_facade",
+    "slug": "factory_dado",
+    "triangles": [
+      6,
+      6,
+      6
+    ],
+    "material_slots": 1,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      3.0,
+      0.1,
+      0.55
+    ]
+  },
+  {
+    "family": "fern_02",
+    "slug": "fern_0",
+    "triangles": [
+      784,
+      450,
+      219
+    ],
+    "material_slots": 1,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      0.5519,
+      0.6134,
+      0.2868
+    ]
+  },
+  {
+    "family": "fern_02",
+    "slug": "fern_1",
+    "triangles": [
+      2384,
+      800,
+      220
+    ],
+    "material_slots": 1,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      0.9897,
+      0.8937,
+      0.4277
+    ]
+  },
+  {
+    "family": "fern_02",
+    "slug": "fern_2",
+    "triangles": [
+      2248,
+      800,
+      220
+    ],
+    "material_slots": 1,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      0.8743,
+      0.7652,
+      0.349
+    ]
+  },
+  {
+    "family": "fern_02",
+    "slug": "fern_3",
+    "triangles": [
+      816,
+      450,
+      219
+    ],
+    "material_slots": 1,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      0.5728,
+      0.5933,
+      0.2131
+    ]
+  },
+  {
+    "family": "power_box_01",
+    "slug": "power_console",
+    "triangles": [
+      8500,
+      2600,
+      650
+    ],
+    "material_slots": 1,
+    "uv_layers": 1,
+    "dimensions_blender": [
+      0.461,
+      0.399,
+      0.5036
+    ]
+  }
+]

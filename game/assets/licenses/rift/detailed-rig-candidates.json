@@ -1,0 +1,121 @@
+[
+  {
+    "name": "factory-worker-character",
+    "source_sha256": "9d5deec6075b60a6e069188bee8d189d3b1d8c5dfd25b230141c0da753b9ad9b",
+    "runtime_sha256": "6104002bfeb8495b18d96a42b4beaa586eec09c6e9857da0910d4e25f169af38",
+    "vertices": 12399,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Running_A",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  },
+  {
+    "name": "female-elf-warrior",
+    "source_sha256": "9855dc00886f4193c8e24e1668f984f9755fe17da04467c38620c0d46d844d6b",
+    "runtime_sha256": "f6c759436392a7f7e8daefd99873b39199e9d50e4aa4cc0fa18c62048ded747f",
+    "vertices": 16357,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Running_A",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  },
+  {
+    "name": "fantasy-giant-with-club",
+    "source_sha256": "bdb54c1b895058b26fc7539a55a36b6b215d837b1d14db9bbaba777db7d512c6",
+    "runtime_sha256": "596b05792c73a64e4d41fc214637b727a802d83041120e61ae98d569198e85a3",
+    "vertices": 17801,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Running_A",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  },
+  {
+    "name": "minotaur-creature",
+    "source_sha256": "6a35920989ce097ea5065ef4331b232468b3214cec87f47f7a90a1271ac7fdca",
+    "runtime_sha256": "fef5d4e7e672e01a84f2b71ecc31a284652c0856f80e2697f493e716120e48d3",
+    "vertices": 14628,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Running_A",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  },
+  {
+    "name": "forest-troll",
+    "source_sha256": "d162eacb8da7ad9966eb2b74076a7e85e1e529b7fcd24f70d7ef15fe2ab33b20",
+    "runtime_sha256": "5067a2b7a078ffe1d197982e7f22a39e800c158a22cf9f3e0a0c578751af6b4d",
+    "vertices": 15245,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Running_A",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  },
+  {
+    "name": "black-humanoid-robot",
+    "source_sha256": "f9abfd47f69ba197d35334c8f78618b10c1c129c61b6f880e46a344bafd43588",
+    "runtime_sha256": "945870091d51613100ae80e4139658f8a78df26ce65edd41bae11eaf57245e13",
+    "vertices": 17775,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Running_A",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  },
+  {
+    "name": "fantasy-dwarf-king",
+    "source_sha256": "d9e394393d283f46c0ac801f86f31943da9f51115ae956d470192dd0b5b4f355",
+    "runtime_sha256": "2ea3b977a37f5dc22992e6018ead3d42191632b1154ac5035d3441e5ed450b9b",
+    "vertices": 17001,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Running_A",
+      "1H_Melee_Attack_Chop",
+      "1H_Ranged_Shoot",
+      "2H_Melee_Attack_Chop",
+      "Hit_A",
+      "Death_A"
+    ],
+    "weighting": "candidate explicit local joints, seam-consistent adjacency-smoothed four-influence skin; visual acceptance separate"
+  }
+]

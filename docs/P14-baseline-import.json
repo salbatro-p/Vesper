@@ -1,0 +1,9 @@
+{
+  "engine": "4.8.stable.official.6b1d9928d",
+  "exit_code": 0,
+  "error_lines": 0,
+  "log_sha256": "0b13aa8111e1a0d6459eb66c71fe003526ea3c10247ec37c1cd22cf1e950af4b",
+  "log_bytes": 143638,
+  "original_source_manifest_count": 1628,
+  "physical_device_tested": false
+}

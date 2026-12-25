@@ -1,0 +1,5 @@
+# P11B court visual review — geometry export, not native game pixels
+Actual exported portal-entry geometry and five real actor nodes per world. Blender uses reconstructed ground/lights and proxy water; character rig exports may show imported/rest pose rather than native exact animated frame. The picture is not a gameplay screenshot.
+Tide: clear machines/cover, own dock color and physical props, but slab-like cover, unrefined horizon, repeated smooth columns and barren floor. 
+Mirage: guard ring and visible lens link physically present, legible local warden; coarse architecture, empty sand, reused character silhouettes. 
+Astral: two beasts visible under/behind shelter from this review view; partly occluded by boulder. Source subsequently moves both spawn points to an open ridge spur and adds real route markers. Do not claim the old picture has that repair. Need actual cultural world art, detailed distinct visual identity, native engine pixel review and human/device test. No AAA art signoff in this checkpoint.

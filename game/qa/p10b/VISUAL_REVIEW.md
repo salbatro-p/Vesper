@@ -1,0 +1,6 @@
+# P10B offline geometry review (not native pixels)
+Three views from real geometry exported by Godot after actual realm entry through a fixture. Actual game shader/material effects and lighting not replicated by Blender 4.3.2 reconstruction; white lane bands and markers are review proxies not conclusive appearance evidence. 
+- Clockwork: connected textured facade architecture and centered end landmark improved, but composition overly symmetric with repeated windows and sparse lived-in foreground. More layered industrial structure and visual narrative required.
+- Verdant: framed arch and relief distinguish this from Clockwork; foreground still exceptionally bare, trees isolated and flat horizon. Fern placement is present in runtime and tested but from this review view foliage density doesn't meet intended setting. Need real native pixel viewpoints and denser coherent understory and canopy.
+- Cairn: distinct stone courtyard and eclipsed ring focal point, better material/depth, yet tall repeated geometric poles and flat background diminish natural cultural identity. Need more crafted ornament and natural broken silhouettes; hazard shader needs true engine rendered inspection.
+Reject final art signoff in all three. These images diagnose actual structure and art placement; no claim of AAA, native render, mobile frame time, or human playtest.

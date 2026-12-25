@@ -1,0 +1,47 @@
+[
+  {
+    "family": "bronze_whale_statue",
+    "triangles": [
+      3816,
+      3816,
+      999
+    ],
+    "dimensions_blender": [
+      0.9320032000541687,
+      1.3658502101898193,
+      1.0729193687438965
+    ],
+    "material_slots": 1,
+    "sha256": "d91469647f346f004ce69cc554bb1b3437bde5e28bedc9264ede3435ad256a65"
+  },
+  {
+    "family": "wooden_bookshelf_worn",
+    "triangles": [
+      10000,
+      3499,
+      849
+    ],
+    "dimensions_blender": [
+      1.37395179271698,
+      0.5813020467758179,
+      2.0634419918060303
+    ],
+    "material_slots": 1,
+    "sha256": "518c6ddfefb1b8fb1af5c2b4c260b577eae2382a117bdd38a08a0a13e5d52ad2"
+  },
+  {
+    "family": "rock_face_01",
+    "triangles": [
+      16000,
+      5499,
+      1598
+    ],
+    "dimensions_blender": [
+      4.9535112380981445,
+      3.827303409576416,
+      3.564049005508423
+    ],
+    "material_slots": 1,
+    "sha256": "93833d18b109afddcbaad7016962c327c5e54481a8e5b0fec5f6a0072d29e7ea"
+  }
+]

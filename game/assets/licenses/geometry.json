@@ -1,0 +1,138 @@
+[
+  {
+    "name": "port-container-crane",
+    "source_sha256": "17bb568003444e412e62a711203af2205bf4e70458e487af3a8bbcda03e7c11f",
+    "runtime_sha256": "f16cd199a533dfc45c36cbe03f775f8e7d48f07f3ef52dbdabdfb6e6e8dcad2b",
+    "source_polygons": 19456,
+    "runtime_triangles": 11999,
+    "bytes": 4370700
+  },
+  {
+    "name": "cargo-container-ship",
+    "source_sha256": "5543fa583fe7bfe991359d1359554e914e88c65612c6122e3b068f40a41c934b",
+    "runtime_sha256": "06b94ea14190de64a14f5a7ab3ff5954c20333617d871031625a7f8b1782c3b4",
+    "source_polygons": 19526,
+    "runtime_triangles": 10999,
+    "bytes": 3469916
+  },
+  {
+    "name": "abandoned-warehouse-building",
+    "source_sha256": "af69cd413b10e1a79c7de7e634545bf8bd560215366004a09c6ba824b370ad87",
+    "runtime_sha256": "a5aad69358d0d7aa9efd78fa5bcbe4922061c35518c19d66b63f2e5f3d5a1e1e",
+    "source_polygons": 18862,
+    "runtime_triangles": 9999,
+    "bytes": 4013800
+  },
+  {
+    "name": "40-foot-shipping-container",
+    "source_sha256": "5f3d9789e8fc834825e17ec91823960900bb7ea1c3dcb37517fa234ecd7ebf9e",
+    "runtime_sha256": "ad255f0d012c9cd2beb732fc81c20750b4ecbae9193f0ec1c8c8aa3bbafe348a",
+    "source_polygons": 18664,
+    "runtime_triangles": 5500,
+    "bytes": 2822420
+  },
+  {
+    "name": "open-shipping-container",
+    "source_sha256": "c7e1af1d9e9ded1c79b2d1aace63d3484f8ae713aefc67bb54453cdfafed15e0",
+    "runtime_sha256": "67d0dae807dddec9de2a53e39ed431af991087c2c18367918e5f08f5d29f8407",
+    "source_polygons": 19342,
+    "runtime_triangles": 6000,
+    "bytes": 1919336
+  },
+  {
+    "name": "forklift",
+    "source_sha256": "fab77d65ceebd344b0b4b022af0d474216084ac02069319e9b4d79e98e150ad1",
+    "runtime_sha256": "f3be96fd61a867f8b34c02f4ef20143a6456080f6f7dbc080723cf93c936da6e",
+    "source_polygons": 19964,
+    "runtime_triangles": 10000,
+    "bytes": 2907796
+  },
+  {
+    "name": "electric-delivery-van",
+    "source_sha256": "bb59d6dc7d8de50d388b19ad4645c216b7f5c2a032fef4301da3c3fe0f7a2ed8",
+    "runtime_sha256": "f1646691de72473ecc366d50cebddd7c489590c9da85af8e2c23eaf3e4b7b615",
+    "source_polygons": 19730,
+    "runtime_triangles": 11000,
+    "bytes": 2448576
+  },
+  {
+    "name": "wooden-crate",
+    "source_sha256": "12659a16ae6efd07cc2314b11bc11fd52eb42159eb8514ea423f2a7595cdd6f8",
+    "runtime_sha256": "2b021a990821b1796215af8204a471d7b91ee2e929cc137f523660973ac1d9d5",
+    "source_polygons": 18962,
+    "runtime_triangles": 3500,
+    "bytes": 2083716
+  },
+  {
+    "name": "sci-fi-power-generator",
+    "source_sha256": "ba9f311ac1f35f7845ba68571ab00a3e7c5694c696d6bb8d5148853bb8bc613d",
+    "runtime_sha256": "3ef92b255a6b3c2f708fe62edb79c39bd825b7fee661b784d96a51e6229a11d3",
+    "source_polygons": 19344,
+    "runtime_triangles": 11000,
+    "bytes": 4397152
+  },
+  {
+    "name": "sci-fi-computer-terminal",
+    "source_sha256": "a934acfb0f7684df44c1c88c412ae270435ecdc705367a88daf98ec1916a05ce",
+    "runtime_sha256": "c2ba08ae1faf60512bb60b95eac5981cbc994c8d1062236716b2285fdd7a45b6",
+    "source_polygons": 19760,
+    "runtime_triangles": 9500,
+    "bytes": 3356888
+  },
+  {
+    "name": "satellite-dish-antenna",
+    "source_sha256": "e2847e1c5151fb7b67b0165be6cd926da54bab8b2b5d3d9dba554b4fc7d6a573",
+    "runtime_sha256": "a3a997f4231827e7d4da1874189076322ff83ca9ee44345639d6ee3165a9c0a5",
+    "source_polygons": 19698,
+    "runtime_triangles": 7499,
+    "bytes": 2485308
+  },
+  {
+    "name": "red-cargo-truck",
+    "source_sha256": "ee65c2c53b849d2ddb19ae9b0886729d50c49e86f14ce01ed8f0c31d9e046cc0",
+    "runtime_sha256": "57ecb2f8cd4477e6019de44b4cb22d896534607cef42047beb5bc7d702638557",
+    "source_polygons": 19518,
+    "runtime_triangles": 11000,
+    "bytes": 3109180
+  },
+  {
+    "name": "floating-crane-barge",
+    "source_sha256": "10c64ad9b53af8b03817adb2e40c8eb8f6545d41c272fc54231d9a4da1bd8fdb",
+    "runtime_sha256": "87f38760e7b81d87817bfa04623f1af9aa7506f482856a2765cfd99d1b85bbd6",
+    "source_polygons": 19996,
+    "runtime_triangles": 11000,
+    "bytes": 4174528
+  },
+  {
+    "name": "astronaut-space-suit",
+    "source_sha256": "ed8d9c8b10f5cf73eb05c4be2bd4306b587eb8a72fe1470c6ea98fb4c08b5bf9",
+    "runtime_sha256": "75cb6edbe1a46e1e27a84d2dd4e3234fa387d5f367a8a9df5e7e4b58ca42916d",
+    "source_polygons": 19584,
+    "runtime_triangles": 14000,
+    "bytes": 2672228
+  },
+  {
+    "name": "armored-gauntlet",
+    "source_sha256": "14835659564e9586988f5098a145550f1154f6a7ed6a04f7c659a2975e7388dc",
+    "runtime_sha256": "27ff19ba43a0a5e9658637d207b500687074bc70450d35654a986192172cccae",
+    "source_polygons": 19962,
+    "runtime_triangles": 12999,
+    "bytes": 3402320
+  },
+  {
+    "name": "modern-led-street-light",
+    "source_sha256": "8077354a2c00721ccc29156a41fbcddb74561c5064d4227cb2b830293c15abd4",
+    "runtime_sha256": "f90e9098dc9632782a5a7256b3407f99e5c73df9085f042fa67556b9595b0d56",
+    "source_polygons": 19498,
+    "runtime_triangles": 4000,
+    "bytes": 1597068
+  },
+  {
+    "name": "harbor-mooring-bollard",
+    "source_sha256": "c8241f5963a6b8a4c25088fbae35fe19623a99c63a8c6ff24e70bff8341dc442",
+    "runtime_sha256": "0f79357488b49eb4303dddfff744624dcc04156a1397c654757b8fda402a4925",
+    "source_polygons": 19128,
+    "runtime_triangles": 2700,
+    "bytes": 3210552
+  }
+]

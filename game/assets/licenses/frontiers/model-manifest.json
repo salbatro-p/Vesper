@@ -1,0 +1,212 @@
+[
+  {
+    "slug": "bristlecone-pine-tree",
+    "source": "https://mint.gg/free-3d-models/bristlecone-pine-tree",
+    "license": "CC0 1.0 Universal (publisher page verified)",
+    "source_sha256": "0b15688e9db1992056f5293f4f84b8e7075d0b0e7cd33e099e7e5ae326981950",
+    "runtime_sha256": "9a8787ad51a6b972f95f6e3591f16fc2e1141723df933b96978c60daaecc48b1",
+    "original_triangles": 18814,
+    "lods": [
+      {
+        "lod": 0,
+        "triangles": 7901,
+        "vertices": 8917
+      },
+      {
+        "lod": 1,
+        "triangles": 1881,
+        "vertices": 3515
+      },
+      {
+        "lod": 2,
+        "triangles": 489,
+        "vertices": 2325
+      }
+    ],
+    "original_bounds_blender_z_up": [
+      1.4594601392745972,
+      1.6081433296203613,
+      1.881727933883667
+    ]
+  },
+  {
+    "slug": "electrical-substation",
+    "source": "https://mint.gg/free-3d-models/electrical-substation",
+    "license": "CC0 1.0 Universal (publisher page verified)",
+    "source_sha256": "3c129d3dbd0407337da5cb222c9ddc615caeafd03f5cb18519e31ff9f81c7ad6",
+    "runtime_sha256": "d9ab775540a783c573fea87ed702f29e128c075387aff59dedb457c51beb865d",
+    "original_triangles": 19838,
+    "lods": [
+      {
+        "lod": 0,
+        "triangles": 16266,
+        "vertices": 23932
+      },
+      {
+        "lod": 1,
+        "triangles": 4761,
+        "vertices": 13768
+      },
+      {
+        "lod": 2,
+        "triangles": 1091,
+        "vertices": 10220
+      }
+    ],
+    "original_bounds_blender_z_up": [
+      1.3620259761810303,
+      1.9050050973892212,
+      1.370208740234375
+    ]
+  },
+  {
+    "slug": "fantasy-magic-tree",
+    "source": "https://mint.gg/free-3d-models/fantasy-magic-tree",
+    "license": "CC0 1.0 Universal (publisher page verified)",
+    "source_sha256": "1aa9a4999f4b4157be03c1c3f25e0ae9d2e075909cdbe6c904602920495e0668",
+    "runtime_sha256": "9579d7f01b2ba4efd725557ebad70c543e090628eebe9273ab01e96ab278e54d",
+    "original_triangles": 19696,
+    "lods": [
+      {
+        "lod": 0,
+        "triangles": 8272,
+        "vertices": 8057
+      },
+      {
+        "lod": 1,
+        "triangles": 1969,
+        "vertices": 2898
+      },
+      {
+        "lod": 2,
+        "triangles": 512,
+        "vertices": 1674
+      }
+    ],
+    "original_bounds_blender_z_up": [
+      1.5204194784164429,
+      1.533932089805603,
+      1.9085274934768677
+    ]
+  },
+  {
+    "slug": "green-fern-frond",
+    "source": "https://mint.gg/free-3d-models/green-fern-frond",
+    "license": "CC0 1.0 Universal (publisher page verified)",
+    "source_sha256": "95b9fdfc878555af6dad1ba8c16af9ac32abd1071992747d8139ddd84937abab",
+    "runtime_sha256": "2fa7aafbe327e5a4c3288f145368496f2226db5971c2352f4f37842c24593e9a",
+    "original_triangles": 19630,
+    "lods": [
+      {
+        "lod": 0,
+        "triangles": 8244,
+        "vertices": 11520
+      },
+      {
+        "lod": 1,
+        "triangles": 1963,
+        "vertices": 5615
+      },
+      {
+        "lod": 2,
+        "triangles": 510,
+        "vertices": 4276
+      }
+    ],
+    "original_bounds_blender_z_up": [
+      0.6674848198890686,
+      1.088831901550293,
+      1.889574408531189
+    ]
+  },
+  {
+    "slug": "jungle-temple-ruins",
+    "source": "https://mint.gg/free-3d-models/jungle-temple-ruins",
+    "license": "CC0 1.0 Universal (publisher page verified)",
+    "source_sha256": "52b8825be5f55acab974f4671235abfe9826517de35df24956355f18d858603f",
+    "runtime_sha256": "2d72c2943d79307f8b4467be689f64432a50337d1f3fc03fb0caba31a2f210db",
+    "original_triangles": 18952,
+    "lods": [
+      {
+        "lod": 0,
+        "triangles": 15539,
+        "vertices": 17577
+      },
+      {
+        "lod": 1,
+        "triangles": 4548,
+        "vertices": 8514
+      },
+      {
+        "lod": 2,
+        "triangles": 1042,
+        "vertices": 5231
+      }
+    ],
+    "original_bounds_blender_z_up": [
+      1.645472526550293,
+      1.5847249031066895,
+      1.9112545251846313
+    ]
+  },
+  {
+    "slug": "mossy-boulder",
+    "source": "https://mint.gg/free-3d-models/mossy-boulder",
+    "license": "CC0 1.0 Universal (publisher page verified)",
+    "source_sha256": "9860c12a1bc49b7bd236da98dae301ea032f0c2e28c75335f309904551370df8",
+    "runtime_sha256": "76875e0556f931b4735dac622ac00f22ccd290b56e53ef6259f287f4ee8435a1",
+    "original_triangles": 19720,
+    "lods": [
+      {
+        "lod": 0,
+        "triangles": 8282,
+        "vertices": 4762
+      },
+      {
+        "lod": 1,
+        "triangles": 1971,
+        "vertices": 1536
+      },
+      {
+        "lod": 2,
+        "triangles": 512,
+        "vertices": 472
+      }
+    ],
+    "original_bounds_blender_z_up": [
+      1.8967137336730957,
+      1.8926185369491577,
+      1.5456948280334473
+    ]
+  },
+  {
+    "slug": "tall-green-pine-tree",
+    "source": "https://mint.gg/free-3d-models/tall-green-pine-tree",
+    "license": "CC0 1.0 Universal (publisher page verified)",
+    "source_sha256": "d79611166925b7c9a499a02f802ecbc58fa134239cec609fc4332893c8735c7f",
+    "runtime_sha256": "e455a27caafd716a3233c5174d4b667d183ff285d5ea2314d54c47de406673b9",
+    "original_triangles": 19762,
+    "lods": [
+      {
+        "lod": 0,
+        "triangles": 8300,
+        "vertices": 11966
+      },
+      {
+        "lod": 1,
+        "triangles": 1976,
+        "vertices": 6020
+      },
+      {
+        "lod": 2,
+        "triangles": 513,
+        "vertices": 4692
+      }
+    ],
+    "original_bounds_blender_z_up": [
+      0.8751813173294067,
+      0.8711069822311401,
+      1.8937230110168457
+    ]
+  }
+]
