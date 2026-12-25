@@ -624,6 +624,19 @@ func _sync_frontiers()->void:
     hud.frontier_hp=f.hp;hud.frontier_max_hp=f.max_hp
     hud.frontier_danger=f.danger_label;hud.frontier_discovered=f.discovered.duplicate()
     hud.frontier_pos=player.global_position
+    hud.reach_objective="";hud.reach_name=""
+    if f.realms.active and not f.realms.crossed_threshold:
+        hud.reach_objective="PREPARING FORTRESS" if f.realms.building_realm else "ENTER THE FORTRESS";hud.reach_name=f.realms.realm.get("name","")
+    elif f.realms.reach.contains(player.position) and not f.realms.active:
+        var nearest={};var nearest_dist=35.0
+        for gate in preload("res://scripts/chronology_data.gd").ALL_REALMS:
+            var distance=Vector2(player.position.x-preload("res://scripts/chronology_data.gd").gate_pos(gate).x,player.position.z-preload("res://scripts/chronology_data.gd").gate_pos(gate).z).length()
+            if distance<nearest_dist:nearest=gate;nearest_dist=distance
+        if not nearest.is_empty():
+            hud.reach_name=nearest.name
+            var entry=f.realms.gates.get(nearest.id,{})
+            hud.reach_objective="OPEN THE FORTRESS" if entry.get("approved",false) else "SPEAK TO THE GUARDS" if f.realms._available(nearest) else "COMPLETE REQUIRED TASKS"
+        else:hud.reach_objective="EXPLORE THE COMMON ROAD"
     hud.frontier_relics=f.profile.encounters.duplicate(true)
     hud.frontier_scout=f.profile.scout_active
     hud.frontier_warden=f.profile.warden_active
@@ -649,22 +662,21 @@ func _sync_frontiers()->void:
             for d in chronology.ALL_REALMS:
                 if f.profile.realm_rewards.has(d.id) or not chronology.eligible(d,f.profile.anomalies,f.profile.realm_rewards,f.profile.southline_rewards,f.profile.concord):continue
                 var at=chronology.gate_pos(d);var dist=player.position.distance_to(at)
-                if dist<best:best=dist;point=at;title="SEAM / "+d.name
+                if dist<best:best=dist;point=at;title="FORTRESS / "+d.name
         if not title.is_empty():
             var local=player.to_local(point)
             var bearing="AHEAD" if absf(local.x)<absf(local.z)*.55 and local.z<0 else "BEHIND" if absf(local.x)<absf(local.z)*.55 and local.z>0 else "LEFT" if local.x<0 else "RIGHT"
             hud.expedition_instrument=title+" / "+bearing+" • %dm"%roundi(best)
     hud.realm_data=f.realms.realm.duplicate() if f.realms.active else {}
-    hud.realm_local=player.position-Vector3(2000,0,0) if f.realms.active else Vector3.ZERO
+    hud.realm_local=player.position-f.realms.ORIGIN if f.realms.active else Vector3.ZERO
     hud.realm_seals=(f.realms.second_act.done.duplicate() if preload("res://scripts/chronology_data.gd").second(f.realms.realm.id) else f.realms.extension.circuit.duplicate() if f.realms.realm.has("style") else f.realms.seals_found.duplicate()) if f.realms.active else {}
-    hud.realm_guardian=(f.realms.guardian.position-Vector3(2000,0,0)) if f.realms.active and is_instance_valid(f.realms.guardian) and not f.realms.guardian.dead else Vector3.INF
+    hud.realm_guardian=(f.realms.guardian.position-f.realms.ORIGIN) if f.realms.active and is_instance_valid(f.realms.guardian) and not f.realms.guardian.dead else Vector3.INF
     hud.realm_contract=f.realms.population.contract.duplicate() if f.realms.active else {}
     hud.realm_testimony=f.realms.population.contract.get("story","") if f.realms.active and f.profile.realm_lore.has(f.realms.realm.id) else ""
     hud.realm_contract_state="RESTORED" if f.realms.active and f.realms.population.earned else "READY TO CLAIM" if f.realms.active and not f.realms.population.contract.is_empty() and f.realms.population.resolved() else "FIELDWORK"
     hud.realm_status=f.realms.status_text if f.realms.active else ""
     hud.realm_name=String(f.realms.realm.get("name","")) if f.realms.active else ""
     hud.realm_color=f.realms.realm.get("color",Color.CYAN) if f.realms.active else Color.CYAN
-    if f.realms.active:hud.frontier_pos=f.realms.gateway_return
     hud.frontier_complete=f.profile.expedition_complete
     hud.frontier_boss={}
     var boss=f.realms.guardian if f.realms.active else f.combat.actors.get("crown_titan")

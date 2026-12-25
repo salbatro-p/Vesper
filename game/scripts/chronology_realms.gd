@@ -22,7 +22,24 @@ var next_ring_update:=0.0
 const Map=preload("res://scripts/frontier_map.gd")
 const Actor=preload("res://scripts/rift_actor.gd")
 const ShaderFold=preload("res://assets/shaders/chronology_fold.gdshader")
-const ORIGIN=Vector3(2000,0,0)
+# Dynamic physical district origin. Shared world coordinates, not the former
+# off-map 2km teleport arena.
+var ORIGIN:=Vector3.ZERO
+const Reach=preload("res://scripts/chronology_reach.gd")
+var reach=Reach.new()
+var fortress_kit:RefCounted
+var facade_order:Array[String]=[]
+var crossed_threshold:=false
+var entered_once:=false
+var gate_checks:=0
+var physical_crossings:=0
+var entry_build_us:Dictionary={}
+var fortress_build_us:Dictionary={}
+var entry_max_slice_us:Dictionary={}
+var building_realm:=false
+var lighting_tween:Tween
+var entry_slice_peak:=0
+var entry_slice_start:=0
 var frontier:Node
 var world:Node3D
 var player:CharacterBody3D
@@ -66,7 +83,10 @@ const TESTIMONIES={
 signal information(message:String)
 signal transmission(title:String,line:String)
 
-func setup(f:Node)->void:frontier=f;world=f.world;player=f.player;extension.setup(self);population.setup(self);second_act.setup(self)
+func setup(f:Node)->void:
+ frontier=f;world=f.world;player=f.player;extension.setup(self);population.setup(self);second_act.setup(self)
+ fortress_kit=load("res://scripts/chronology_fortresses.gd").new()
+ add_child(reach)
 func _exit_tree()->void:dressing.drain()
 func _flat(a:Vector3,b:Vector3)->float:return Vector2(a.x-b.x,a.z-b.z).length()
 func _mat(c:Color,rough:float=.68,metal:float=.18,emission:float=0.0)->StandardMaterial3D:return world._mat(c,rough,metal,emission)
@@ -116,19 +136,51 @@ func _animate_fold(f:Dictionary,amount:float)->void:
   piece.rotation=Vector3(0.0,side*(1.1-amount*.95),side*(.75-amount*.7)+sin(clock*1.1+j)*.08*(1.0-amount))
 func _available(d:Dictionary)->bool:return Data.eligible(d,frontier.profile.anomalies,frontier.profile.realm_rewards,frontier.profile.southline_rewards,frontier.profile.concord)
 func _create_gate(d:Dictionary)->void:
- var r=Node3D.new();r.name="Chronology_"+d.id;r.position=Data.gate_pos(d);add_child(r)
- var title=_label(r,Vector3(0,5.9,0),d.name,d.color)
- var fold=_fold(r,Vector3.ZERO,d.color)
- var nodes:Array=[]
- var stone=_mat(Color(.13,.18,.21),.56,.49)
- for j in range(3):
-  var pos=Vector3((j-1)*3.2,0,-4.6)
-  pos.y=Map.height(r.position.x+pos.x,r.position.z+pos.z)-r.position.y
-  var column=_column(r,pos,.42,1.05,stone,6)
-  var prism=PrismMesh.new();prism.size=Vector3(.60,.96,.54);var gem=_mesh(r,prism,pos+Vector3.UP*1.52,_mat(d.color,.3,.25,1.2));gem.rotation.y=.7*j
-  var mark=_label(r,pos+Vector3.UP*2.2,Data.gate_names(d)[d.order.find(j)],d.color,24)
-  nodes.append({"point":pos+Vector3.UP*1.45,"body":column,"gem":gem,"label":mark})
- gates[d.id]={"root":r,"fold":fold,"title":title,"nodes":nodes,"progress":0,"opening":0.0,"prev":player.position.z-r.position.z}
+ var begin=Time.get_ticks_usec()
+ var r=Node3D.new();r.name="Fortress_"+d.id;r.position=Data.gate_pos(d);add_child(r)
+ var facade:Dictionary=fortress_kit.build(r,d,frontier,false)
+ var mat:Material=facade.get("wall_material",facade.get("stone_material",_mat(d.color.darkened(.6),.9,.0)))
+ var ext=Data.extent(d.id)
+ # Native gate threshold remains under the closed door even before the
+ # interior is loaded. Without it the capsule fell into the unbuilt plot.
+ var sill=_box(r,Vector3(0,-.15,-1.0),Vector3(8.5,.38,6.0),mat,true)
+ sill.name="FortressThreshold"
+ # Tall enclosing walls join the entrance wings. No hidden collider in the
+ # approach and no way to access a locked interior by walking around.
+ for side in [-1.,1.]:
+  var y=4.3
+  _box(r,Vector3(side*ext.x,y,(ext.y-2.)*.5),Vector3(1.,8.6,ext.y+4.),mat,true)
+ _box(r,Vector3(0,4.3,ext.y+.2),Vector3(ext.x*2.+1.,8.6,1.),mat,true)
+ var title=_label(r,Vector3(0,7.4,-1.),d.name,d.color,34)
+ title.visibility_range_begin=14.;title.visibility_range_end=70.;title.pixel_size=.0065
+ gates[d.id]={"root":r,"facade":facade,"title":title,"approved":false,"opening":0.0,"requested":false}
+ facade_order.append(d.id)
+ fortress_build_us[d.id]=Time.get_ticks_usec()-begin
+func _ensure_reach()->void:
+ if not reach.started:reach.setup(frontier)
+ if not reach.ready_ground:
+  reach.advance();return
+ # Build exactly one facade per tick; nearer structures first so distant
+ # silhouettes don't monopolize the frame during a walk toward the district.
+ if gates.size()>=Data.ALL_REALMS.size():return
+ var nearest={}
+ var distance=INF
+ for d in Data.ALL_REALMS:
+  if gates.has(d.id):continue
+  var dist=_flat(player.position,Data.gate_pos(d))
+  if dist<distance:distance=dist;nearest=d
+ if not nearest.is_empty():_create_gate(nearest)
+func _requirements(d:Dictionary)->Array[String]:
+ return Data.missing_requirements(d,frontier.profile.anomalies,frontier.profile.realm_rewards,frontier.profile.southline_rewards,frontier.profile.concord)
+func _gate_motion(g:Dictionary,dt:float)->void:
+ var target_fraction=1.0 if bool(g.requested) and bool(g.approved) else 0.0
+ g.opening=move_toward(float(g.opening),target_fraction,dt*.72)
+ fortress_kit.set_open_fraction(g.facade,g.opening)
+func _fortress_label(d:Dictionary,g:Dictionary)->void:
+ # No large floating tutorial text over the door; the native HUD provides
+ # one contextual objective and the actual touch OPEN action.
+ g.title.text=d.name
+ g.title.modulate=d.color if _available(d) else Color(.72,.71,.65)
 func _request_second_terrain(id:String)->void:
  if second_mesh_cache.has(id) or second_mesh_warm.has(id):return
  var paths={"mesh":Land.terrain_path(id),"collision":Land.terrain_path(id,true)}
@@ -149,43 +201,51 @@ func _second_ready(id:String)->bool:
  return not Data.second(id) or not ResourceLoader.exists(Land.terrain_path(id)) or not ResourceLoader.exists(Land.terrain_path(id,true)) or second_mesh_cache.has(id)
 func _physics_process(dt:float)->void:
  clock+=dt;_poll_second_terrain()
+ reach.tick_residents(dt)
  dressing.advance(dt,String(realm.get("id","")) if active else "")
  dressing.poll()
  if active:
+  if building_realm:return
+  if gates.has(realm.id):
+   var g=gates[realm.id];_gate_motion(g,dt);_fortress_label(realm,g)
   _tick_realm(dt);return
  if not frontier.active:return
+ if player.position.z>480.0 or reach.started:
+  _ensure_reach()
  for d in Data.ALL_REALMS:
   var at=Data.gate_pos(d);var dist=_flat(player.position,at)
-  # Never warm locked second-tier ecosystems; avoid evicting shared LODs
-  # simply because adjacent gates are nearby.
-  if dist<62 and (not Data.extended(d.id) or _available(d)):
+  # Warm only the district being approached; no nine full ecosystems at once.
+  if dist<82 and _available(d):
    dressing.request(d.id)
    if Data.second(d.id):_request_second_terrain(d.id)
-  if not gates.has(d.id) and dist<45 and frontier.chunk_roots.has(Map.tile_at(at)):_create_gate(d)
   if not gates.has(d.id):continue
   var g=gates[d.id]
-  if dist>60:
-   g.root.queue_free();gates.erase(d.id);continue
-  var ready=_available(d) and g.progress==3 and dressing.ready(d.id) and _second_ready(d.id)
-  g.opening=move_toward(float(g.opening),1.0 if ready else 0.0,dt*.83)
-  _animate_fold(g.fold,g.opening)
-  g.title.text=d.name+"\n"+("WALK THROUGH THE SEAM" if g.opening>.95 else "PREPARING REALM" if g.progress==3 and not dressing.ready(d.id) else "ALIGN "+ " → ".join(Data.gate_names(d))+"  %d/3"%g.progress if _available(d) else ("COMPLETE CONCORD + "+d.southline_req.replace("_"," ").to_upper() if Data.second(d.id) else "RECLAIM "+Data.get_realm(d.previous).name if d.has("previous") else "RECOVER BOTH LOCAL HISTORIC ARCHIVES"))
-  for j in range(3):
-   var gem:MeshInstance3D=g.nodes[j].gem;gem.rotation.y+=dt*.5
-   gem.scale=Vector3.ONE*(1.22 if d.order.find(j)<g.progress else .83)
-  var z=player.position.z-at.z
-  # Crossing is deliberate and directional; merely nearby or pressing twice does not enter.
-  if ready and g.opening>.95 and g.prev<0 and z>=0 and absf(player.position.x-at.x)<1.95 and absf(player.position.y-at.y)<2.7:
+  fortress_kit.set_near(g.facade,dist<95.)
+  if not g.requested:
+   if g.opening>0.0:_gate_motion(g,dt)
+   _fortress_label(d,g);continue
+  if dist>18.0 or not _available(d):
+   g.requested=false;g.approved=false;_gate_motion(g,dt);continue
+  if dressing.ready(d.id) and _second_ready(d.id):
    _enter(d);return
-  g.prev=z
+  _fortress_label(d,g)
 func _visible(point:Vector3,body:Node3D=null)->bool:
  var vec=point-player.camera.global_position
  if vec.length()>(5.125 if player.upgrades.get("rite_link",false) else 4.1) or vec.length()<.01 or (-player.camera.global_basis.z).dot(vec.normalized())<.50:return false
  var exclude:Array[RID]=[player.get_rid()]
  if is_instance_valid(body) and body is CollisionObject3D:exclude.append(body.get_rid())
  return world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(player.camera.global_position,point,1,exclude)).is_empty()
+func _gate_visible(point:Vector3,exclude_extra:Array)->bool:
+ var vec=point-player.camera.global_position
+ var limit=5.8 if player.upgrades.get("rite_link",false) else 5.0
+ if vec.length()>limit or vec.length()<.01 or (-player.camera.global_basis.z).dot(vec.normalized())<.48:return false
+ var exclude:Array[RID]=[player.get_rid()]
+ for body in exclude_extra:
+  if is_instance_valid(body) and body is CollisionObject3D:exclude.append(body.get_rid())
+ return world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(player.camera.global_position,point,1,exclude)).is_empty()
 func interaction()->String:
  target={}
+ if building_realm:return ""
  if active:
   if is_instance_valid(witness) and not witness.dead and _visible(witness.position+Vector3.UP*1.4,witness):
    target={"kind":"witness"};return "SPEAK TO "+realm.witness_name
@@ -211,26 +271,47 @@ func interaction()->String:
  for d in Data.ALL_REALMS:
   if not gates.has(d.id):continue
   var g=gates[d.id]
-  for i in range(3):
-   var point:Vector3=g.root.position+g.nodes[i].point
-   if _visible(point,g.nodes[i].body):
-    var off=point-player.camera.global_position
-    var score=(-player.camera.global_basis.z).dot(off.normalized())-off.length()*.028
-    if score>best:
-     best=score;target={"kind":"align","id":d.id,"index":i}
-     action="ALIGN "+Data.gate_names(d)[d.order.find(i)] if _available(d) else "READ SEAM REQUIREMENTS"
+  if _flat(player.position,g.root.position)>9.0:continue
+  # No remote toggle or task bypass. Aim at a guard or the actual doorway.
+  var points:Array=g.facade.get("guard_points",[]).duplicate()
+  points.append(g.facade.get("gate_point",Vector3(0,1.6,-.4)))
+  for q in points:
+   var point:Vector3=g.root.position+q
+   var exclude:Array=g.facade.get("door_bodies",[]).duplicate()
+   exclude.append_array(g.facade.get("guards",[]))
+   if not _gate_visible(point,exclude):continue
+   var off=point-player.camera.global_position
+   var score=(-player.camera.global_basis.z).dot(off.normalized())-off.length()*.03
+   if score<=best:continue
+   best=score
+   target={"kind":"fortress","id":d.id}
+   action="CHECK REQUIREMENTS" if not _available(d) else "OPEN" if g.approved else "REQUEST ENTRY"
+ if action.is_empty():
+  var resident_action=reach.interaction()
+  if not resident_action.is_empty():target={"kind":"road_resident"};return resident_action
  return action
 func interact()->bool:
  if interaction().is_empty():return false
  match target.kind:
-  "align":
+  "fortress":
    var d=Data.get_realm(target.id);var g=gates[d.id]
-   if not _available(d):information.emit("SEALED / CONCORD AND SOUTHLINE RECORD REQUIRED" if Data.second(d.id) else "SEALED / PRECEDING WORLD TRUTH REQUIRED" if d.has("previous") else "SEALED / TWO LOCAL HISTORIC ARCHIVES REQUIRED");return true
-   if g.progress==3:return true
-   if target.index==d.order[g.progress]:
-    g.progress+=1;information.emit("CHRONOLOGY ALIGNED  %d/3"%g.progress)
-    if g.progress==3:transmission.emit(d.era,"The fragments are aligned. Walk through the folding seam to enter the echo.")
-   else:g.progress=0;bad_alignments+=1;information.emit("TIME FRACTURE / BEGIN WITH "+Data.gate_names(d)[0])
+   if not _available(d):
+    g.approved=false;g.requested=false
+    transmission.emit(d.witness_name,"Entry is sealed. Complete: "+", ".join(_requirements(d))+".")
+    information.emit("FORTRESS LOCKED / COMPLETE REQUIRED TASKS")
+    return true
+   if not g.approved:
+    g.approved=true;gate_checks+=1
+    transmission.emit(d.witness_name,"Your records are verified. You may open the gate and walk into "+d.name+".")
+    information.emit("FORTRESS CLEARED / OPEN")
+    return true
+   g.requested=true
+   dressing.request(d.id)
+   if Data.second(d.id):_request_second_terrain(d.id)
+   information.emit("OPENING FORTRESS")
+  "road_resident":
+   var record=reach.speak()
+   if not record.is_empty():transmission.emit(record.name,record.line)
   "witness":transmission.emit(realm.witness_name,TESTIMONIES[realm.id] if guardian_down or claimed else realm.witness_line)
   "extension":return extension.interact()
   "second":return second_act.interact()
@@ -248,31 +329,44 @@ func interact()->bool:
    else:information.emit("REWARD NOT SAVED / TRY AGAIN")
  return true
 func _enter(d:Dictionary)->void:
- realm=d;active=true;entries+=1;clock=0;cooldown=0;hazard_cd=0;next_ring_update=0;dressing.clear_placements();guardian_down=false;claimed=frontier.profile.realm_rewards.has(d.id);seals_found.clear()
- gateway_return=Data.gate_pos(d)+Vector3(1.5,.2,-2.8)
- gateway_return.y=Map.height(gateway_return.x,gateway_return.z)+.15
+ realm=d;active=true;ORIGIN=Data.gate_pos(d);crossed_threshold=false;entered_once=false;clock=0;cooldown=0;hazard_cd=0;next_ring_update=0;dressing.clear_placements();guardian_down=false;claimed=frontier.profile.realm_rewards.has(d.id);seals_found.clear()
+ gateway_return=ORIGIN+Vector3(0,.25,-7.0)
+ gateway_return.y=Reach.ground_height(gateway_return.x,gateway_return.z)+.15
  player.release(false);player.grapple_on=false;player.velocity=Vector3.ZERO;player.realm_flow=Vector2.ZERO
  player.vortex_time=0;player.power_fx.end_vortex()
- _build_realm()
- player.position=ORIGIN+Land.point(d.id,Vector3(0,.15,3.5));return_previous=player.position.z
- # Same environment family, distinct color/lighting. Return recovers original region.
- var sky=frontier.sky_material
- if is_instance_valid(sky):
-  sky.set_shader_parameter("zenith",d.sky);sky.set_shader_parameter("horizon",d.fog);sky.set_shader_parameter("sun_color",d.color);sky.set_shader_parameter("sun_dir",Vector3(.38,.28,.52))
- var env=world.world_environment.environment;env.ambient_light_color=d.fog.lightened(.2);env.ambient_light_energy=.75;env.fog_light_color=d.fog;env.fog_density=.009;world.sun.light_color=d.color;world.sun.light_energy=.72
- if Data.second(d.id):
-  world.sun.light_color=Color(.72,.85,1.) if d.id=="stormworks" else Color(.81,.92,.60) if d.id=="silva" else Color(1.,.68,.36)
-  world.sun.light_energy=.80 if d.id=="stormworks" else .95 if d.id=="silva" else .87
-  env.ambient_light_color=d.fog.lightened(.23);env.ambient_light_energy=.55;env.fog_density=.011
-  world.sun.rotation_degrees=Vector3(-28,112,0) if d.id=="stormworks" else Vector3(-42,135,0) if d.id=="silva" else Vector3(-18,-62,0)
- elif Data.extended(d.id):
-  world.sun.light_color=Color(.76,.89,1.) if d.id=="tide" else Color(1.,.92,.77) if d.id=="mirage" else Color(.86,.91,1.)
-  world.sun.light_energy=1.21 if d.id=="mirage" else 1.14
-  env.ambient_light_color=Color(.53,.70,.78) if d.id=="tide" else Color(.80,.64,.44) if d.id=="mirage" else Color(.61,.70,.91)
-  env.ambient_light_energy=.72
-  env.fog_density=.005 if d.id=="tide" else .006 if d.id=="mirage" else .007
-  world.sun.rotation_degrees=Vector3(-34,125,0) if d.id=="tide" else Vector3(-47,65,0) if d.id=="mirage" else Vector3(-24,-50,0)
+ building_realm=true
+ var begin=Time.get_ticks_usec()
+ entry_slice_start=begin;entry_slice_peak=0
+ if gates.has(d.id):gates[d.id].title.text=d.name
+ await _build_realm()
+ entry_slice_peak=maxi(entry_slice_peak,Time.get_ticks_usec()-entry_slice_start)
+ entry_build_us[d.id]=Time.get_ticks_usec()-begin
+ entry_max_slice_us[d.id]=entry_slice_peak
+ building_realm=false
+ print("ACCORD_ENTRY ",d.id," build_us=",entry_build_us[d.id]," max_slice_us=",entry_slice_peak)
+ return_previous=player.position.z-ORIGIN.z
  transmission.emit(d.era,d.lore)
+func _apply_realm_lighting(d:Dictionary)->void:
+ # All districts share the same sky and directional sunlight. Apply a
+ # subdued local colour grade only after crossing, smoothly, instead of
+ # teleport-like orange/white sky changes while standing on the common road.
+ if lighting_tween and lighting_tween.is_valid():lighting_tween.kill()
+ var env=world.world_environment.environment
+ var hues={
+  "clockwork":Color(.79,.87,.94),"verdant":Color(.94,.96,.80),"cairn":Color(1.,.85,.68),
+  "tide":Color(.81,.91,.95),"mirage":Color(1.,.91,.76),"astral":Color(.83,.89,1.),
+  "stormworks":Color(.78,.86,.94),"silva":Color(.88,.94,.77),"embervault":Color(1.,.84,.66)}
+ lighting_tween=create_tween();lighting_tween.set_parallel(true)
+ lighting_tween.tween_property(world.sun,"light_color",hues[d.id],.9)
+ lighting_tween.tween_property(world.sun,"light_energy",.86 if d.id=="mirage" else .90,.9)
+ lighting_tween.tween_property(env,"ambient_light_color",env.ambient_light_color.lerp(d.fog.lightened(.2),.25),.9)
+ lighting_tween.tween_property(env,"ambient_light_energy",.50,.9)
+ lighting_tween.tween_property(env,"fog_light_color",env.fog_light_color.lerp(d.fog,.24),.9)
+ lighting_tween.tween_property(env,"fog_density",.0045 if d.id=="tide" else .0036,.9)
+func _yield_build()->void:
+ entry_slice_peak=maxi(entry_slice_peak,Time.get_ticks_usec()-entry_slice_start)
+ await get_tree().process_frame
+ entry_slice_start=Time.get_ticks_usec()
 func _hazard_material(c:Color,k:float)->ShaderMaterial:
  var m=ShaderMaterial.new();m.shader=preload("res://assets/shaders/chronology_hazard.gdshader");m.set_shader_parameter("tone",c);m.set_shader_parameter("kind",k);return m
 func _factory_panel(at:Vector3,yaw:float,slug:String="factory_window")->void:
@@ -330,22 +424,22 @@ func _build_realm()->void:
  realm_root=Node3D.new();realm_root.name="ActualRealm_"+realm.id;realm_root.position=ORIGIN;add_child(realm_root)
  var c:Color=realm.color
  if Data.extended(realm.id):
-  _build_extended();return
+  await _build_extended();return
  var base=_mat([Color(.17,.25,.30),Color(.14,.27,.19),Color(.30,.16,.095)][Data.REALMS.find(realm)],.82,.14)
  # Existing texture assets (native licensed art) retain original textures.
  var tex= ["gravel_ground_01","forest_leaves_02","cracked_red_ground"][Data.REALMS.find(realm)]
  base.albedo_texture=load("res://assets/textures/frontiers/"+tex+"_Diffuse.jpg");base.uv1_triplanar=true;base.uv1_scale=Vector3(.32,.32,.32)
  var metal=_mat(c.darkened(.68),.36,.65);var glow=_mat(c,.26,.3,1.4)
  terrain_record=Land.build(realm.id,realm_root)
+ await _yield_build()
  for s in [-1,1]:
   _box(realm_root,Vector3(s*29,1,28),Vector3(.8,2,62),metal,true)
  _box(realm_root,Vector3(0,1,59),Vector3(58,2,.8),metal,true)
- _box(realm_root,Vector3(0,1,-3),Vector3(58,2,.8),metal,true)
- var f=_fold(realm_root,Vector3.ZERO,c);_animate_fold(f,1.0)
- _label(realm_root,Vector3(0,5.8,0),"RETURN SEAM",c)
  _label(realm_root,Vector3(0,5,54),realm.name,c)
  _vista(realm_root,base,metal,glow)
- preload("res://scripts/chronology_culture_art.gd").new().build(self)
+ await _yield_build()
+ await preload("res://scripts/chronology_culture_art.gd").new().build(self,true)
+ await _yield_build()
  if realm.id=="clockwork":
   for s in [-1,1]:
    for j in range(4):
@@ -354,7 +448,9 @@ func _build_realm()->void:
     else:dressing.place(realm_root,realm.id,"weathered_boulder",Vector3(s*25,0,z),3.6,.5+j,true)
     dressing.pipe_riser(realm_root,realm.id,Vector3(s*17.8,0,z+2.5),0.0 if s>0 else PI)
     _column(realm_root,Land.point(realm.id,Vector3(s*9,0,z+4)),.8,5.6+j*.6,metal,8)
+    await _yield_build()
   _engine_hall(metal,glow)
+  await _yield_build()
   for z in [13.0,28.0,43.0]:
    var m=_hazard_material(c,0.0);var h=_box(realm_root,Vector3(0,.045,z),Vector3(45,.06,1.75),m).get_child(0) as MeshInstance3D;hazard_meshes.append(h)
  elif realm.id=="verdant":
@@ -365,6 +461,7 @@ func _build_realm()->void:
     _model(realm_root,"quartz-crystal-cluster",Vector3(s*25,0,z+4),Vector3(2.5,3.3,2.5),j*.4)
     if j%2==0:dressing.place(realm_root,realm.id,"ancient_roots",Vector3(s*23,-.24,z-2.8),1.05,j*.65,true)
     else:dressing.place(realm_root,realm.id,"weathered_boulder",Vector3(s*25,0,z-3.0),2.8,j*.7,true)
+    await _yield_build()
   dressing.fern_meadow(realm_root,realm.id)
   for side in [-1,1]:
    var x=side*10.5
@@ -383,6 +480,7 @@ func _build_realm()->void:
     else:dressing.place(realm_root,realm.id,"fort_wall",Vector3(s*24,0,z),5.5,0.0,true)
     dressing.place(realm_root,realm.id,"weathered_boulder",Vector3(s*19,0,z+3),3.0+float(j)*.4,j*.45,true)
     _model(realm_root,"ancient-egyptian-obelisk",Vector3(s*9,0,z+6),Vector3(2.4,11.0,2.4),j*.3)
+    await _yield_build()
   dressing.place(realm_root,realm.id,"fort_gate",Vector3(0,0,54),5.5,PI*.5,true)
   for side in [-1,1]:
    dressing.place(realm_root,realm.id,"fort_wall",Vector3(side*7.2,0,54),5.5,PI*.5,true)
@@ -392,6 +490,7 @@ func _build_realm()->void:
    var m=_hazard_material(c,1.0);var h=_box(realm_root,Vector3(x,.06,31),Vector3(2.8,.06,36),m).get_child(0) as MeshInstance3D;hazard_meshes.append(h)
  # A grounded cultural work alcove near the arrival, outside the ritual
  # route. Unique context, no additional reward/quest state.
+ await _yield_build()
  var q0=Vector2(12.,5.)
  var low=INF;var high=-INF
  for dx in [-1.6,1.6]:
@@ -411,7 +510,9 @@ func _build_realm()->void:
   seals.append({"point":ORIGIN+pos+Vector3.UP*1.85,"body":body,"gem":art,"label":label})
  var trophy=PrismMesh.new();trophy.size=Vector3(1.8,2.8,1.1);_mesh(realm_root,trophy,Vector3(0,2.5,50),glow)
  _label(realm_root,Vector3(0,4.4,50),"RECLAMATION / SEALS + GUARDIAN",c)
+ await _yield_build()
  witness=_spawn("civilian","civilian",realm.witness,realm.witness_name,Vector3(-5,0,8),1.65,75.0,2.0,1.0,0.0,.70)
+ await _yield_build()
  guardian=_spawn("hostile",realm.role,realm.slug,realm.guardian,Vector3(0,0,38),realm.size,realm.hp,realm.speed,realm.reach,realm.damage,realm.windup)
 func _build_extended()->void:
  var ext=Data.extent(realm.id)
@@ -423,6 +524,7 @@ func _build_extended()->void:
  var tex="res://assets/textures/p12b/"+border_skin+"/"
  metal.albedo_texture=load(tex+"Diffuse.jpg");metal.normal_enabled=true;metal.normal_texture=load(tex+"nor_gl.jpg");metal.roughness_texture=load(tex+"Rough.jpg");metal.uv1_triplanar=true;metal.uv1_scale=Vector3(.38,.38,.38)
  terrain_record=Land.build(realm.id,realm_root,second_mesh_cache.get(realm.id,{}))
+ await _yield_build()
  # Bound the authored environment with physical low perimeter walls segmented
  # along the grade, not invisible clipping through a canyon.
  for side in [-1,1]:
@@ -432,15 +534,15 @@ func _build_extended()->void:
    _box(realm_root,Vector3(side*(ext.x-.3),y+1.3,z),Vector3(.65,2.6,5.5),metal,true)
  for j in range(ceili(ext.x*2/5.0)):
   var x=-ext.x+2.5+j*5.
-  for z in [-3.,ext.y]:
+  for z in [ext.y]:
    var y=Land.height(realm.id,x,z)
    _box(realm_root,Vector3(x,y+1.3,z),Vector3(5.3,2.6,.7),metal,true)
- var f=_fold(realm_root,Vector3.ZERO,realm.color);_animate_fold(f,1.0)
- _label(realm_root,Vector3(0,5.8,0),"RETURN SEAM",realm.color)
- if Data.second(realm.id):second_act.build();return
- extension.build()
- preload("res://scripts/chronology_culture_art.gd").new().build(self)
- population.spawn()
+ await _yield_build()
+ if Data.second(realm.id):
+  await second_act.build(true);return
+ await extension.build(true)
+ await preload("res://scripts/chronology_culture_art.gd").new().build(self,true)
+ await population.spawn(true)
 
 func _vista(root:Node3D,base:Material,metal:Material,glow:Material)->void:
  var ri=Data.REALMS.find(realm)
@@ -519,6 +621,25 @@ func _spawn(faction0:String,role0:String,slug0:String,name0:String,p:Vector3,siz
 func _tick_realm(dt:float)->void:
  cooldown=maxf(0,cooldown-dt);hazard_cd=maxf(0,hazard_cd-dt)
  var pos=player.position-ORIGIN
+ # A real continuous crossing, not a position write. During opening the
+ # player can retreat; nothing is awarded for approaching or pressing OPEN.
+ var g:Dictionary=gates.get(realm.id,{})
+ if not crossed_threshold:
+  if absf(pos.x)<3.5 and pos.z>=.1 and (g.is_empty() or g.opening>.76):
+   crossed_threshold=true;entered_once=true;entries+=1;physical_crossings+=1;return_previous=pos.z
+   _apply_realm_lighting(realm)
+   information.emit("ENTER / "+realm.name)
+  elif pos.z< -15.0 or absf(pos.x)>12.0:
+   _leave(true);return
+  else:
+   return_previous=pos.z;return
+ if pos.z< -4.2 and absf(pos.x)<4.0:
+  crossed_threshold=false;exits+=1;return_previous=pos.z
+  if lighting_tween and lighting_tween.is_valid():lighting_tween.kill()
+  frontier._update_lighting(frontier.current_region)
+  information.emit("RETURN TO THE COMMON ROAD")
+  return
+
  var danger=false
  if Data.extended(realm.id):
   if Data.second(realm.id):second_act.tick(dt,pos)
@@ -526,9 +647,8 @@ func _tick_realm(dt:float)->void:
   frontier.recovery=maxf(0,frontier.recovery-dt)
   if frontier.recovery<=0:frontier.hp=minf(frontier.max_hp,frontier.hp+3.0*dt*(1.25 if frontier.profile.realm_rewards.has("tide") else 1.0)*(1.2 if player.upgrades.get("field_balm",false) else 1.0))
   var extent=Data.extent(realm.id)
-  if frontier.hp<=0 or pos.y< -5.5 or absf(pos.x)>extent.x+4.0 or pos.z>extent.y+5.0 or pos.z< -8.0:
+  if frontier.hp<=0 or pos.y< -5.5 or absf(pos.x)>extent.x+4.0 or pos.z>extent.y+5.0 or pos.z< -16.0:
    defeats+=1;_leave(false);return
-  if return_previous>0 and pos.z<=0 and absf(pos.x)<1.95 and pos.y<2.7:_leave(true);return
   return_previous=pos.z;return
  if realm.id=="clockwork":
   for j in range(hazard_meshes.size()):
@@ -553,9 +673,8 @@ func _tick_realm(dt:float)->void:
  if frontier.recovery<=0:frontier.hp=minf(frontier.max_hp,frontier.hp+3.0*dt*(1.25 if frontier.profile.realm_rewards.has("tide") else 1.0)*(1.2 if player.upgrades.get("field_balm",false) else 1.0))
  status_text="%s  •  %d/%d SEALS  •  %s"%[realm.name,seals_found.size(),seals.size(),"RECLAIMED" if claimed else "GUARDIAN DOWN" if guardian_down else "GUARDIAN ACTIVE"]
  frontier.danger_label="MOVE / TEMPORAL HAZARD" if danger else ""
- if frontier.hp<=0 or pos.y< -4.0 or absf(pos.x)>36.0 or pos.z>66.0 or pos.z< -8.0:
+ if frontier.hp<=0 or pos.y< -4.0 or absf(pos.x)>36.0 or pos.z>66.0 or pos.z< -16.0:
   defeats+=1;_leave(false);return
- if return_previous>0 and pos.z<=0 and absf(pos.x)<1.95 and pos.y<2.7:_leave(true);return
  return_previous=pos.z
 
 func _leave(success:bool)->void:
@@ -567,12 +686,18 @@ func _leave(success:bool)->void:
  if is_instance_valid(realm_root):realm_root.queue_free()
  seals.clear();hazard_meshes.clear();seals_found.clear();dressing.clear_placements();terrain_record.clear();extension.reset();second_act.reset()
  if Data.second(realm.id):second_mesh_cache.erase(realm.id)
- active=false;exits+=1
- player.position=gateway_return
- frontier.last_safe=gateway_return+Vector3.UP*.6
+ if gates.has(realm.id):gates[realm.id].requested=false
+ active=false
+ if lighting_tween and lighting_tween.is_valid():lighting_tween.kill()
+ if not success:
+  # Genuine defeat recovery only. Normal return leaves the player's precise
+  # world position unchanged, even across different districts.
+  player.position=gateway_return
+  frontier.last_safe=gateway_return+Vector3.UP*.6
+ crossed_threshold=false;entered_once=false
  frontier.hp=frontier.max_hp if not success else maxf(1,frontier.hp)
  frontier.recovery=0;frontier.danger_label="";frontier._update_lighting(frontier.current_region)
- information.emit("RETURNED TO FRONTIER" if success else "REALM LOST / RETRY AT THE SEAM")
+ information.emit("RETURNED TO COMMON ROAD" if success else "REALM LOST / RETRY AT THE FORTRESS")
  realm={};status_text=""
 func nearest_hostile(from:Vector3)->CharacterBody3D:
  var best:CharacterBody3D
@@ -583,7 +708,7 @@ func nearest_hostile(from:Vector3)->CharacterBody3D:
   if dd<dist:best=a;dist=dd
  return best
 func target_for(a:CharacterBody3D)->Node3D:
- if not active or a.faction!="hostile":return null
+ if not active or not crossed_threshold or a.faction!="hostile":return null
  if a.get_meta("realm_precinct",false):
   if population.target_allowed(a,player) and _flat(a.position,player.position)<14.0 and (a._clear_line(player) or a.state=="chase"):return player
   return null

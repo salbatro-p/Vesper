@@ -28,3 +28,8 @@
 - Updated repository entry point, default version-aware hydration and verification, manifest of all 678 external inputs, current QA runner and archive instructions. No production runtime or APK change.
 - Reconstructed all 1,071 exact P19 Git blobs from the private source and Git object connector; restored and checked all 1,721 archive-manifest files. Missing/corrupt forge texture and divergent overwrite tests rejected as intended; no original save touched.
 - Godot 4.8 fresh native import clean; four current smoke jobs passed (104/104 economy, 8/8 arm, 9/9 monuments, 22/22 original-catalog retention). Original historical 58/63 remains unchanged. See P20_RESTORE_VALIDATION.md.
+
+## P21 — Accord Reach 1.1 QA
+- Connected frontier extends to 480 x 1380 m; nine guarded physical fortress doors, distinct architecture and streamed residents; real road, terrain and collisions.
+- New simple illustrated title, English/Arabic localization and genuine touch controls; authored enemy roles, aim, movement, reactions and attack telegraphs.
+- Native 91/91 connected route, 162/162 fortress checks, 36/36 menu checks, 29/29 tactics, 46/46 second act, 14/14 Chapter I, 16/16 first earned fortress. Historic contracts remain non-green. Native Android export signed and verified; no physical handset validation or AAA acceptance. Restored all 1760 pinned files independently. See P21_VALIDATION.md.

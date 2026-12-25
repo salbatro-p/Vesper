@@ -45,7 +45,7 @@ func marker(q:Vector2,idx:int)->Dictionary:
  var art=r._mesh(r.realm_root,m,pos+Vector3.UP*1.83,glow)
  var title=r._label(r.realm_root,pos+Vector3.UP*3.,r.realm.symbols[idx],r.realm.color,32)
  return {"body":body,"art":art,"label":title,"point":r.ORIGIN+pos+Vector3.UP*1.8}
-func build()->void:
+func build(incremental:bool=false)->void:
  reset()
  var c:Color=r.realm.color
  dark=r._mat(c.darkened(.65),.6,.42);glow=r._mat(c,.24,.28,1.6);success=r._mat(Color(.35,1,.68),.23,.24,1.5)
@@ -109,6 +109,7 @@ func build()->void:
    if faction=="relay":art.workbench(root,support,PI)
    else:art.desk(root,support,"archive" if faction=="cross" else "survey",PI)
    art.lamp(root,support+Vector3.UP*1.9,c,.75,4.2)
+   if incremental:await r._yield_build()
   # Environmental hazards use the same actual ground height and visibly pulse.
   var hazard_pos=Vector2(q.x+(6.0 if i%2==0 else -6.0),q.y+11.)
   if hazard_pos.y<Data.terminal(r.realm.id).y-7.0:
@@ -120,7 +121,9 @@ func build()->void:
    var slug=["rift-Skeleton_Warrior","rift-Skeleton_Mage","frontier-detail-fantasy-giant-with-club"][i]
    var a=r._spawn("hostile",role,slug,["BRONZE WARDEN","EMBER PROPHET","DAWN SENTINEL"][i],Vector3(spawn.x,0,spawn.y),[2.25,2.55,4.0][i],[145.,185.,260.][i],[3.8,2.8,2.5][i],[3.0,9.0,5.0][i],[16.,17.,21.][i],[.85,1.2,1.5][i])
    a.set_meta("second_guard",i);guards[i]=a
- monument_records=Monuments.new().build(r)
+  if incremental:await r._yield_build()
+ monument_records=await Monuments.new().build(r,incremental)
+ if incremental:await r._yield_build()
  var terminal=Data.terminal(r.realm.id)
  var t=at(terminal)
  r._box(root,t+Vector3.UP*.25,Vector3(7.,.50,5.6),floor_skin,true)
@@ -131,7 +134,9 @@ func build()->void:
  receiver_label=r._label(root,t+Vector3.UP*4.5,"ARCHIVE / SEALED",c,32)
  # Living inhabitants: separate speaking witness and keeper(s), genuine
  # imported skeleton/animations. A distinct enemy guards the first two finales.
+ if incremental:await r._yield_build()
  r.witness=r._spawn("civilian","civilian",r.realm.witness,r.realm.witness_name,Vector3(-5,0,8),1.76,75.,2.,1.,0.,.8)
+ if incremental:await r._yield_build()
  if faction!="guard" and not r.claimed:
   var a=r._spawn("hostile","sentinel" if faction=="relay" else "beast","rift-detail-black-humanoid-robot" if faction=="relay" else "frontier-detail-minotaur-creature","THE GRID AUDITOR" if faction=="relay" else "THE CANOPY WARDEN",Vector3(5.5,0,terminal.y-13.),2.75 if faction=="relay" else 3.2,185. if faction=="relay" else 225.,2.8 if faction=="relay" else 4.1,10.0 if faction=="relay" else 3.5,19.0,1.25)
   r.guardian=a;guards[0]=a

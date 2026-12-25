@@ -288,7 +288,7 @@ func _init_terrain()->void:
     _create_hazards()
     horizon_root=Node3D.new();horizon_root.name="VisualGeologicSkyline";add_child(horizon_root)
     for ri in range(3):
-        for side in [-1,1]:horizon_queue.append(Vector2i(ri,side))
+        for side in [-1]:horizon_queue.append(Vector2i(ri,side))
     prepared=true
 func _add_proxy(t:Vector2i)->void:
     var start_us=Time.get_ticks_usec();var start=Map.origin(t)
@@ -324,6 +324,7 @@ func _process(_dt:float)->void:
     if p.x<30.0:
         if not active:_unload_all()
         return
+    if p.z>Map.DEPTH+50.0:return # prewarm the old terrain before a physical return crossing
     var t=Map.tile_at(p)
     if t!=current_tile:
         _update_queue(t)
@@ -379,6 +380,14 @@ func _unload_all()->void:
 func _physics_process(dt:float)->void:
     if not is_instance_valid(player) or realms.active:return
     var p=player.global_position
+    if realms.reach.contains(p):
+        if not active:_enter()
+        if player.is_on_floor():last_safe=p+Vector3.UP*.5
+        current_region=Map.region_index(p.x);southern_zone=true
+        recovery=maxf(0,recovery-dt)
+        if recovery<=0:hp=minf(max_hp,hp+dt*4.0)
+        if hp<=0:_respawn()
+        return
     if p.x>=56.0 and p.z>=0 and p.z<=Map.DEPTH:
         if not active:_enter()
         if p.x>=Map.START_X:

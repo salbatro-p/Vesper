@@ -46,7 +46,7 @@ func beam(parent:Node3D,a:Vector3,b:Vector3,mat:Material,width:float=.09)->Node3
  var n:Node3D=r._box(parent,(a+b)*.5,Vector3(width,width,diff.length()),mat,false)
  n.basis=Basis.looking_at(diff.normalized(),Vector3.UP if absf(diff.normalized().dot(Vector3.UP))<.98 else Vector3.RIGHT)
  return n
-func build()->void:
+func build(incremental:bool=false)->void:
  reset()
  var c:Color=r.realm.color
  metal=skin(c.darkened(.62),.55,.52,"res://assets/textures/frontier_architecture/rusty_metal_sheet_Diffuse.jpg")
@@ -59,9 +59,10 @@ func build()->void:
  light=r._mat(Color(.95,.75,.34),.38,.18,.65)
  success_mat=r._mat(Color(.35,1,.67),.30,.2,1.35)
  match r.realm.id:
-  "tide":build_tide()
-  "mirage":build_mirage()
-  "astral":build_astral()
+  "tide":await build_tide(incremental)
+  "mirage":await build_mirage(incremental)
+  "astral":await build_astral(incremental)
+ if incremental:await r._yield_build()
  var t=D.terminal(r.realm.id)
  var p=local(t)
  # Central archive: a genuine solid foundation, two distinct ring layers
@@ -78,6 +79,7 @@ func build()->void:
   if is_instance_valid(gate):gate.queue_free();gate=null
  # Inhabitants retain imported rigs and visible speech; no hostile king cloned
  # merely to give the new areas an identical fight.
+ if incremental:await r._yield_build()
  r.witness=r._spawn("civilian","civilian",r.realm.witness,r.realm.witness_name,Vector3(-5,0,8),1.65,75.,2.,1.,0.,.7)
 
 func scenery(slug:String,p:Vector3,size0:Vector3,yaw:float=0.0)->Node3D:
@@ -107,7 +109,7 @@ func roofed_gallery(center:Vector2,width:float,length0:float,material:Material)-
  r._box(r.realm_root,Vector3(center.x,y+4.18,center.y),Vector3(width,.40,length0),ivory,true)
  r._box(r.realm_root,Vector3(center.x,y+4.63,center.y),Vector3(width*.73,.44,length0*.96),material,true)
  r.world.field_art.realm_gallery(r.realm_root,r.realm.id,center,y)
-func build_tide()->void:
+func build_tide(incremental:bool=false)->void:
  var water=ShaderMaterial.new();water.shader=preload("res://assets/shaders/tide_archive_water.gdshader")
  for i in range(2):
   var z=[31.,60.][i]
@@ -147,12 +149,14 @@ func build_tide()->void:
   for side in [-1,1]:
    r._box(r.realm_root,Vector3(side*39.4,.3,z),Vector3(.8,4.8,15.4),metal,true)
   for bank in [-1,1]:r._label(r.realm_root,local(Vector2(34,z+bank*8.),2.4),"RESCUE RAMP",r.realm.color,22)
+  if incremental:await r._yield_build()
  # Flooded docks, grounded ship silhouette and a coastal beacon create
  # an immediately distinguishable skyline. These are outside the playable boundary.
  scenery("cargo-container-ship",Vector3(-54,-2.8,49),Vector3(13,12,46),-.13)
  scenery("red-lighthouse",Vector3(48,9,77),Vector3(6,19,6),0)
  for side in [-1,1]:
   roofed_gallery(Vector2(side*29,43),9.,11.,metal)
+  if incremental:await r._yield_build()
   for j in range(3):
    var p=local(Vector2(side*31,12.+j*3.5))
    scenery("harbor-mooring-bollard",p+Vector3.UP*.6,Vector3(1.15,1.2,.85),j*.4)
@@ -170,7 +174,7 @@ func build_tide()->void:
  # Lintel supported by both colonnades, central archive access stays open.
  r._box(r.realm_root,Vector3(0,7.1,88),Vector3(42,.6,2.8),ivory,true)
 
-func build_mirage()->void:
+func build_mirage(incremental:bool=false)->void:
  # Angled library wings and stone colonnades surround courtyards.
  # Each lens beam is physically oriented toward a visible receiver.
  for i in range(3):
@@ -200,11 +204,13 @@ func build_mirage()->void:
     # perimeter buttress row. No collision flags are disabled.
     r.dressing.place(r.realm_root,r.realm.id,"fort_wall",Vector3(side*42.3,0,q.y+float(j)*6.8),4.2,0,true)
   r.dressing.place(r.realm_root,r.realm.id,"weathered_boulder",Vector3(q.x*1.65,0,q.y+8),3.3,.8*i,true)
+  if incremental:await r._yield_build()
  # Roofed wings, actual colonnades and ancient carved stone markers rather
  # than an empty, repeated arena. Side architecture frames the active lenses.
  for side in [-1,1]:
   for z in [13.,35.,59.,78.]:
    roofed_gallery(Vector2(side*33,z),9,10.8,ivory)
+   if incremental:await r._yield_build()
   scenery("ancient-egyptian-obelisk",Vector3(side*47,9,68),Vector3(4.2,18,4.2),.25*side)
   scenery("ancient-ruins",Vector3(side*49,4.5,96),Vector3(13,10,18),.4*side)
  # Real chamber door: a visible collision slab in a portal. Side passages
@@ -239,7 +245,7 @@ func set_lens(i:int,step:int)->void:
   ready=true
  else:ready=false
 
-func build_astral()->void:
+func build_astral(incremental:bool=false)->void:
  # Gradual uphill terrain is authored by the native mesh, with surveyed
  # star stations and low stone windbreaks at protected clearings.
  for i in range(3):
@@ -259,10 +265,12 @@ func build_astral()->void:
   for j in range(3):
    var at=local(Vector2((-1 if j%2==0 else 1)*(20.+j*4.),q.y-8+j*5))
    r.dressing.place(r.realm_root,r.realm.id,"weathered_boulder",at,5.4+j*1.4,.6*j,true,false)
+  if incremental:await r._yield_build()
  # Snow line observatory installations, actual shelters and instrument wings.
  for side in [-1,1]:
   roofed_gallery(Vector2(side*22,38),8.,10.5,metal)
   roofed_gallery(Vector2(side*22,89),8.,11.5,metal)
+  if incremental:await r._yield_build()
   var at=local(Vector2(side*26,102))
   scenery("satellite-dish-antenna",at+Vector3.UP*3.2,Vector3(6.8,6.4,7.4),side*.8)
   scenery("satellite-dish-antenna",Vector3(side*44,18,106),Vector3(14,11,12),side*.4)
@@ -354,14 +362,14 @@ func tick(dt:float,pos:Vector3)->void:
    var exposed=pos.z>17 and pos.z<100 and absf(pos.x)<11 and pos.y<L.height(r.realm.id,pos.x,pos.z)+2.0
    var sheltered=false
    for n in nodes:
-    if Vector2(pos.x,pos.z).distance_to(Vector2(n.point.x-r.ORIGIN.x,n.point.z))<3.9:sheltered=true
+    if Vector2(pos.x,pos.z).distance_to(Vector2(n.point.x-r.ORIGIN.x,n.point.z-r.ORIGIN.z))<3.9:sheltered=true
    if wind_phase>5.2 and exposed and not sheltered:
     gusts+=1;msg="CROSSWIND / BRACE OR SHELTER"
     # Player acceleration competes with this real capped velocity impulse.
     r.player.realm_flow=Vector2((1.55*sin(r.clock*.65)+.55)*(.35 if r.frontier.profile.has_realm_tool("ridge_harness") else 1.0),0.)
    if scan>=0:
     var n=nodes[scan]
-    if Vector2(pos.x,pos.z).distance_to(Vector2(n.point.x-r.ORIGIN.x,n.point.z))>3.9:
+    if Vector2(pos.x,pos.z).distance_to(Vector2(n.point.x-r.ORIGIN.x,n.point.z-r.ORIGIN.z))>3.9:
      n.label.text="STAR "+str(scan+1)+" / RESTART";scan=-1;scan_time=0.;failures+=1
     else:
      scan_time+=dt;n.label.text="CALIBRATING "+str(int(minf(scan_time/3.2,1.)*100.))+"%"

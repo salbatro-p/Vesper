@@ -214,11 +214,16 @@ func actor_fell(a:CharacterBody3D)->void:
 func patrol_target(a:CharacterBody3D)->Vector3:
  if a.faction=="ally":
   return player.global_position+player.global_basis.x*(2.35 if a.role=="beast" else 1.9)+player.global_basis.z*2.6
- var d=Enc.get_def(a.expedition_id)
- var phase=a.patrol_phase*.33+float(d.x)*.08
- var dest=a.patrol_center+Vector3(cos(phase)*a.patrol_radius,0,sin(phase)*a.patrol_radius)
  if _flat(a.position,a.patrol_center)>a.return_radius:return a.patrol_center
- return dest
+ # Discrete watch posts, with role-specific pacing and deterministic heading.
+ # A patrol need not constantly circle. This also gives the player time to
+ # read its silhouette and choose an approach.
+ var interval:=5.0 if a.role=="sentinel" else 6.7 if a.role=="giant" else 3.8
+ var step:=floori(a.patrol_phase/interval)%4
+ var d=Enc.get_def(a.expedition_id)
+ var heading:=float(d.get("x",0.0))*.08+float(step)*PI*.5
+ var radius:float=a.patrol_radius*(.72 if a.role=="sentinel" else .9)
+ return a.patrol_center+Vector3(cos(heading)*radius,0,sin(heading)*radius)
 func nearest_hostile(from:Vector3)->CharacterBody3D:
  var best:CharacterBody3D;var dist=INF
  for a in actors.values():

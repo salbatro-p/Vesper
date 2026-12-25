@@ -33,3 +33,6 @@ native fixture actions: it is **not** the continuous clean New Game campaign.
 Record full New Game → Chapter I/II → finale and save/relaunch separately,
 as well as real handset installation and sustained touch gameplay. A native
 headless step-time benchmark is not Android GPU frame rate.
+
+## P21 — Current QA checkpoint
+Use docs/RESTORE_ACCORD_REACH_1_1.md and the default p21 runner. All historical tests remain unchanged; run p19 separately for comparison. See P21_VALIDATION.md for evidence and limitations. Never count old failed or timed-out jobs as pass; successor tests prove only their actual covered behavior.

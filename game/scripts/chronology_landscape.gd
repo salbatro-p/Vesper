@@ -191,8 +191,11 @@ static func material(id:String)->ShaderMaterial:
   m.set_shader_parameter("plaza_albedo",load("res://assets/textures/p12b/"+recipe[3]+"/Diffuse.jpg"))
   m.set_shader_parameter("plaza_normal",load("res://assets/textures/p12b/"+recipe[3]+"/nor_gl.jpg"))
   m.set_shader_parameter("culture",["tide","mirage","astral","stormworks","silva","embervault"].find(id)%3+1)
-  m.set_shader_parameter("ground_tint",Color(1.0,1.0,1.0))
-  m.set_shader_parameter("path_tint",Color(1.0,1.0,1.0))
+  var local_ground:Color={"tide":Color(.76,.81,.76),"mirage":Color(.61,.53,.43),"astral":Color(.64,.71,.81)}.get(id,Color.WHITE)
+  var local_path:Color={"tide":Color(.72,.76,.72),"mirage":Color(.67,.58,.47),"astral":Color(.67,.74,.82)}.get(id,Color.WHITE)
+  m.set_shader_parameter("ground_tint",local_ground)
+  m.set_shader_parameter("path_tint",local_path)
+  m.set_shader_parameter("plaza_tint",local_path)
   m.set_shader_parameter("ground_scale",1.35 if id=="tide" else 1.7 if id=="mirage" else 1.1)
   if Data.second(id):
    # The native raster review exposed inappropriate pale cobbles in the

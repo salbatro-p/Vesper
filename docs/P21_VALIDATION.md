@@ -1,0 +1,14 @@
+# P21 validation — development candidate, not production acceptance
+## Native evidence
+- Godot 4.8 clean export-project import, signed APK and zip alignment/archive checks; runtime APK audit 12/12. APK package org.vesper.signalzero.qa11, Android 7+ arm64. Physical phone not tested; separate application preserves earlier install/save.
+- Menu: 36/36 native functionality/Arabic, 38/38 native visual checks. 144/144 artifact label/detail entries localized; some dynamic in-world text still English. Title image is original illustration, not an in-engine scene. Native screenshots label it accordingly.
+- Fortress: 162/162 native gates, hinge motors, colliders, guard visibility/streaming and crossing; nine different styles, 18 guards, 12 streamed road residents, six road stations.
+- Integrated reach: 91/91, 2969.895m ordinary movement, nine physical entries and returns, zero defeat/recovery/teleport. Initial pose and prerequisites are fixture data. CPU step p95 6.454ms p99 13.14ms max 384.959ms; individual build slices remain costly. Not GPU frame times. Visual 8/8 native screenshots.
+- Chapter I: 14/14 clean New Story through beacon and independent Continue. First earned fortress: 16/16 from Free Exploration, 1127.191m, actual archive tasks, guard, OPEN, guardian, seals and Chronometer, walk out and save. These are separate journeys.
+- Second act: 46/46, 954.924m, three physical realm entries and exits, 14 hits, three mechanics and persisted nine truths; old prerequisites were preseeded. Not one full campaign.
+- Enemy tactics: 29/29, native role-specific motion, aim commitment, warning/attack/recovery. Rift entry 11/11, frontier 17/17 (2 hostile hits), guardian 9/9, prior behavior 5/5; actual 3-wave Rift route 7 kills and reward, but optimized long-range route took zero hostile hits. Balance still open.
+- Reconstruction verified 1760 pinned files, 680 installed from the private source, zero differences.
+## Inherited tests
+The original historical suite is preserved, including failures. See docs/qa/p21/inherited-regression.json for actual job results at checkpoint time. Some old contracts target removed title topology, old portal dictionaries, old sector counts/material identities or asset cache; the newer successor gates prove only the behaviors they exercise. Other failures (especially hazards and older realm routes) require updated native scenario verification. Do not erase failed results or call the full suite green.
+## Remaining release blockers
+Full clean uninterrupted New Game through all nine realms; verification of old realm mechanics and hazards via new real paths; loading hitches and sustained mobile GPU/thermal/controls; complete Arabic coverage, multiple phone sizes/accessibility; populated interiors, higher art/gameplay density, animation polish, combat challenge. No claim of AAA equivalence to reference. No user original save modified. 

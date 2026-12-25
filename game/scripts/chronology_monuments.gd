@@ -172,7 +172,7 @@ func roadside(id:String)->void:
      r._column(root,altar,.65,2.9,masonry,9);ring(altar+Vector3.UP*2.45,.86,.09,trim)
      ring(altar+Vector3.UP*2.72,.72,.06,glow)
  if id=="stormworks":batches("RoadsideInsulatorDetail",decorative,trim)
-func build(owner0:Node3D)->Array[Dictionary]:
+func build(owner0:Node3D,incremental:bool=false)->Array[Dictionary]:
  r=owner0;records=[];root=Node3D.new();root.name="P19Monuments";r.realm_root.add_child(root)
  var art=r.world.field_art;var id:String=r.realm.id
  if id=="stormworks":
@@ -193,6 +193,7 @@ func build(owner0:Node3D)->Array[Dictionary]:
    if id=="stormworks":storm(at,i,side)
    elif id=="silva":silva(at,i,side)
    else:ember(at,i,side)
+   if incremental:await r._yield_build()
  var hero_count=root.get_child_count()
  var horizon=Node3D.new();horizon.name="LandscapeVista";root.add_child(horizon);var original=root;root=horizon
  skyline(id,Data.extent(id));roadside(id);root=original

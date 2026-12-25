@@ -32,7 +32,7 @@ var court_cover:Node3D
 func setup(owner0:Node3D)->void:r=owner0
 func reset()->void:
  contract={};members.clear();contacts.clear();killed.clear();selected=null;shield=null;shield_link=null;shield_linked=false;shield_recharge=0.;earned=false;local_hits=0;protected_attempts=0;station=null;station_label=null;station_selected=false;pacified=false;survey_active=false;survey_time=0.0;survey_resets=0;court_cover=null
-func spawn()->void:
+func spawn(incremental:bool=false)->void:
  reset()
  contract=CONTRACTS.get(r.realm.id,{})
  if contract.is_empty():return
@@ -41,10 +41,12 @@ func spawn()->void:
  var keeper=r._spawn("civilian","civilian","rift-detail-factory-worker-character" if r.realm.id=="tide" else "rift-detail-female-elf-warrior" if r.realm.id=="mirage" else "rift-detail-fantasy-dwarf-king",contract.keeper,Vector3(q.x,0,q.y),1.82,75.,1.0,1.,0.,.8)
  keeper.set_meta("realm_resident",true);contacts["keeper"]=keeper
  keeper._tint_art(keeper.art,r.realm.color.lightened(.45))
+ if incremental:await r._yield_build()
  q=contract.history
  var historian=r._spawn("civilian","civilian","rift-detail-fantasy-dwarf-king" if r.realm.id=="tide" else "rift-detail-factory-worker-character" if r.realm.id=="mirage" else "rift-detail-female-elf-warrior",contract.historian,Vector3(q.x,0,q.y),1.73,75.,1.0,1.,0.,.8)
  historian.set_meta("realm_resident",true);contacts["historian"]=historian
  historian._tint_art(historian.art,r.realm.color.lightened(.70))
+ if incremental:await r._yield_build()
  if not earned:
   for d in contract.enemies:
    var p:Vector2=d.pos
@@ -61,6 +63,7 @@ func spawn()->void:
     var cylinder=CylinderMesh.new();cylinder.height=1.;cylinder.top_radius=.026;cylinder.bottom_radius=.026;cylinder.radial_segments=8
     var lm=r.player.power_fx.material(Color(1,.73,.27),.26)
     shield_link=r._mesh(r.realm_root,cylinder,Vector3.ZERO,lm);shield_link.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+   if incremental:await r._yield_build()
  # Art and information establish a real identifiable local exploration pocket.
  build_court()
 func build_court()->void:
@@ -141,7 +144,7 @@ func build_court()->void:
 
 func inside(pos:Vector3,margin:float=0.)->bool:
  if contract.is_empty():return false
- return contract.region.grow(margin).has_point(Vector2(pos.x-r.ORIGIN.x,pos.z))
+ return contract.region.grow(margin).has_point(Vector2(pos.x-r.ORIGIN.x,pos.z-r.ORIGIN.z))
 func target_allowed(a:Node3D,target:Node3D)->bool:
  return inside(a.position,1.) and inside(target.position,1.0) and absf(a.position.y-target.position.y)<3.2
 func constrain(a:CharacterBody3D,wish:Vector3,dt:float)->Vector3:

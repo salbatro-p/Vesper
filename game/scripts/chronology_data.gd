@@ -32,9 +32,27 @@ static func extent(id:String)->Vector2:return get_realm(id).get("extent",Vector2
 static func terminal(id:String)->Vector2:return get_realm(id).get("terminal",Vector2(0,50))
 static func extended(id:String)->bool:return get_realm(id).has("style")
 static func second(id:String)->bool:return get_realm(id).get("chapter",1)==2
-static func gate_pos(d:Dictionary)->Vector3:
+# Original gates are recorded for historical comparisons only.
+static func legacy_gate_pos(d:Dictionary)->Vector3:
  var x=float(d.x);var z=float(d.get("gate_z",Map.south_route_z(x)+8.0))
  return Map.world_point(x,z)
+# Three physical districts side by side, connected by shared terrain, not
+# teleports. All entrances face +Z and retain their own earned requirements.
+static func gate_pos(d:Dictionary)->Vector3:
+ var i=ALL_REALMS.find(d)
+ if i<0:return Vector3.ZERO
+ return Vector3([156.0,316.0,476.0][i%3],0.,[700.0,940.0,1180.0][i/3])
+static func missing_requirements(d:Dictionary,anomalies:Dictionary,rewards:Dictionary,southline:Dictionary={},concord:String="")->Array[String]:
+ var missing:Array[String]=[]
+ for id in d.req:
+  if not anomalies.has(id):missing.append(String(id).replace("_"," ").capitalize())
+ if d.has("previous") and not rewards.has(d.previous):missing.append(get_realm(d.previous).name)
+ if d.has("southline_req"):
+  if not southline.has(d.southline_req):missing.append(String(d.southline_req).replace("_"," ").capitalize())
+  if concord not in ["shelter","reunite","free"]:missing.append("Concord covenant")
+  for core in REALMS:
+   if not rewards.has(core.id) and not missing.has(core.name):missing.append(core.name)
+ return missing
 static func get_realm(id:String)->Dictionary:
  for d in ALL_REALMS:
   if d.id==id:return d

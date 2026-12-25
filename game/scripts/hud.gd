@@ -1,6 +1,19 @@
 extends Control
 ## Vesper-specific touch UX. A contextual primary power, radial selection chips, dynamic joystick.
 const VaultPreview=preload("res://scripts/vault_preview.gd")
+const Locale=preload("res://scripts/vesper_locale.gd")
+var locale=Locale.new()
+var frontdoor_page:="home"
+var pause_settings:=false
+var locale_notice:=""
+var title_stats_best:=0
+var arabic_font:Font
+var title_art:Texture2D
+var menu_focus_buttons:Array[Button]=[]
+var menu_touch_index:=-1
+var menu_touch_target:Button
+var menu_touch_suppress_until:=0
+
 var vault_preview_instances:Array=[]
 const VaultCatalog=preload("res://scripts/vault.gd")
 const FrontierRelicArt=preload("res://scripts/frontier_relic_art.gd")
@@ -33,6 +46,9 @@ var realm_testimony:=""
 var realm_contract_state:="FIELDWORK"
 var realm_guardian:=Vector3.INF
 var realm_status:=""
+var reach_objective:=""
+var bidi_fraction_regex:RegEx
+var reach_name:=""
 var realm_name:=""
 var realm_color:=Color.CYAN
 var frontier_relic_images:Array[Texture2D]=[]
@@ -164,6 +180,13 @@ func _ready()->void:
     title_font=load("res://assets/fonts/BarlowCondensed.ttf")
     if font==null:font=ThemeDB.fallback_font
     if title_font==null:title_font=font
+    arabic_font=load("res://assets/fonts/NotoSansArabic-Regular.ttf")
+    title_art=load("res://assets/ui/vesper_accord_title.jpg")
+    if arabic_font!=null:
+        var body_fallbacks:Array[Font]=font.fallbacks.duplicate()
+        if not body_fallbacks.has(arabic_font):body_fallbacks.append(arabic_font);font.fallbacks=body_fallbacks
+        var title_fallbacks:Array[Font]=title_font.fallbacks.duplicate()
+        if not title_fallbacks.has(arabic_font):title_fallbacks.append(arabic_font);title_font.fallbacks=title_fallbacks
     var gradient:=Gradient.new()
     gradient.offsets=PackedFloat32Array([0.0,.28,.53,1.0])
     gradient.colors=PackedColorArray([Color(.012,.035,.050,.97),Color(.012,.035,.050,.92),Color(.012,.035,.050,.37),Color(.012,.035,.050,0)])
@@ -194,12 +217,14 @@ func _style(bg:Color, border:Color, thickness:int=1)->StyleBoxFlat:
 
 func _button(text:String, pos:Vector2, extent:Vector2, action:Callable, primary:bool=false)->Button:
     var b:=Button.new()
-    b.text=text
+    b.text=locale.text(text)
+    b.text_direction=Control.TEXT_DIRECTION_AUTO
+    b.layout_direction=Control.LAYOUT_DIRECTION_RTL if locale.is_arabic() else Control.LAYOUT_DIRECTION_LTR
     b.position=pos
     b.size=extent
     b.clip_text=true
-    b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-    b.add_theme_font_override("font",title_font)
+    b.alignment=HORIZONTAL_ALIGNMENT_RIGHT if locale.is_arabic() else HORIZONTAL_ALIGNMENT_LEFT
+    b.add_theme_font_override("font",arabic_font if locale.is_arabic() and arabic_font!=null else title_font)
     b.add_theme_font_size_override("font_size",23)
     b.add_theme_constant_override("h_separation",12)
     b.add_theme_constant_override("icon_max_width",44)
@@ -273,9 +298,84 @@ func _flash_toggle()->void:
     flash_requested.emit(low_flash)
     show_state(state)
 
+func _frontdoor_set(page:String)->void:
+    locale_notice=""
+    frontdoor_page=page
+    if page=="stats":
+        var trial=ConfigFile.new()
+        title_stats_best=rush_best
+        if trial.load("user://vesper_surge.cfg")==OK:title_stats_best=int(trial.get_value("trial","best",0))
+    show_state("menu")
+func _language_switch()->void:
+    var target="en" if locale.is_arabic() else "ar"
+    locale_notice="LANGUAGE SAVED" if locale.set_language(target) else "COULD NOT SAVE LANGUAGE"
+    wrap_cache.clear()
+    show_state(state)
+func _pause_config()->void:
+    pause_settings=not pause_settings
+    locale_notice=""
+    show_state("pause")
+func _frontdoor_button(text:String, y:float, action:Callable, emphasized:bool=false)->Button:
+    var width=minf(420.,design_size.x*.58)
+    var b=_button(text,Vector2((design_size.x-width)*.5,y),Vector2(width,54),action,emphasized)
+    b.icon=null
+    b.alignment=HORIZONTAL_ALIGNMENT_CENTER
+    b.add_theme_font_override("font",arabic_font if locale.is_arabic() and arabic_font!=null else font)
+    b.add_theme_font_size_override("font_size",27 if locale.is_arabic() else 25)
+    b.add_theme_color_override("font_color",AMBER if emphasized else PALE)
+    b.add_theme_color_override("font_hover_color",AMBER)
+    b.add_theme_color_override("font_pressed_color",AMBER)
+    b.add_theme_color_override("font_focus_color",AMBER)
+    var base:=StyleBoxEmpty.new()
+    b.add_theme_stylebox_override("normal",base)
+    var active:=StyleBoxFlat.new()
+    active.bg_color=Color(.012,.028,.04,.36)
+    active.border_width_top=1
+    active.border_width_bottom=1
+    active.border_color=Color(.91,.64,.36,.72)
+    b.add_theme_stylebox_override("hover",active)
+    b.add_theme_stylebox_override("pressed",active)
+    var focused:=active.duplicate() as StyleBoxFlat
+    focused.bg_color=Color(.02,.05,.07,.25)
+    b.add_theme_stylebox_override("focus",focused)
+    menu_focus_buttons.append(b)
+    return b
+func _menu_rows(rows:Array, center_y:float)->void:
+    var step=minf(65.,(design_size.y-265.)/maxf(1.,rows.size()))
+    step=maxf(step,55.)
+    var y=center_y-(rows.size()-1)*step*.5
+    for row in rows:
+        _frontdoor_button(str(row[0]),y,row[1],bool(row[2]) if row.size()>2 else false)
+        y+=step
+    for i in range(menu_focus_buttons.size()):
+        var b=menu_focus_buttons[i]
+        b.focus_neighbor_top=b.get_path_to(menu_focus_buttons[posmod(i-1,menu_focus_buttons.size())])
+        b.focus_neighbor_bottom=b.get_path_to(menu_focus_buttons[(i+1)%menu_focus_buttons.size()])
+func _title_rows()->void:
+    var rows:Array=[]
+    match frontdoor_page:
+        "home":
+            rows=[["PLAY",func():_frontdoor_set("play"),true],["SETTINGS",func():_frontdoor_set("settings")],["STATS",func():_frontdoor_set("stats")],["EXIT",func():_frontdoor_set("exit")]]
+        "play":
+            if can_continue:
+                rows.append(["CONTINUE JOURNEY",func():continue_requested.emit(),true])
+                rows.append(["NEW STORY",func():start_requested.emit(true)])
+            else:
+                rows.append(["BEGIN JOURNEY",func():start_requested.emit(true),true])
+            rows.append_array([["FREE EXPLORATION",func():start_requested.emit(false)],["SURGE TRIAL  /  90S",func():rush_requested.emit()],["RIFT INCURSION",func():rift_requested.emit()],["BACK",func():_frontdoor_set("home")]])
+        "settings":
+            rows=[["LANGUAGE / "+("ARABIC" if locale.is_arabic() else "ENGLISH"),_language_switch,true],["QUALITY / "+("CINEMATIC" if quality else "BALANCED"),_toggle_quality],["EFFECTS / "+("REDUCED FLASH" if low_flash else "FULL"),_flash_toggle],["BACK",func():_frontdoor_set("home")]]
+        "stats":
+            rows=[["ECHO VAULT",func():vault_requested.emit(),true],["BACK",func():_frontdoor_set("home")]]
+        "exit":
+            rows=[["BACK",func():_frontdoor_set("home"),true],["EXIT GAME",func():get_tree().quit()]]
+    _menu_rows(rows,design_size.y*(.72 if frontdoor_page=="stats" else .60 if frontdoor_page=="play" else .55)-28.)
 func show_state(next:String)->void:
+    var old=state
+    if next=="menu" and old!="menu":frontdoor_page="home";locale_notice=""
+    if next=="pause" and old!="pause":pause_settings=false;locale_notice=""
     if next=="vault" and state!="vault":vault_page=0;vault_notice="";vault_notice_time=0.
-    if next=="frontier_map" and state!="frontier_map":frontier_archive=false;frontier_page=0
+    if next=="frontier_map" and state!="frontier_map":frontier_archive=false;frontier_page=3 if frontier_pos.z>=640.0 and realm_data.is_empty() else 0
     state=next
     if next=="menu":notice_time=0;action_notice="";line_time=0
     if next=="vault" and DisplayServer.get_name()!="headless":
@@ -292,6 +392,8 @@ func show_state(next:String)->void:
             ui.remove_child(b)
             b.queue_free()
     menu_buttons.clear()
+    menu_focus_buttons.clear()
+    menu_touch_index=-1;menu_touch_target=null
     touch_move=-1;touch_look=-1;touch_primary=-1;touch_hook=-1
     if player!=null:player.move_touch=Vector2.ZERO
     var w=design_size.x
@@ -300,45 +402,37 @@ func show_state(next:String)->void:
     var x=70.0
     var bw=minf(390,w*.41)
     if next=="menu":
-        var card_width=(w-100.0)/4.0
-        var cy=h-146.0
-        var card_size=Vector2(card_width-12,97)
-        if can_continue:
-            _button("CONTINUE JOURNEY",Vector2(44,cy),card_size,func():continue_requested.emit(),true)
-            _button("NEW STORY",Vector2(44,h-204),Vector2(235,47),func():start_requested.emit(true))
-            _button("FREE EXPLORATION",Vector2(44+card_width,cy),card_size,func():start_requested.emit(false))
-            _button("QUALITY / "+("CINEMATIC" if quality else "BALANCED"),Vector2(w-302,24),Vector2(270,46),_toggle_quality)
-            _button("SURGE TRIAL  /  90S",Vector2(44+card_width*2,cy),card_size,func():rush_requested.emit())
-        else:
-            _button("BEGIN JOURNEY",Vector2(44,cy),card_size,func():start_requested.emit(true),true)
-            _button("FREE EXPLORATION",Vector2(44+card_width,cy),card_size,func():start_requested.emit(false))
-            _button("QUALITY / "+("CINEMATIC" if quality else "BALANCED"),Vector2(w-302,24),Vector2(270,46),_toggle_quality)
-            _button("SURGE TRIAL  /  90S",Vector2(44+card_width*2,cy),card_size,func():rush_requested.emit())
-        _button("ECHO VAULT",Vector2(w-542,24),Vector2(225,46),func():vault_requested.emit())
-        _button("RIFT INCURSION",Vector2(44+card_width*3,cy),card_size,func():rift_requested.emit())
+        _title_rows()
     elif next=="intro":
         _button("SKIP TRANSMISSION   ›",Vector2(w-286,h-82),Vector2(250,45),func():intro_skip.emit())
     elif next=="pause":
-        _button("RESUME SIGNAL     ›",Vector2(w*.5-190,h*.36),Vector2(380,56),func():resume_requested.emit(),true)
-        _button("GRAPHICS  /  "+("CINEMATIC" if quality else "BALANCED"),Vector2(w*.5-190,h*.36+68),Vector2(380,52),_toggle_quality)
-        _button("WITNESS JOURNAL",Vector2(w*.5-190,h*.36+132),Vector2(380,52),func():journal_requested.emit())
-        _button("ECHO VAULT",Vector2(w*.5-190,h*.36+196),Vector2(380,52),func():vault_requested.emit())
-        _button("RETURN TO TITLE",Vector2(w*.5-190,h*.36+260),Vector2(380,52),func():menu_requested.emit())
+        if pause_settings:
+            _menu_rows([["LANGUAGE / "+("ARABIC" if locale.is_arabic() else "ENGLISH"),_language_switch,true],["QUALITY / "+("CINEMATIC" if quality else "BALANCED"),_toggle_quality],["EFFECTS / "+("REDUCED FLASH" if low_flash else "FULL"),_flash_toggle],["BACK",_pause_config]],h*.57-20)
+        else:
+            _button("RESUME SIGNAL     ›",Vector2(w*.5-190,h*.36),Vector2(380,56),func():resume_requested.emit(),true)
+            _button("SETTINGS",Vector2(w*.5-190,h*.36+68),Vector2(380,52),_pause_config)
+            _button("WITNESS JOURNAL",Vector2(w*.5-190,h*.36+132),Vector2(380,52),func():journal_requested.emit())
+            _button("ECHO VAULT",Vector2(w*.5-190,h*.36+196),Vector2(380,52),func():vault_requested.emit())
+            _button("RETURN TO TITLE",Vector2(w*.5-190,h*.36+260),Vector2(380,52),func():menu_requested.emit())
     elif next=="frontier_map":
         if frontier_page==2:
             var roww=minf(374.,w*.30)
             var rowh=minf(75.,(h-200.)/float(Chronology.ALL_REALMS.size()))
             for i in range(Chronology.ALL_REALMS.size()):
                 var d=Chronology.ALL_REALMS[i]
-                var state0="TRUTH RESTORED" if frontier_realms.has(d.id) else "SEAM ACCESSIBLE" if Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord) else "SEALED"
+                var state0="TRUTH RESTORED" if frontier_realms.has(d.id) else "FORTRESS CLEARED" if Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord) else "SEALED"
                 var label=("%02d  "%(i+1))+str(d.name)+"\n"+state0
                 var b=_button(label,Vector2(34,108+i*rowh),Vector2(roww,rowh-9),func():_world_inspect(i),i==world_selection)
                 b.icon=null;b.add_theme_font_size_override("font_size",15);b.add_theme_stylebox_override("normal",_style(Color(.09,.17,.19) if i==world_selection else Color(.035,.065,.086),d.color if i==world_selection else Color(.18,.28,.33),2))
-        var start=w-862.
-        _button("MAP" if frontier_page!=0 else "MAP / ACTIVE",Vector2(start,h-60),Vector2(162,44),func():_map_page(0),frontier_page==0)
-        var relic_tab=_button("RELIC ARCHIVE",Vector2(start+174,h-60),Vector2(173,44),func():_map_page(1),frontier_page==1);relic_tab.add_theme_font_size_override("font_size",16)
-        _button("WORLDS / %d"%Chronology.ALL_REALMS.size(),Vector2(start+359,h-60),Vector2(188,44),func():_map_page(2),frontier_page==2)
-        _button("RETURN TO PLAY",Vector2(w-302,h-60),Vector2(270,44),func():journal_close_requested.emit(),true)
+        var tabs=[["MAP",0],["RELIC ARCHIVE",1],["WORLDS",2],["FORTRESSES",3]]
+        var button_w=minf(168.,(w-310.)/4.-12.)
+        var start=w-(button_w+10.)*4.-252.
+        for i in range(4):
+            var tab=tabs[i];var page:int=tab[1]
+            var btn=_button(tab[0],Vector2(start+i*(button_w+10),h-60),Vector2(button_w,44),func():_map_page(page),frontier_page==page)
+            btn.icon=null;btn.alignment=HORIZONTAL_ALIGNMENT_CENTER;btn.add_theme_font_size_override("font_size",16)
+        var back=_button("BACK TO PLAY",Vector2(w-237,h-60),Vector2(205,44),func():journal_close_requested.emit(),true)
+        back.icon=null;back.alignment=HORIZONTAL_ALIGNMENT_CENTER;back.add_theme_font_size_override("font_size",17)
     elif next=="journal":
         _button("BACK TO SIGNAL  ›",Vector2(w-250,h-70),Vector2(224,48),func():journal_close_requested.emit(),true)
     elif next=="rift_end":
@@ -408,6 +502,7 @@ func _process(delta:float)->void:
     queue_redraw()
 
 func _wrap_lines(text:String,width:float,fontsize:int)->Array[String]:
+    text=locale.text(text)
     var key=[text,roundi(width),fontsize]
     if wrap_cache.has(key):return wrap_cache[key]
     var lines:Array[String]=[]
@@ -421,24 +516,41 @@ func _wrap_lines(text:String,width:float,fontsize:int)->Array[String]:
     if wrap_cache.size()>=96:wrap_cache.clear()
     wrap_cache[key]=lines
     return lines
+func _contains_arabic(text:String)->bool:
+    for i in range(text.length()):
+        var c=text.unicode_at(i)
+        if c>=0x600 and c<=0x6ff:return true
+    return false
 func _paragraph(text:String,position:Vector2,width:float,fontsize:int,color:Color)->float:
     var lines=_wrap_lines(text,width,fontsize)
     var y=position.y
     for l in lines:
-        draw_string(font,Vector2(position.x,y),l,HORIZONTAL_ALIGNMENT_LEFT,-1,fontsize,color)
+        var rtl=locale.is_arabic() and _contains_arabic(l)
+        draw_string(font,Vector2(position.x,y),l,HORIZONTAL_ALIGNMENT_RIGHT if rtl else HORIZONTAL_ALIGNMENT_LEFT,width if rtl else -1,fontsize,color)
         y+=fontsize*1.25
     return y
 
+func _display_text(source:String)->String:
+    var localized=locale.text(source)
+    if not locale.is_arabic():return localized
+    if bidi_fraction_regex==null:
+        bidi_fraction_regex=RegEx.new();bidi_fraction_regex.compile("[0-9٠-٩]+\\s*/\\s*[0-9٠-٩]+")
+    # Left-to-right numeric fractions are isolated inside RTL prose, so 1/9
+    # cannot look like 9/1. Keep stored translation strings unchanged.
+    return bidi_fraction_regex.sub(localized,String.chr(0x2066)+"$0"+String.chr(0x2069),true)
 func _label(pos:Vector2,text:String,fs:int,c:Color=PALE,large:bool=false)->void:
+    text=_display_text(text)
     draw_string(title_font if large else font,pos,text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,c)
 
 func _fit(pos:Vector2,text:String,fs:int,width:float,c:Color=PALE,large:bool=false)->void:
+    text=locale.text(text)
     var f=title_font if large else font
     var used=fs
-    while used>12 and f.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,used).x>width:used-=1
+    while used>12 and f.get_string_size(_display_text(text),HORIZONTAL_ALIGNMENT_LEFT,-1,used).x>width:used-=1
     _label(pos,text,used,c,large)
 func _center(pos:Vector2,text:String,fs:int,c:Color=PALE)->void:
-    var s=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs)
+    text=locale.text(text)
+    var s=font.get_string_size(_display_text(text),HORIZONTAL_ALIGNMENT_LEFT,-1,fs)
     _label(pos-Vector2(s.x/2,0),text,fs,c)
 
 func _panel(rect:Rect2,bg:Color=PANEL,border:Color=Color(.28,.52,.53,.7))->void:
@@ -474,34 +586,69 @@ func _chip_center(i:int)->Vector2:
 func _pause_center()->Vector2:return Vector2(design_size.x-45,43)
 func _journal_center()->Vector2:return Vector2(design_size.x*.5,42)
 func _listen_center()->Vector2:return Vector2(design_size.x-107,design_size.y-345)
+func _fortress_prompt()->bool:return interaction_available and interaction_label in ["CHECK REQUIREMENTS","REQUEST ENTRY","OPEN"]
+func _fortress_prompt_rect()->Rect2:
+    return Rect2(design_size*.5+Vector2(54.,24.),Vector2(222.,66.))
 func _hook_center()->Vector2:return Vector2(design_size.x-107,design_size.y-241)
 
+func _draw_frontdoor(w:float,h:float)->void:
+    # Original painted title key art: not a gameplay render. Fit a single compressed
+    # texture by cover crop; title imagery is independent of streamed terrain.
+    # The restrained nine-node chronology insignia is still live vector UI.
+    if title_art!=null:
+        var ts=title_art.get_size()
+        var cover=maxf(w/ts.x,h/ts.y)
+        var span=Vector2(w,h)/cover
+        draw_texture_rect_region(title_art,Rect2(0,0,w,h),Rect2((ts-span)*.5,span))
+        draw_rect(Rect2(0,0,w,h),Color(.005,.010,.022,.18))
+    else:
+        draw_rect(Rect2(0,0,w,h),Color(.005,.010,.022,.74))
+    var center=Vector2(w*.5,h*.53)
+    var radius=minf(265.,h*.38)
+    draw_circle(center,radius+5,Color(.004,.012,.022,.36))
+    for r in [radius,radius*.85,radius*.39]:
+        draw_arc(center,r,0,TAU,128,Color(.51,.74,.79,.12),1.4,true)
+    for i in range(9):
+        var a=-PI*.5+TAU*i/9
+        var u=Vector2.from_angle(a)
+        var v=Vector2.from_angle(a+TAU*4/9.)
+        draw_line(center+u*radius*.85,center+v*radius*.85,Color(.39,.65,.69,.055),1.,true)
+        draw_circle(center+u*radius,2.6,Color(.84,.62,.38,.24))
+    draw_line(Vector2(w*.5-132,69),Vector2(w*.5+132,69),Color(.75,.52,.30,.44),1.,true)
+    var t=title_font.get_string_size("V E S P E R",HORIZONTAL_ALIGNMENT_LEFT,-1,68)
+    draw_string(title_font,Vector2(w*.5-t.x*.5,139),"V E S P E R",HORIZONTAL_ALIGNMENT_LEFT,-1,68,PALE)
+    _center(Vector2(w*.5,171),"SIGNAL ZERO",17,AMBER)
+    if frontdoor_page=="home":
+        _center(Vector2(w*.5,h-91),"NINE WORLDS. ONE FRACTURED HISTORY.",14,MUTED)
+    elif frontdoor_page=="play":
+        _center(Vector2(w*.5,212),"SELECT MODE",14,MUTED)
+    elif frontdoor_page=="settings":
+        _center(Vector2(w*.5,209),"SETTINGS",16,MUTED)
+        if not locale_notice.is_empty():_center(Vector2(w*.5,h-110),locale_notice,15,MINT)
+    elif frontdoor_page=="stats":
+        _center(Vector2(w*.5,209),"STATS",16,MUTED)
+        var ty=h*.42
+        _center(Vector2(w*.5,ty-47),"RELICS INSTALLED   %d / %d"%[vault_owned.size(),vault_items.size()],21,PALE)
+        _center(Vector2(w*.5,ty-4),"ECHO SHARDS   %d"%vault_credits,21,AMBER)
+        _center(Vector2(w*.5,ty+39),"PERSONAL BEST  %08d"%title_stats_best,20,PALE)
+    elif frontdoor_page=="exit":
+        _center(Vector2(w*.5,260),"ARE YOU SURE?",22,AMBER)
+    _center(Vector2(w*.5,h-42),"OFFLINE ADVENTURE",11,Color(.63,.72,.76,.64))
+    _label(Vector2(w-105,33),"ACCORD",12,Color(.63,.72,.76,.64))
 func _draw()->void:
     if font==null:return
     draw_set_transform(ui_offset,0.,Vector2.ONE*ui_scale)
     var w=design_size.x;var h=design_size.y
-    if state=="menu" or state=="ending":
-        # Cinematic left panel that still reveals a new port city, not full translucent stock buttons.
+    if state=="menu":
+        _draw_frontdoor(w,h)
+        return
+    if state=="ending":
         draw_texture_rect(menu_gradient,Rect2(Vector2.ZERO,design_size),false)
-        draw_rect(Rect2(0,0,w,5),AMBER)
-        _label(Vector2(48,47),"ECHO SYSTEMS   /   SIGNAL 04:17",15,MINT)
-        draw_line(Vector2(48,60),Vector2(290,60),Color(.38,.78,.74,.55),1,true)
+        _label(Vector2(48,47),"VESPER",26,AMBER,true)
         _label(Vector2(43,h*.27),"VESPER",108,PALE,true)
-        _label(Vector2(51,h*.34),"S I G N A L   Z E R O",27,AMBER,true)
-        if state=="menu":
-            _paragraph("At 04:17, gravity failed. The harbour remembers the silence. You remember the voice.",Vector2(51,h*.42),minf(470,w*.43),20,PALE)
-            _label(Vector2(51,h*.54),"NINE WORLDS. ONE FRACTURED HISTORY.",15,AMBER)
-            draw_rect(Rect2(0,h-174,w,174),Color(.006,.016,.027,.92))
-            draw_line(Vector2(0,h-174),Vector2(w,h-174),Color(.28,.59,.61,.55),1,true)
-            var cw=(w-100.0)/4.0
-            for i in range(4):
-                var x=44+i*cw
-                _label(Vector2(x+14,h-153),["01  /  CAMPAIGN","02  /  OPEN WORLD","03  /  SURGE TRIAL","04  /  RIFT BATTLE"][i],13,MUTED)
-            _label(Vector2(44,h-19),"VESPER   /   CHRONOLOGY    •    OFFLINE ADVENTURE",14,MUTED)
-            _label(Vector2(w-246,h-19),"THE CITY IS LISTENING.",17,PALE,true)
-        else:
-            _paragraph(ending_copy,Vector2(72,h*.45),minf(490,w*.45),23,PALE)
-            _label(Vector2(72,h*.56),"CHAPTER 01 COMPLETE  /  THE WORLDS AWAIT",21,MINT)
+        _label(Vector2(51,h*.34),"SIGNAL ZERO",27,AMBER,true)
+        _paragraph(ending_copy,Vector2(72,h*.45),minf(490,w*.45),23,PALE)
+        _label(Vector2(72,h*.56),"CHAPTER 01 COMPLETE  /  THE WORLDS AWAIT",21,MINT)
         return
     if state=="vault":
         _draw_vault(w,h)
@@ -531,6 +678,7 @@ func _draw()->void:
         return
     if state=="frontier_map":
         if frontier_page==2:_draw_world_ledger(w,h)
+        elif frontier_page==3:_draw_reach_map(w,h)
         elif frontier_archive:_draw_relic_archive(w,h)
         else:_draw_frontier_map(w,h)
         return
@@ -566,8 +714,9 @@ func _draw()->void:
         draw_rect(Rect2(Vector2.ZERO,design_size),Color(.008,.025,.036,.82))
         _panel(Rect2(w*.5-224,h*.14,448,h*.79),Color(.011,.028,.042,.94),Color(.38,.65,.63,.78))
         draw_rect(Rect2(w*.5-224,h*.14,448,3),MINT)
-        _center(Vector2(w*.5,h*.22),"SIGNAL PAUSED",28,MINT)
+        _center(Vector2(w*.5,h*.22),"SETTINGS" if pause_settings else "SIGNAL PAUSED",28,MINT)
         _center(Vector2(w*.5,h*.30),"Your journey is preserved",17,PALE)
+        if pause_settings and not locale_notice.is_empty():_center(Vector2(w*.5,h*.88),locale_notice,14,MINT)
         return
     if state!="play" or player==null:return
     var c=Vector2(w*.5,h*.5)
@@ -575,8 +724,8 @@ func _draw()->void:
     var zone_color:Color=realm_color if frontier_mode and not realm_name.is_empty() else FrontierMap.REGIONS[clampi(frontier_region,0,2)].color if frontier_mode else MINT
     _panel(Rect2(22,20,300 if frontier_mode else 367,78 if not frontier_mode else 65),Color(.015,.035,.048,.82),zone_color.darkened(.45))
     if frontier_mode:draw_rect(Rect2(22,28,3,48),zone_color)
-    _label(Vector2(40,43),"CHRONOLOGY  /  ECHO WORLD" if frontier_mode and not realm_name.is_empty() else "FRONTIERS  /  EXPEDITION" if frontier_mode else "THE BREACH   /   RIFT INCURSION" if rift_mode else "BREAKWATER   /   SURGE" if rush_mode else "QUAY 07     /     RELAY NETWORK",14,MUTED)
-    _fit(Vector2(40,70),(realm_name if frontier_mode and not realm_name.is_empty() else (["SALTWORKS REACH","IRIS TERRACES","SUNFALL RIDGE"][frontier_region] if frontier_southern else str(FrontierMap.REGIONS[frontier_region].name)) if frontier_region>=0 else "EAST GATE") if frontier_mode else ("WAVE %d / %d   •   %d HOSTILES"%[rift_wave,rift_max_wave,rift_remaining]) if rift_mode else ("TIME %02d  /  COMBO ×%d"%[ceili(rush_time),rush_multiplier] if rush_started else "FIRST CAST STARTS THE TRIAL") if rush_mode else objective,19,267. if frontier_mode else 333.,PALE)
+    _label(Vector2(40,43),"OBJECTIVE" if not reach_objective.is_empty() else "CHRONOLOGY  /  ECHO WORLD" if frontier_mode and not realm_name.is_empty() else "FRONTIERS  /  EXPEDITION" if frontier_mode else "THE BREACH   /   RIFT INCURSION" if rift_mode else "BREAKWATER   /   SURGE" if rush_mode else "QUAY 07     /     RELAY NETWORK",14,MUTED)
+    _fit(Vector2(40,70),reach_objective if not reach_objective.is_empty() else (realm_name if frontier_mode and not realm_name.is_empty() else (["SALTWORKS REACH","IRIS TERRACES","SUNFALL RIDGE"][frontier_region] if frontier_southern else str(FrontierMap.REGIONS[frontier_region].name)) if frontier_region>=0 else "EAST GATE") if frontier_mode else ("WAVE %d / %d   •   %d HOSTILES"%[rift_wave,rift_max_wave,rift_remaining]) if rift_mode else ("TIME %02d  /  COMBO ×%d"%[ceili(rush_time),rush_multiplier] if rush_started else "FIRST CAST STARTS THE TRIAL") if rush_mode else objective,19,267. if frontier_mode else 333.,PALE)
     for i in range(5 if rush_mode else 3):
         draw_rect(Rect2(40+i*32,75 if frontier_mode else 80,24,3 if frontier_mode else 4),MINT if (bool(rush_marks[i]) if rush_mode else i<=frontier_region if frontier_mode else i<rift_wave if rift_mode else i<relay_count) else Color(.24,.34,.37))
     _panel(Rect2(w-264,20,178,58),Color(.02,.055,.07,.82),Color(.27,.50,.51,.72))
@@ -599,11 +748,11 @@ func _draw()->void:
         _label(Vector2(229,109),"%d/%d"%[ceili(frontier_hp),int(frontier_max_hp)],13,MINT)
         draw_rect(Rect2(36,116,272,6),Color(.17,.20,.28))
         draw_rect(Rect2(36,116,272*clampf(frontier_hp/frontier_max_hp,0,1),6),MINT.lerp(Color(1,.24,.15),1-frontier_hp/frontier_max_hp))
-        _fit(Vector2(36,142),realm_status.split("  •  ",true,1)[1] if not realm_status.is_empty() and "  •  " in realm_status else "RELICS %d/9   ·   TRUTHS %d/9"%[owned,frontier_realms.size()],13,272.,PALE)
+        _fit(Vector2(36,142),reach_name if not reach_name.is_empty() else realm_status.split("  •  ",true,1)[1] if not realm_status.is_empty() and "  •  " in realm_status else "RELICS %d/9   ·   TRUTHS %d/9"%[owned,frontier_realms.size()],13,272.,PALE)
         if not expedition_instrument.is_empty():
             _panel(Rect2(30,154,305,29),Color(.012,.028,.045,.85),AMBER)
             _fit(Vector2(40,174),expedition_instrument,12,286.,AMBER,true)
-        var companion="RETURN THROUGH THE SEAM" if frontier_mode and not realm_name.is_empty() else "SCOUT ACTIVE" if frontier_scout else "WARDEN ACTIVE" if frontier_warden else "SIGNAL RESTORED" if frontier_complete else "%d/%d DISCOVERED"%[frontier_discovered.size(),FrontierMap.POIS.size()]
+        var companion="RETURN TO ROAD" if frontier_mode and not realm_name.is_empty() else "SCOUT ACTIVE" if frontier_scout else "WARDEN ACTIVE" if frontier_warden else "SIGNAL RESTORED" if frontier_complete else "%d/%d DISCOVERED"%[frontier_discovered.size(),FrontierMap.POIS.size()]
         _label(Vector2(36,157),companion,11,zone_color)
         if not frontier_danger.is_empty():
             _panel(Rect2(22,170,300,29),Color(.13,.054,.025,.90),AMBER)
@@ -735,11 +884,24 @@ func _draw()->void:
         _center(v+Vector2(0,32),player.ability_names[i],10,col)
     var hc=_hook_center()
     draw_circle(hc,30,PANEL);draw_arc(hc,29,0,TAU,36,Color(.48,.85,1),1.8,true);_icon(hc-Vector2(0,4),2,17,Color(.48,.85,1));_center(hc+Vector2(0,20),"HOOK",10,MUTED)
-    if interaction_available:
+    if _fortress_prompt():
+        var r=_fortress_prompt_rect();var icon=r.position+Vector2(27.,26.)
+        _panel(Rect2(r.position+Vector2(20,3),Vector2(r.size.x-20,44)),Color(.07,.075,.08,.91),Color(.86,.70,.42,.84))
+        draw_circle(icon,25,Color(.055,.06,.068,.96));draw_arc(icon,25,0,TAU,48,AMBER,2.8,true)
+        # Door silhouette, not one of the combat power glyphs.
+        draw_rect(Rect2(icon+Vector2(-10,-13),Vector2(22,26)),Color(.92,.87,.75),false,1.8)
+        draw_colored_polygon(PackedVector2Array([icon+Vector2(-7,-11),icon+Vector2(5,-7),icon+Vector2(5,12),icon+Vector2(-7,9)]),PALE)
+        draw_circle(icon+Vector2(2,1),1.6,INK)
+        var localized=locale.text(interaction_label)
+        var fs=19
+        while fs>12 and font.get_string_size(localized,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x>154.:fs-=1
+        _center(r.position+Vector2(127,31),localized,fs,PALE)
+        _center(r.position+Vector2(127,63),"INTERACT / R",12,AMBER)
+    elif interaction_available:
         var lc=_listen_center()
         _panel(Rect2(lc-Vector2(91,29),Vector2(182,58)),Color(.10,.13,.15,.95),AMBER)
         var fsize=16 if frontier_mode else 19
-        while fsize>11 and font.get_string_size(interaction_label,HORIZONTAL_ALIGNMENT_LEFT,-1,fsize).x>168:fsize-=1
+        while fsize>11 and font.get_string_size(locale.text(interaction_label),HORIZONTAL_ALIGNMENT_LEFT,-1,fsize).x>168:fsize-=1
         _center(lc+Vector2(0,2),interaction_label,fsize,AMBER)
         _center(lc+Vector2(0,21),("EXPEDITION  /  R" if frontier_mode else "WITNESS  /  R"),11,PALE)
     var jump=Vector2(112,h-250)
@@ -798,7 +960,7 @@ func _draw_vault(w:float,h:float)->void:
         draw_line(Vector2(x+16,rect.end.y-95),Vector2(rect.end.x-16,rect.end.y-95),Color(.23,.38,.44,.72),1,true)
         _label(Vector2(x+16,rect.end.y-72),"INSTALLED" if owned else "%d SHARDS"%int(item.cost),16,teal if owned else bronze)
         var state0="ACTIVE" if owned else "SEALED" if sealed else "AFFORDABLE" if vault_credits>=int(item.cost) else "INSUFFICIENT"
-        var txtwidth=font.get_string_size(state0,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
+        var txtwidth=font.get_string_size(locale.text(state0),HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
         _label(Vector2(rect.end.x-16-txtwidth,rect.end.y-72),state0,12,teal if owned else MUTED)
     var upcoming:Dictionary={}
     for item in vault_items:
@@ -863,7 +1025,7 @@ func _draw_world_ledger(w:float,h:float)->void:
         var can_enter=Chronology.eligible(d0,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord)
         var col=d0.color if can_enter else MUTED
         draw_rect(Rect2(34,yy,3,rowh-9),d0.color if restored or can_enter else Color(.2,.28,.32))
-        var state0="TRUTH RESTORED" if restored else "SEAM ACCESSIBLE" if can_enter else "SEALED"
+        var state0="TRUTH RESTORED" if restored else "FORTRESS CLEARED" if can_enter else "SEALED"
         _label(Vector2(44,yy+rowh-14),state0,10,col)
     var d=Chronology.ALL_REALMS[clampi(world_selection,0,Chronology.ALL_REALMS.size()-1)]
     var right=34+roww+25.
@@ -874,12 +1036,12 @@ func _draw_world_ledger(w:float,h:float)->void:
     _fit(Vector2(right+26,142),str(d.name),31,panel.size.x-100,PALE,true)
     _label(Vector2(right+26,165),str(d.era),13,d.color)
     var restored=frontier_realms.has(d.id);var accessible=Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord)
-    var status="TRUTH RESTORED" if restored else "AVAILABLE / DISCOVER THE SEAM" if accessible else "SEALED / COMPLETE REQUIREMENTS"
+    var status="TRUTH RESTORED" if restored else "AVAILABLE / WALK TO FORTRESS" if accessible else "SEALED / COMPLETE REQUIREMENTS"
     _label(Vector2(right+26,197),status,15,MINT if restored else AMBER)
     var nexty=_paragraph(str(d.lore),Vector2(right+26,225),panel.size.x-52,16,PALE)
     nexty=maxf(nexty+9,296.)
     var at=Chronology.gate_pos(d)
-    _label(Vector2(right+26,nexty),"SEAM COORDINATES  X %dm  •  Z %dm"%[int(at.x),int(at.z)],13,MUTED)
+    _label(Vector2(right+26,nexty),"FORTRESS COORDINATES  X %dm  •  Z %dm"%[int(at.x),int(at.z)],13,MUTED)
     nexty+=23.
     var needs=PackedStringArray()
     for id in d.req:
@@ -917,6 +1079,33 @@ func _draw_world_ledger(w:float,h:float)->void:
     _label(Vector2(34,h-26),"6 CORE + 3 SECOND ACT TRUTHS  /  LIVING ACCORD",12,MUTED)
 
 func _input(event:InputEvent)->void:
+    # Native touch menus are deliberately independent of Android's mouse emulation.
+    # Otherwise a synthetic mouse release can activate the next page's button.
+    if event is InputEventMouseButton and event.device==InputEvent.DEVICE_ID_EMULATION and (state!="play" or Time.get_ticks_msec()<menu_touch_suppress_until):
+        get_viewport().set_input_as_handled();return
+    if event is InputEventScreenTouch and state!="play" and not menu_buttons.is_empty():
+        if event.pressed and menu_touch_index<0:
+            for b in menu_buttons:
+                if not is_instance_valid(b) or b.disabled or not b.is_visible_in_tree() or not b.get_global_rect().has_point(event.position):continue
+                menu_touch_index=event.index;menu_touch_target=b
+                b.grab_focus();b.button_down.emit()
+                get_viewport().set_input_as_handled();return
+        elif not event.pressed and event.index==menu_touch_index:
+            var b=menu_touch_target
+            menu_touch_target=null;menu_touch_index=-1
+            menu_touch_suppress_until=Time.get_ticks_msec()+180
+            if is_instance_valid(b):
+                b.button_up.emit()
+                if not event.canceled and not b.disabled and b.get_global_rect().has_point(event.position):b.pressed.emit()
+            get_viewport().set_input_as_handled();return
+    if event is InputEventScreenDrag and event.index==menu_touch_index:
+        get_viewport().set_input_as_handled();return
+    if state=="menu" and event.is_action_pressed("pause") and frontdoor_page!="home":
+        _frontdoor_set("home");get_viewport().set_input_as_handled();return
+    if state=="pause" and event.is_action_pressed("pause"):
+        if pause_settings:_pause_config()
+        else:resume_requested.emit()
+        get_viewport().set_input_as_handled();return
     if state=="vault" and event is InputEventScreenDrag:
         var q=to_design(event.position)
         for i in range(vault_preview_instances.size()):
@@ -939,7 +1128,9 @@ func _input(event:InputEvent)->void:
         if event.pressed:
             if not rift_mode and not rush_mode and point.distance_to(_journal_center())<74 and absf(point.y-_journal_center().y)<27:
                 journal_requested.emit();get_viewport().set_input_as_handled();return
-            if interaction_available and absf(point.x-_listen_center().x)<91 and absf(point.y-_listen_center().y)<33:
+            if _fortress_prompt() and _fortress_prompt_rect().has_point(point):
+                listen_requested.emit();get_viewport().set_input_as_handled();return
+            if interaction_available and not _fortress_prompt() and absf(point.x-_listen_center().x)<91 and absf(point.y-_listen_center().y)<33:
                 listen_requested.emit();get_viewport().set_input_as_handled();return
             if point.distance_to(Vector2(112,design_size.y-250))<39:
                 player.jump_requested=true;get_viewport().set_input_as_handled();return
@@ -1022,7 +1213,7 @@ func _draw_realm_map(w:float,h:float)->void:
         for j in range(10):
             var z=10.+j*10.;var a=convert.call(-ext.x,z);var b=convert.call(ext.x,z)
             draw_line(a,b,Color(.55,.70,.92,.26),1,true)
-    var gate=convert.call(0,0);draw_circle(gate,8,realm_color);_center(gate+Vector2(0,18),"RETURN SEAM",12,PALE)
+    var gate=convert.call(0,0);draw_circle(gate,8,realm_color);_center(gate+Vector2(0,18),"RETURN TO ROAD",12,PALE)
     for i in range(realm_data.sites.size()):
         var q:Vector2=realm_data.sites[i];var at=convert.call(q.x,q.y)
         draw_circle(at,7,MINT if realm_seals.has(i) else AMBER);_center(at+Vector2(0,-13),str(realm_data.symbols[i]),12,PALE)
@@ -1153,13 +1344,12 @@ func _draw_frontier_map(w:float,h:float)->void:
             var recorded=frontier_southline.has(d.id)
             _fit(lower+Vector2(12,48+i*19),("✓ " if recorded else "◇ ")+d.name,11,200,MINT if recorded else PALE)
         _label(lower+Vector2(12,174),"%d / 6  •  COVENANT"%frontier_southline.size(),13,AMBER)
-    for d in Chronology.ALL_REALMS:
-        var p0=Chronology.gate_pos(d);var at=_map_pos(p0.x,p0.z,area)
-        var ready=Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord)
-        var tint=d.color if ready else MUTED
-        var shape=PackedVector2Array([at+Vector2(0,-7),at+Vector2(6,0),at+Vector2(0,7),at+Vector2(-6,0),at+Vector2(0,-7)])
-        draw_polyline(shape,tint,2.0,true)
-        _center(at+Vector2(0,20),"✓ "+d.id.to_upper() if frontier_realms.has(d.id) else d.id.to_upper() if ready else "LOCK • "+d.id.to_upper(),10,tint)
+    # The old atlas still covers its actual surveyed 480×640m terrain.
+    # Physical Reach destinations are on a dedicated next map, not squeezed
+    # into old coordinates or drawn outside this map.
+    var join=_map_pos(316.,640.,area)
+    draw_line(join-Vector2(0,15),join+Vector2(0,5),AMBER,3,true)
+    _center(join+Vector2(0,15),"TO THE NINE FORTRESSES",12,AMBER)
     var concord_at=_map_pos(318.0,287.0,area)
     draw_circle(concord_at,7,AMBER if frontier_realms.size()>=Chronology.REALMS.size() else MUTED)
     _center(concord_at+Vector2(0,20),"CONCORD / "+("SEALED %d/%d"%[frontier_realms.size(),Chronology.REALMS.size()] if frontier_realms.size()<Chronology.REALMS.size() else frontier_concord.to_upper() if not frontier_concord.is_empty() else "CHOOSE"),10,PALE)
@@ -1180,6 +1370,56 @@ func _draw_frontier_map(w:float,h:float)->void:
     _label(area.position+Vector2(8,area.size.y+45),"WORLD ARRAYS %d/3 / RECORDS %d/3  •  "%[frontier_arrays.size(),frontier_records.size()]+"SCOUT: "+("ACTIVE" if frontier_scout else "WARDEN ACTIVE" if frontier_warden else "BOND AT SWITCHYARD OR SHRINE"),12,MINT)
     _fit(Vector2(35,h-26),"◆ DISCOVERED  •  ? UNKNOWN  •  TERRAIN RELIEF",12,w-905.,MINT)
 
+
+func _draw_reach_map(w:float,h:float)->void:
+    draw_rect(Rect2(Vector2.ZERO,design_size),Color(.009,.019,.030,.99))
+    draw_rect(Rect2(0,0,w,5),AMBER)
+    _label(Vector2(34,47),"ACCORD REACH / THE NINE FORTRESSES",30,PALE,true)
+    _label(Vector2(35,77),"ONE CONTINUOUS WORLD  •  WALK THE COMMON ROAD",15,MINT)
+    var area_h=h-194.
+    var area_w=area_h*(480./740.)
+    var area=Rect2(Vector2((w-area_w)*.5,107.),Vector2(area_w,area_h))
+    _panel(area,Color(.055,.087,.085),MUTED.darkened(.28))
+    var point=func(x:float,z:float)->Vector2:return area.position+Vector2((x-76.)/480.,(z-640.)/740.)*area.size
+    for x in [82.,236.,396.,550.]:
+        draw_line(point.call(x,640.),point.call(x,1380.),Color(.58,.55,.42,.68),2.4,true)
+    for z in [680.,920.,1160.]:
+        draw_line(point.call(76.,z),point.call(556.,z),Color(.65,.59,.43,.8),2.4,true)
+    for d in Chronology.ALL_REALMS:
+        var at=Chronology.gate_pos(d);var ext=Chronology.extent(d.id)
+        var a=point.call(at.x-ext.x,at.z);var b=point.call(at.x+ext.x,at.z+ext.y)
+        var available=Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord)
+        var col=d.color if available or frontier_realms.has(d.id) else MUTED.darkened(.22)
+        var box=Rect2(a,b-a)
+        draw_rect(box,Color(col.r,col.g,col.b,.14));draw_rect(box,col,false,1.8)
+        var gate=point.call(at.x,at.z);draw_circle(gate,5,AMBER if available else MUTED)
+        _realm_mark(box.get_center(),d.id,12,col)
+        var marker="%02d"%(Chronology.ALL_REALMS.find(d)+1)
+        _center(box.get_center()+Vector2(0,23),marker,12,PALE)
+    var join=point.call(316.,640.)
+    _center(join-Vector2(0,6),"FRONTIER ROAD",12,AMBER)
+    var left=Vector2(34,111);var maxw=area.position.x-57.
+    _label(left+Vector2(0,13),"FORTRESS ACCESS",17,AMBER,true)
+    _paragraph("Reach the door on foot. The guards check your earned records before they allow you to open it.",left+Vector2(0,38),maxw,15,PALE)
+    _label(left+Vector2(0,132),"● OPEN AFTER GUARD CHECK",13,MINT)
+    _label(left+Vector2(0,156),"◇ LOCKED / TASKS REQUIRED",13,MUTED)
+    _label(left+Vector2(0,195),"DISTANCE TO YOUR DESTINATIONS",13,AMBER)
+    var right=Vector2(area.end.x+20.,111.)
+    var rightw=w-right.x-30.
+    for i in range(9):
+        var d=Chronology.ALL_REALMS[i];var y=right.y+i*(area_h/9.)
+        var at=Chronology.gate_pos(d)
+        var available=Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord)
+        var done=frontier_realms.has(d.id)
+        var c=d.color if done or available else MUTED
+        _fit(Vector2(right.x,y+16),"%02d  "%(i+1)+locale.text(d.name),17,rightw,c,true)
+        var distance=roundi(Vector2(frontier_pos.x-at.x,frontier_pos.z-at.z).length())
+        var status="TRUTH RESTORED" if done else "REQUEST ENTRY" if available else "FORTRESS LOCKED"
+        _fit(Vector2(right.x,y+34),locale.text(status)+"   •   %dm"%distance,13,rightw,PALE if available else MUTED)
+        draw_line(Vector2(right.x,y+43),Vector2(w-30.,y+43),Color(.3,.4,.42,.22),1)
+    var here=point.call(clampf(frontier_pos.x,76.,556.),clampf(frontier_pos.z,640.,1380.))
+    draw_circle(here,6,AMBER);draw_arc(here,10.,0,TAU,24,PALE,2,true)
+    _center(here+Vector2(0,16),"YOU" if frontier_pos.z>=640. else "SOUTH OF ROAD",12,AMBER)
 
 func _draw_relic_archive(w:float,h:float)->void:
     if frontier_relic_images.is_empty():

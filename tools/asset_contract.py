@@ -6,15 +6,16 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKPOINTS = {
+    "accord-reach-1.1": ("reach_manifest.json", "VESPER-Accord-Reach-1.1.0-QA/"),
     "accord-1.0": ("accord_manifest.json", "VESPER-Accord-1.0.0-QA/"),
     "chronology-0.9": ("baseline_manifest.json", "Vesper-Chronology-0.9.0-QA/"),
 }
-DEFAULT = "accord-1.0"
+DEFAULT = "accord-reach-1.1"
 
 
 def add_checkpoint(parser: argparse.ArgumentParser):
     parser.add_argument("--checkpoint", choices=CHECKPOINTS, default=DEFAULT,
-                        help="Select the pinned asset snapshot (default: current Accord).")
+                        help="Select the pinned asset snapshot (default: current Accord Reach).")
 
 
 def sha(path):

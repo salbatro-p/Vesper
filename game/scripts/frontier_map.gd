@@ -78,7 +78,7 @@ static func southline_distance(x:float,z:float)->float:
     var p=Vector2(x,z)
     var d=minf(absf(z-southline_route_z(x,0)),absf(z-southline_route_z(x,1)))
     for px in SOUTHLINE_PASSES:
-        d=minf(d,_segment_dist(p,Vector2(px,south_route_z(px)),Vector2(px,SECOND_GATE_Z+3.0)))
+        d=minf(d,_segment_dist(p,Vector2(px,south_route_z(px)),Vector2(px,DEPTH)))
     for poi in SOUTHLINE_POIS:
         var branch=0 if poi.z<480.0 else 1
         d=minf(d,_segment_dist(p,Vector2(poi.x,southline_route_z(poi.x,branch)),Vector2(poi.x,poi.z)))
@@ -166,7 +166,7 @@ static func _natural_ungraded(x:float,z:float)->float:
         for px in SOUTHLINE_PASSES:pass_dist=minf(pass_dist,absf(x-px))
         edge*=lerpf(1.0,smoothstep(5.0,17.0,pass_dist),smoothstep(300.0,313.0,z))
         edge*=1.0-smoothstep(321.0,346.0,z)
-        edge+=15.0*smoothstep(624.0,640.0,z)
+        edge+=15.0*smoothstep(624.0,640.0,z)*smoothstep(5.0,19.0,pass_dist)
     # Preserve existing landform until the former southern edge, then open
     # three walkable passes in the escarpment. Real collision uses this height.
     if z>146.0:

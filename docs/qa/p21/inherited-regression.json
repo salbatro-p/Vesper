@@ -1,0 +1,578 @@
+[
+  {
+    "task": "frontiers/frontier_survival_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 46.02,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Atlas opened via existing journal action\nPASS Atlas returns to uninterrupted exploration\nFRONTIER_SURVIVAL_ROUTE 15/15 distance_m=720.725863829255 discovered=9 builds=108 unloads=93 peak=25 max_build_us=40324 max_prop_us=28657 max_proxy_us=8438 max_warm_us=10424 max_frame_work_us=40590 pending_props=0 hazards=11"
+  },
+  {
+    "task": "frontiers/warden_earned_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 52.89,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Crown Array synced and expedition completed\nPASS finale reward emitted exactly once\nWARDEN_EARNED_EXPEDITION_ROUTE 23/23 walk_m=768.980186149478 casts=13 hostile_hits=0 player_hits=17 hp=176.333333333333 max=200.0 arrays=3"
+  },
+  {
+    "task": "frontiers/expedition_normal_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 56.96,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Crown Array synced and expedition completed\nPASS finale reward emitted exactly once\nEXPEDITION_NORMAL_ROUTE 17/17 walk_m=730.315016627312 casts=11 hostile_hits=0 player_hits=14 hp=156.333333333333 max=180.0 arrays=3"
+  },
+  {
+    "task": "frontiers/unarmed_bypass",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 35.76,
+    "failures": [],
+    "errors": [],
+    "summary": "PRECISE_STATIC port-container-crane triangles=11999\nQUAY_DECOR_BATCH instances=201 multimesh_groups=17\nUNARMED_SAFE_ROUTE true distance=594.801729261875 player=(536.1583, 8.00079, 73.5721) health=120.0 falls_or_defeats=0 powers_hit=0 visited=3"
+  },
+  {
+    "task": "p11a/extended_route",
+    "group": "historical",
+    "rc": 7,
+    "seconds": 10.96,
+    "failures": [
+      "FAIL tide distinct real ritual alignment",
+      "FAIL mirage distinct real ritual alignment",
+      "FAIL astral distinct real ritual alignment",
+      "FAIL all six actual and fixture prerequisite truths present",
+      "FAIL full campaign still requires covenant",
+      "FAIL six truths enable closure",
+      "FAIL independent save reload all six and chosen covenant"
+    ],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'."
+    ],
+    "summary": "PASS new and old reward ledger persisted\nFAIL independent save reload all six and chosen covenant\nP11A_EXTENDED_ROUTE 11/18 walk_m=0.0 entries=0 exits=0 rewards=[\"clockwork\", \"verdant\", \"cairn\"]"
+  },
+  {
+    "task": "p08/earned_route",
+    "group": "historical",
+    "rc": 1,
+    "seconds": 47.37,
+    "failures": [
+      "FAIL map contains two-fold physical terrain",
+      "FAIL gate reached organically after two earned archives"
+    ],
+    "errors": [],
+    "summary": "REACHED (165.0, 244.8849) (165.0915, 3.851434, 244.8163)\nBLOCKED (156.0, 692.0) (162.7775, 6.333502, 314.1602)\nFAIL gate reached organically after two earned archives"
+  },
+  {
+    "task": "p12a/earned_currency_route",
+    "group": "historical",
+    "rc": 7,
+    "seconds": 10.2,
+    "failures": [
+      "FAIL tide distinct real ritual alignment",
+      "FAIL mirage distinct real ritual alignment",
+      "FAIL astral distinct real ritual alignment",
+      "FAIL all six actual and fixture prerequisite truths present",
+      "FAIL full campaign still requires covenant",
+      "FAIL six truths enable closure",
+      "FAIL independent save reload all six and chosen covenant"
+    ],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'."
+    ],
+    "summary": "PASS new and old reward ledger persisted\nFAIL independent save reload all six and chosen covenant\nP12A_EARNED_CURRENCY_ROUTE 11/18 walk_m=0.0 entries=0 exits=0 rewards=[\"clockwork\", \"verdant\", \"cairn\"]"
+  },
+  {
+    "task": "p12b2/heritage_route",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 24.85,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS six earned rewards survive independent reload\nPASS invalid and repeat reward rejected\nP12B2_HERITAGE_ROUTE 29/29 rewards=[\"signal_vault\", \"echo_silo\", \"glass_grove\", \"moon_archive\", \"ash_observatory\", \"hollow_cairn\"] actual=(508.0782, 12.938, 269.0006)"
+  },
+  {
+    "task": "p19/route_story_gate",
+    "group": "p19",
+    "rc": 6,
+    "seconds": 11.06,
+    "failures": [
+      "FAIL stormworks gate aligned through ordinary input",
+      "FAIL silva gate aligned through ordinary input",
+      "FAIL embervault gate aligned through ordinary input",
+      "FAIL all nine and completed second chapter",
+      "FAIL nine truths, original covenant, six culture records survive reload",
+      "FAIL nine unique actual cultural transmissions during earned route"
+    ],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'."
+    ],
+    "summary": "FAIL nine truths, original covenant, six culture records survive reload\nFAIL nine unique actual cultural transmissions during earned route\nP19_STORY_ROUTE 8/14 moved_m=0.0 entries=0 exits=0 defeated=0 powers_hit=0"
+  },
+  {
+    "task": "gate",
+    "group": "legacy",
+    "rc": 1,
+    "seconds": 3.81,
+    "failures": [],
+    "errors": [
+      "ERROR: FAIL fresh title includes Story, Explore, Quality, Surge, Vault and Rift"
+    ],
+    "summary": "PASS charged pulse applies native impulse\nPASS chapter ending activates from beacon proximity\nVESPER_GATE 19/20 failures=1 fixture-based, not full blind playthrough"
+  },
+  {
+    "task": "docking_save_gate",
+    "group": "legacy",
+    "rc": 1,
+    "seconds": 3.08,
+    "failures": [],
+    "errors": [
+      "ERROR: new title has Continue button"
+    ],
+    "summary": "       [1] run (res://qa/docking_save_gate.gd:43)\nPASS load restores correct relay and score\nDOCK_SAVE_GATE 8/9"
+  },
+  {
+    "task": "touch_gate",
+    "group": "legacy",
+    "rc": 8,
+    "seconds": 3.01,
+    "failures": [],
+    "errors": [
+      "ERROR: FAIL real Explore menu Button starts free roam",
+      "ERROR: FAIL touch drag drives native player movement",
+      "ERROR: FAIL right drag changes camera yaw",
+      "ERROR: FAIL radial Pulse chip changes power",
+      "ERROR: FAIL hold contextual power charges",
+      "ERROR: FAIL touch Jump applies vertical velocity",
+      "ERROR: FAIL pause touch changes state",
+      "ERROR: FAIL Resume Button returns to controls"
+    ],
+    "summary": "       [1] run (res://qa/touch_gate.gd:45)\n       [2] ticks (res://qa/touch_gate.gd:15)\nTOUCH_GATE 2/10 sourced InputEvent fixtures"
+  },
+  {
+    "task": "p15/southline_gate",
+    "group": "p15",
+    "rc": 0,
+    "seconds": 45.34,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS all rewards persist and prerequisites validate\nPASS atlas UI opens in expanded world\nP15_SOUTHLINE_GATE 34/34 walked_m=324.472835510969 falls=0 active=20 total_builds=190 max_stream_us=91875"
+  },
+  {
+    "task": "playthrough",
+    "group": "legacy",
+    "rc": 2,
+    "seconds": 4.84,
+    "failures": [
+      "FAIL new story starts at actual spawn",
+      "FAIL relay 1 via normal locomotion, aim, Tether and Dock"
+    ],
+    "errors": [],
+    "summary": "WALK blocked (-2.0, 0.0, 16.0) actual (0.0, 1.0, 22.0) from (0.0, 1.0, 22.0)\nFAIL relay 1 via normal locomotion, aim, Tether and Dock\nNORMAL_INPUT_ROUTE 0/2 completed=false route automated, not blind human"
+  },
+  {
+    "task": "witness_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.77,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS undiscovered records remain locked\nPASS three archived testimonies change narrative ending\nWITNESS_GATE 14/14 player-position=(-8.270194, 0.000084, 18.35639) fixture obstruction only"
+  },
+  {
+    "task": "dock_obstruction_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 2.95,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS removing fixture obstruction restores valid Dock\nPASS physical docking after clear path activates relay\nDOCK_OBSTRUCTION_GATE 5/5"
+  },
+  {
+    "task": "crane_collision_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.39,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS native player capsule encounters crane using ordinary movement\nCRANE PLAYER FINAL (45.34564, 0.0, -31.0) from (30.0, 1.05, -31.0) target (54.0, 1.05, -31.0)\nCRANE_COLLISION_GATE 4/4 faces=[11999, 11999]"
+  },
+  {
+    "task": "witness_playthrough",
+    "group": "legacy",
+    "rc": 3,
+    "seconds": 8.35,
+    "failures": [
+      "FAIL new story starts at actual spawn",
+      "FAIL first witness reached by normal controls",
+      "FAIL relay 1 via normal locomotion, aim, Tether and Dock"
+    ],
+    "errors": [],
+    "summary": "WALK blocked (-2.0, 0.0, 16.0) actual (0.0, 1.0, 22.0) from (0.0, 1.0, 22.0)\nFAIL relay 1 via normal locomotion, aim, Tether and Dock\nWITNESS_NORMAL_INPUT_ROUTE 0/3 completed=false route automated, not blind human"
+  },
+  {
+    "task": "spire_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.0,
+    "failures": [],
+    "errors": [],
+    "summary": "SPIRE displ 3.41696000099182 pos=(0.563899, 14.78108, 109.2812) rotation=(0.156965, 0.000976, -0.05597)\nPASS upper section falls or tilts measurably\nSPIRE_GATE 7/7"
+  },
+  {
+    "task": "surge_gate",
+    "group": "legacy",
+    "rc": 1,
+    "seconds": 2.49,
+    "failures": [
+      "FAIL Surge is a real separate menu entry"
+    ],
+    "errors": [],
+    "summary": "PRECISE_STATIC port-container-crane triangles=11999\nQUAY_DECOR_BATCH instances=201 multimesh_groups=17\nFAIL Surge is a real separate menu entry"
+  },
+  {
+    "task": "rift_gate",
+    "group": "legacy",
+    "rc": 1,
+    "seconds": 2.59,
+    "failures": [
+      "FAIL Rift is a real menu button"
+    ],
+    "errors": [],
+    "summary": "PRECISE_STATIC port-container-crane triangles=11999\nQUAY_DECOR_BATCH instances=201 multimesh_groups=17\nFAIL Rift is a real menu button"
+  },
+  {
+    "task": "rift_behaviour_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 4.83,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS titan shield absorbs actual game damage before health\nPASS breaking shield then reduces native actor hit points\nRIFT_BEHAVIOUR_GATE 5/5 known fixtures separate from normal route"
+  },
+  {
+    "task": "rift_rig_runtime_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 1.13,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fantasy-giant-with-club imports all seven actual authored clips\nPASS fantasy-giant-with-club actual skeletal motion changes >=3 joint poses\nRIG_RUNTIME_GATE 18/18"
+  },
+  {
+    "task": "p08/realm_gate",
+    "group": "historical",
+    "rc": 124,
+    "seconds": 180.03,
+    "failures": [],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'progress' on a base object of type 'Dictionary'."
+    ],
+    "summary": "          GDScript backtrace (most recent call first):\n              [0] run (res://qa/p08/realm_gate.gd:81)\n              [1] ticks (res://qa/p08/realm_gate.gd:18)"
+  },
+  {
+    "task": "rift_loss_retry",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 11.22,
+    "failures": [],
+    "errors": [],
+    "summary": "PRECISE_STATIC sci-fi-portal-gate triangles=8500\nQUAY_DECOR_BATCH instances=129 multimesh_groups=12\nRIFT_RETRY true fresh encounter"
+  },
+  {
+    "task": "shear_sweep_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.6,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS beam ends on release\nPASS spire upper section released after two seams\nSHEAR_SWEEP_GATE 6/6 hits=3 collapse=1"
+  },
+  {
+    "task": "echo_forge_gate",
+    "group": "legacy",
+    "rc": 1,
+    "seconds": 4.81,
+    "failures": [
+      "FAIL original 18 distinct IDs retained across original six categories"
+    ],
+    "errors": [],
+    "summary": "PASS thermal recovery unlocks next cast\nPASS reclaimer yields +5 and exact run progression\nECHO_FORGE_GATE 62/63 purchases=16 native scene and explicit shop fixture"
+  },
+  {
+    "task": "vault_effects_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.08,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Solar Prism reaches and damages actual distant support\nPASS Ember Key lowers real beam heat over same held interval\nVAULT_EFFECTS_GATE 9/9 normal_arc_m=3.0666675567627 upgraded_arc_m=3.73332786560059 base_heat=0.62 ember_heat=0.48"
+  },
+  {
+    "task": "frontiers/profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 0.82,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS original story save unchanged\nPASS backup recovers last known valid state\nFRONTIER_PROFILE_GATE 9/9"
+  },
+  {
+    "task": "frontiers/relic_profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 1.13,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS failed persistence rolls back recall\nPASS original chapter save byte-identical\nRELIC_PROFILE_GATE 14/14"
+  },
+  {
+    "task": "frontiers/mission_profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 0.92,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS reload derives completed state from valid relics/arrays\nPASS original Chapter save unchanged\nMISSION_PROFILE_GATE 9/9"
+  },
+  {
+    "task": "frontiers/companion_profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 0.97,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Warden recall persists no active companion\nPASS reload both bonded and recalled\nCOMPANION_PROFILE_GATE 9/9"
+  },
+  {
+    "task": "frontiers/encounter_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 24.44,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS archive via existing Atlas button\nPASS archive returns to active exploration\nFRONTIER_ENCOUNTER_ROUTE 17/17 walk_m=360.787880513817 casts=6 hostile_hits=2 player_hits=7 spawns=3 hp=88.0"
+  },
+  {
+    "task": "frontiers/guardian_fixture",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 13.42,
+    "failures": [],
+    "errors": [],
+    "summary": "TITAN pos=(498.7062, 8.03193, 68.52595) guard=72.9 animated=Walking_A hp=390.0\nPASS Ion revisit restores same encounter with bounded actor count\nGUARDIAN_FIXTURE 9/9 spawns=5 unloads=4 peak=2"
+  },
+  {
+    "task": "frontiers/expedition_effect_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 5.95,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Recall offered at actual switchyard\nPASS Recall removes active body\nEXPEDITION_EFFECT_GATE 11/11"
+  },
+  {
+    "task": "frontiers/architecture_fixture",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 13.73,
+    "failures": [],
+    "errors": [],
+    "summary": "SITE_WALK (503.0, 8.370399, 44.62429)\nPASS Crown court entrance and real floor\nARCHITECTURE_FIXTURE 21/21 director_max_us=44813 prop_max_us=41996"
+  },
+  {
+    "task": "frontiers/warden_fixture",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 17.68,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS optional native shrine record offers decode\nPASS optional record stored from input\nWARDEN_FIXTURE 10/10 actual_warden_hits=1"
+  },
+  {
+    "task": "surge_normal_route",
+    "group": "legacy",
+    "rc": 124,
+    "seconds": 180.03,
+    "failures": [],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'pressed' on a base object of type 'Nil'."
+    ],
+    "summary": "          at: run (res://qa/surge_normal_route.gd:42)\n          GDScript backtrace (most recent call first):\n              [0] run (res://qa/surge_normal_route.gd:42)"
+  },
+  {
+    "task": "rift_normal_route",
+    "group": "legacy",
+    "rc": 124,
+    "seconds": 180.02,
+    "failures": [],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'wave' on a base object of type 'Nil'."
+    ],
+    "summary": "          GDScript backtrace (most recent call first):\n              [0] run (res://qa/rift_normal_route.gd:46)\n              [1] ticks (res://qa/rift_normal_route.gd:8)"
+  },
+  {
+    "task": "frontiers/architecture_postcombat_fixture",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 13.84,
+    "failures": [],
+    "errors": [],
+    "summary": "SITE_WALK (503.0, 8.370399, 44.62429)\nPASS Crown court entrance and real floor\nARCHITECTURE_FIXTURE 21/21 director_max_us=50516 prop_max_us=49950"
+  },
+  {
+    "task": "frontiers/lab_earned_interior",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 21.91,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS ascend real mezzanine ramp\nPASS upper floor reached\nLAB_EARNED_INTERIOR 10/10 walk_m=296.469176784158 hp=120.0 casts=4 pos=(197.403, 2.819892, 32.64828) defeats=0"
+  },
+  {
+    "task": "p08/concord_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 8.46,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS failed write cannot change active covenant\nPASS invalid covenant rejected\nP09_CONCORD_GATE 15/15 selection=free actual_hp=94.3958333333334 max_hp=155.0"
+  },
+  {
+    "task": "p08/defeat_retry",
+    "group": "historical",
+    "rc": 1,
+    "seconds": 14.38,
+    "failures": [
+      "FAIL physical entry, not a direct realm call"
+    ],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'."
+    ],
+    "summary": "              [1] run (res://qa/p08/defeat_retry.gd:74)\n              [2] ticks (res://qa/p08/defeat_retry.gd:18)\nFAIL physical entry, not a direct realm call"
+  },
+  {
+    "task": "p10/landscape_gate",
+    "group": "historical",
+    "rc": 4,
+    "seconds": 1.4,
+    "failures": [
+      "FAIL four runtime families ready, no source fallback",
+      "FAIL factory_blank three descending actual native LOD meshes",
+      "FAIL factory_cornice three descending actual native LOD meshes",
+      "FAIL factory_dado three descending actual native LOD meshes"
+    ],
+    "errors": [],
+    "summary": "PASS fort arch central opening is not blocked by box collider\nPASS fort arch upper structure retains collision\nP10_LANDSCAPE_GATE 53/57 terrain_samples=462 max_error=0.00005021885874 requests=7 max_parse_us=2741"
+  },
+  {
+    "task": "p07/anomaly_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 29.97,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS six earned rewards survive independent reload\nPASS invalid and repeat reward rejected\nP07_ANOMALY_GATE 23/23 rewards=[\"signal_vault\", \"echo_silo\", \"glass_grove\", \"moon_archive\", \"ash_observatory\", \"hollow_cairn\"] actual=(508.0782, 12.938, 269.0006)"
+  },
+  {
+    "task": "p10b/asset_landscape_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 1.23,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fort arch central opening is not blocked by box collider\nPASS fort arch upper structure retains collision\nP10B_LANDSCAPE_GATE 57/57 terrain_samples=462 max_error=0.00005021885874 requests=7 max_parse_us=898"
+  },
+  {
+    "task": "p08/atlas_reward_gate",
+    "group": "historical",
+    "rc": 1,
+    "seconds": 14.68,
+    "failures": [
+      "FAIL actual portal entry"
+    ],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'."
+    ],
+    "summary": "              [1] run (res://qa/p08/atlas_reward_gate.gd:72)\n              [2] ticks (res://qa/p08/atlas_reward_gate.gd:18)\nFAIL actual portal entry"
+  },
+  {
+    "task": "p10b/surface_campaign_gate",
+    "group": "historical",
+    "rc": 1,
+    "seconds": 2.96,
+    "failures": [
+      "FAIL all 18 site material identities"
+    ],
+    "errors": [],
+    "summary": "PASS all worlds now required closure gate\nPASS full chronology finishes after all worlds and covenant\nP10B_SURFACE_CAMPAIGN 41/42 identities=24"
+  },
+  {
+    "task": "p10/cache_walk",
+    "group": "historical",
+    "rc": 3,
+    "seconds": 19.11,
+    "failures": [
+      "FAIL initial near-gate kit prefetch",
+      "FAIL verdant kit warms and shared boulder remains",
+      "FAIL old industrial family evicted when not used"
+    ],
+    "errors": [],
+    "summary": "FAIL old industrial family evicted when not used\nPASS no loading failures and bounded families\nP10_CACHE_WALK 2/5 walk_m=169.379512667656 clock=46.283333333332 evictions=0 resident=[] peak=0"
+  },
+  {
+    "task": "p11a/migration_geometry_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 2.74,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS upgrade save round trip\nPASS new save restores all six and prior covenant\nP11A_MIGRATION_GEOMETRY 23/23 rays=584 max_error_m=0.00005154659796"
+  },
+  {
+    "task": "p11a/hazard_effect_gate",
+    "group": "historical",
+    "rc": 6,
+    "seconds": 10.06,
+    "failures": [
+      "FAIL native tide current actually displaces player",
+      "FAIL native submerged current causes damage",
+      "FAIL tide truth accelerates real realm vitality regen",
+      "FAIL exposed mirage reflects damage in active phase",
+      "FAIL mountain gust changes real standing player movement",
+      "FAIL reclaimed world retains unlocked return routes"
+    ],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Dictionary'."
+    ],
+    "summary": "              [3] ticks (res://qa/p11a/hazard_effect_gate.gd:17)\nPASS environmental motion cleared after return\nP11A_HAZARD_EFFECT 6/12"
+  },
+  {
+    "task": "p10b/cache_walk",
+    "group": "historical",
+    "rc": 3,
+    "seconds": 16.93,
+    "failures": [
+      "FAIL initial near-gate kit prefetch",
+      "FAIL verdant kit warms and shared boulder remains",
+      "FAIL old industrial family evicted when not used"
+    ],
+    "errors": [],
+    "summary": "FAIL old industrial family evicted when not used\nPASS no loading failures and bounded families\nP10B_CACHE_WALK 2/5 walk_m=169.379512667656 clock=46.283333333332 evictions=0 resident=[] peak=0"
+  }
+]

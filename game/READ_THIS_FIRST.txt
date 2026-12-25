@@ -1,0 +1,2 @@
+VESPER Accord Reach 1.1.0 QA
+Read README-ACCORD-REACH-1.1.md. Unpack models.tar.xz NEXT TO project.godot before opening Godot 4.8. Preserve the previous game and saves.
