@@ -150,6 +150,7 @@ func _create_gate(d:Dictionary)->void:
  # interior is loaded. Without it the capsule fell into the unbuilt plot.
  var sill=_box(r,Vector3(0,-.15,-1.0),Vector3(8.5,.38,6.0),mat,true)
  sill.name="FortressThreshold"
+ reach.build_forecourt_apron(r,d)
  # Tall enclosing walls join the entrance wings. No hidden collider in the
  # approach and no way to access a locked interior by walking around.
  for side in [-1.,1.]:

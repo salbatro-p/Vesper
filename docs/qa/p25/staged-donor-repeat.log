@@ -1,0 +1,18 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS source GLB imported two independent leaf meshes
+PASS hinge-local donor bounds fit large_castle_door_left
+PASS one donor surface with native normals and UV large_castle_door_left
+PASS hinge-local donor bounds fit large_castle_door_right
+PASS one donor surface with native normals and UV large_castle_door_right
+PASS source visual attachment retained every collision shape exactly
+PASS both leaves share the same imported material resource
+PASS actual imported PBR albedo normal and packed roughness exist
+PASS existing two animated guards remain
+PASS closed physical door blocks five traversal rays
+PASS motor cannot walk through closed staged door
+PASS donor mesh follows original physical hinge through intermediate angle
+PASS opened door clears five rays with no collider removal
+PASS real capsule traverses open gate
+PASS closed again stops ray, exact shape signature remains
+P25_STAGED_DONOR 15/15 material_count=2 final_z=10.6598358154297 no native raster; isolated visual fixture only

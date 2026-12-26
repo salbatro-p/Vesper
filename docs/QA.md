@@ -47,3 +47,7 @@ Default phase p23 adds the four current civic gates (p23/civic_courts_gate, p23/
 
 ## P24 FPP / touch controls
 Run the unchanged legacy suites plus the separately named native successors with `tools/run_native_qa.py --phase p24 --out <fresh-directory>`. P24 tests are `p24/fpp_controls_gate` `p24/surge_input_route` and `p24/tool_effects_gate`. See [P24 validation](P24_VALIDATION.md) and [owner reference](P24_OWNER_REFERENCE.md). Headless geometry/input evidence is not rendered or handset evidence.
+
+
+## P25 forecourt seam
+Run `tools/run_native_qa.py --phase p25 --case p25/forecourt_apron_gate --out <fresh-directory>` to verify every exterior apron, original gate threshold and real motor. The Mirage offline art review is separately exported and rendered in Blender; it cannot establish native raster or Android GPU acceptance.

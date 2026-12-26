@@ -1,0 +1,53 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+ACCORD_REACH terrain_faces=38636 native_patches=53 waystations=6 waymarkers=9 prior_max_slice_us=159649
+PASS all nine actual adjacent gate roots built
+PASS clockwork two aprons share original Reach ground material
+PASS clockwork no uncovered exterior rays
+PASS clockwork original threshold retained
+PASS clockwork apron strictly exterior, actual concave collider
+PASS verdant two aprons share original Reach ground material
+PASS verdant no uncovered exterior rays
+PASS verdant original threshold retained
+PASS verdant apron strictly exterior, actual concave collider
+PASS cairn two aprons share original Reach ground material
+PASS cairn no uncovered exterior rays
+PASS cairn original threshold retained
+PASS cairn apron strictly exterior, actual concave collider
+PASS tide two aprons share original Reach ground material
+PASS tide no uncovered exterior rays
+PASS tide original threshold retained
+PASS tide apron strictly exterior, actual concave collider
+PASS mirage two aprons share original Reach ground material
+PASS mirage no uncovered exterior rays
+PASS mirage original threshold retained
+PASS mirage apron strictly exterior, actual concave collider
+PASS astral two aprons share original Reach ground material
+PASS astral no uncovered exterior rays
+PASS astral original threshold retained
+PASS astral apron strictly exterior, actual concave collider
+PASS stormworks two aprons share original Reach ground material
+PASS stormworks no uncovered exterior rays
+PASS stormworks original threshold retained
+PASS stormworks apron strictly exterior, actual concave collider
+PASS silva two aprons share original Reach ground material
+PASS silva no uncovered exterior rays
+PASS silva original threshold retained
+PASS silva apron strictly exterior, actual concave collider
+PASS embervault two aprons share original Reach ground material
+PASS embervault no uncovered exterior rays
+PASS embervault original threshold retained
+PASS embervault apron strictly exterior, actual concave collider
+PASS samples supported and seam height below 4 cm
+PASS tower approach remains physically blocked -1.0
+MIRAGE_BLOCKED -1.0 end=(-6.0, 0.000618, -3.075317) wall=["SandstoneWatchtower", "SandstoneWatchtower", "SandstoneWatchtower", "SandstoneWatchtower", "SandstoneWatchtower", "SandstoneWatchtower"]
+PASS normal capsule crosses unobstructed former Mirage gap flank -1.0
+MIRAGE_FLANK -1.0 end=(-18.0, 0.000105, -2.390747) floor=true
+PASS tower approach remains physically blocked 1.0
+MIRAGE_BLOCKED 1.0 end=(6.0, 0.00113, -3.075317) wall=["@StaticBody3D@2279", "@StaticBody3D@2279", "@StaticBody3D@2279", "@StaticBody3D@2279", "@StaticBody3D@2279", "@StaticBody3D@2279"]
+PASS normal capsule crosses unobstructed former Mirage gap flank 1.0
+MIRAGE_FLANK 1.0 end=(18.0, 0.00093, -2.390747) floor=true
+P25_FORECOURT 42/42 rays=270 apron_hits=270 gaps=0 max_seam_delta_m=0.00015485286713

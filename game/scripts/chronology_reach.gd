@@ -125,6 +125,45 @@ func _mesh_patch(job:Vector2i)->void:
  if not is_instance_valid(surface):surface=body
  var instance=MeshInstance3D.new();instance.mesh=mesh;instance.material_override=ground_material;body.add_child(instance)
  var shape=CollisionShape3D.new();shape.shape=mesh.create_trimesh_shape();body.add_child(shape)
+func build_forecourt_apron(gate_root:Node3D,d:Dictionary)->void:
+ # Reach terrain intentionally excludes the realm plot from z=-3 onward.
+ # The entrance sill only covers |x| <= 4.25. Join the two uncovered
+ # exterior strips to the exact existing terrain edge before the interior
+ # is built. No door, guard or interior collider is changed.
+ var at=Data.gate_pos(d)
+ var extent=Data.extent(String(d.id)).x
+ if extent<=4.25 or not is_instance_valid(ground_material):return
+ for side in [-1.,1.]:
+  var x0=-extent if side<0 else 4.25
+  var x1=-4.25 if side<0 else extent
+  var nx=maxi(1,ceili((x1-x0)/4.0))
+  var mesh:=SurfaceTool.new()
+  mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+  for j in range(4):
+   var z=-3.0+float(j)
+   for i in range(nx+1):
+    var x=lerpf(x0,x1,float(i)/float(nx))
+    var wx=at.x+x
+    var wz=at.z+z
+    mesh.set_color(_surface_tint(wx,wz))
+    mesh.set_uv(Vector2(wx,wz)*.20)
+    mesh.add_vertex(Vector3(x,ground_height(wx,wz)-at.y,z))
+  for j in range(3):
+   for i in range(nx):
+    var a=j*(nx+1)+i
+    for v in [a,a+1,a+nx+1,a+1,a+nx+2,a+nx+1]:mesh.add_index(v)
+  mesh.generate_normals();mesh.generate_tangents()
+  var baked=mesh.commit()
+  var body:=StaticBody3D.new()
+  body.name="ForecourtApronLeft" if side<0 else "ForecourtApronRight"
+  body.collision_layer=1;body.collision_mask=0
+  body.set_meta("fortress_apron",String(d.id))
+  gate_root.add_child(body)
+  var visual:=MeshInstance3D.new();visual.mesh=baked;visual.material_override=ground_material
+  body.add_child(visual)
+  var collision:=CollisionShape3D.new();collision.shape=baked.create_trimesh_shape()
+  body.add_child(collision)
+
 func advance()->void:
  if ready_ground or not started:return
  var begin=Time.get_ticks_usec()

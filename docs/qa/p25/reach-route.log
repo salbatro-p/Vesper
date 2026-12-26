@@ -1,0 +1,189 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+PASS existing Frontier enters
+ACCORD_REACH terrain_faces=38636 native_patches=53 waystations=6 waymarkers=9 prior_max_slice_us=41501
+PASS all nine adjoining fortress facades exist
+WALK0 target=(156.0, 680.0) position=(156.0, 0.245122, 610.0) floor=true
+WALK80 target=(156.0, 680.0) position=(156.0, 0.025839, 667.0276) floor=true
+PASS old-world to shared road natural movement
+WALK0 target=(156.0, 680.0) position=(156.0, -0.013421, 680.3974) floor=true
+WALK0 target=(156.0, 696.7) position=(156.0, -0.014532, 680.5732) floor=true
+PASS locked actual door reports requirements
+PASS locked native motor stopped outside and no entry
+WALK0 target=(156.0, 696.7) position=(156.0, 0.040054, 699.42) floor=true
+PASS clockwork guard eligibility from actual records
+PASS clockwork native guard check
+PASS clockwork OPEN prompt after guard approval
+ACCORD_ENTRY clockwork build_us=1080006 max_slice_us=180200
+PASS clockwork door physically opens without relocation
+PASS clockwork active geometry at adjacent real-world coordinate
+WALK0 target=(156.0, 705.0) position=(156.0, -0.004112, 695.819) floor=true
+PASS clockwork motor crosses actual doorway
+PASS clockwork entry preserves world position and native floor
+WALK0 target=(156.0, 679.0) position=(156.0, 0.000939, 704.9822) floor=true
+PASS clockwork walked out and unloaded only after leaving
+PASS clockwork connected route complete
+WALK0 target=(218.0, 680.0) position=(156.0, -0.008655, 678.5962) floor=true
+WALK80 target=(218.0, 680.0) position=(212.9895, 0.000227, 679.8724) floor=true
+WALK0 target=(218.0, 664.5) position=(217.7135, 0.004467, 679.9822) floor=true
+WALK0 target=(223.8, 664.9) position=(217.999, 3.767583, 664.3684) floor=true
+WALK0 target=(218.0, 664.5) position=(224.423, 3.372287, 664.9099) floor=true
+WALK0 target=(218.0, 680.0) position=(218.1489, 3.670496, 664.5516) floor=true
+PASS inhabited waystation actual dialogue, native animation and no unearned reward
+WALK0 target=(316.0, 680.0) position=(217.9996, 0.005034, 680.2192) floor=true
+WALK80 target=(316.0, 680.0) position=(275.0082, 0.007285, 680.1711) floor=true
+WALK0 target=(316.0, 696.7) position=(316.4523, -0.022693, 679.9997) floor=true
+PASS verdant guard eligibility from actual records
+PASS verdant native guard check
+PASS verdant OPEN prompt after guard approval
+ACCORD_ENTRY verdant build_us=436161 max_slice_us=72597
+PASS verdant door physically opens without relocation
+PASS verdant active geometry at adjacent real-world coordinate
+WALK0 target=(316.0, 705.0) position=(316.002, 0.040182, 697.2372) floor=true
+PASS verdant motor crosses actual doorway
+PASS verdant entry preserves world position and native floor
+WALK0 target=(316.0, 679.0) position=(316.0001, 0.000704, 704.976) floor=true
+PASS verdant walked out and unloaded only after leaving
+PASS verdant connected route complete
+WALK0 target=(476.0, 680.0) position=(316.0001, -0.015688, 678.5918) floor=true
+WALK80 target=(476.0, 680.0) position=(373.0086, 0.015467, 678.9871) floor=true
+WALK160 target=(476.0, 680.0) position=(430.6063, -0.010946, 679.5535) floor=true
+WALK0 target=(476.0, 696.7) position=(476.3702, -0.009436, 679.9998) floor=true
+PASS cairn guard eligibility from actual records
+PASS cairn native guard check
+PASS cairn OPEN prompt after guard approval
+ACCORD_ENTRY cairn build_us=262257 max_slice_us=34941
+PASS cairn door physically opens without relocation
+PASS cairn active geometry at adjacent real-world coordinate
+WALK0 target=(476.0, 705.0) position=(476.0013, 0.040475, 697.252) floor=true
+PASS cairn motor crosses actual doorway
+PASS cairn entry preserves world position and native floor
+WALK0 target=(476.0, 679.0) position=(476.0001, 0.000484, 704.9908) floor=true
+PASS cairn walked out and unloaded only after leaving
+PASS cairn connected route complete
+WALK0 target=(82.0, 680.0) position=(476.0001, -0.00676, 678.6045) floor=true
+WALK80 target=(82.0, 680.0) position=(418.9916, -0.001644, 678.6526) floor=true
+WALK160 target=(82.0, 680.0) position=(361.3939, 0.009166, 678.887) floor=true
+WALK240 target=(82.0, 680.0) position=(303.7963, -0.015284, 679.1214) floor=true
+WALK320 target=(82.0, 680.0) position=(246.1986, 0.019272, 679.3558) floor=true
+WALK400 target=(82.0, 680.0) position=(188.601, -0.018013, 679.5901) floor=true
+WALK480 target=(82.0, 680.0) position=(131.0033, 0.013042, 679.8171) floor=true
+WALK0 target=(82.0, 920.0) position=(81.63945, 0.006658, 679.9998) floor=true
+WALK80 target=(82.0, 920.0) position=(81.58621, -0.039875, 737.0273) floor=true
+WALK160 target=(82.0, 920.0) position=(81.71823, -0.008534, 794.6445) floor=true
+WALK240 target=(82.0, 920.0) position=(81.84781, 0.051846, 852.2617) floor=true
+WALK320 target=(82.0, 920.0) position=(81.97726, -0.062207, 909.8789) floor=true
+WALK0 target=(156.0, 920.0) position=(81.99991, -0.064428, 920.3678) floor=true
+WALK80 target=(156.0, 920.0) position=(139.0083, -0.055459, 920.1268) floor=true
+WALK0 target=(156.0, 936.7) position=(155.9731, 0.120664, 920.0033) floor=true
+PASS tide guard eligibility from actual records
+PASS tide native guard check
+PASS tide OPEN prompt after guard approval
+ACCORD_ENTRY tide build_us=731386 max_slice_us=172399
+PASS tide door physically opens without relocation
+PASS tide active geometry at adjacent real-world coordinate
+WALK0 target=(156.0, 945.0) position=(156.0003, 0.040264, 937.2624) floor=true
+PASS tide motor crosses actual doorway
+PASS tide entry preserves world position and native floor
+WALK0 target=(156.0, 919.0) position=(156.0, 0.000274, 945.0011) floor=true
+PASS tide walked out and unloaded only after leaving
+PASS tide connected route complete
+WALK0 target=(316.0, 920.0) position=(156.0, 0.120287, 918.6185) floor=true
+WALK80 target=(316.0, 920.0) position=(213.0085, -0.00439, 918.9874) floor=true
+WALK160 target=(316.0, 920.0) position=(270.6061, -0.107702, 919.5535) floor=true
+WALK0 target=(316.0, 936.7) position=(316.3698, 0.234589, 919.9998) floor=true
+PASS mirage guard eligibility from actual records
+PASS mirage native guard check
+PASS mirage OPEN prompt after guard approval
+ACCORD_ENTRY mirage build_us=857688 max_slice_us=257044
+PASS mirage door physically opens without relocation
+PASS mirage active geometry at adjacent real-world coordinate
+WALK0 target=(316.0, 945.0) position=(316.001, 0.039905, 937.2604) floor=true
+PASS mirage motor crosses actual doorway
+PASS mirage entry preserves world position and native floor
+WALK0 target=(316.0, 919.0) position=(316.0001, 0.000272, 944.9996) floor=true
+PASS mirage walked out and unloaded only after leaving
+PASS mirage connected route complete
+WALK0 target=(476.0, 920.0) position=(316.0001, 0.236539, 918.6223) floor=true
+WALK80 target=(476.0, 920.0) position=(373.0086, -0.208911, 918.9873) floor=true
+WALK160 target=(476.0, 920.0) position=(430.606, 0.132886, 919.5535) floor=true
+WALK0 target=(476.0, 936.7) position=(476.3699, 0.099025, 919.9998) floor=true
+PASS astral guard eligibility from actual records
+PASS astral native guard check
+PASS astral OPEN prompt after guard approval
+ACCORD_ENTRY astral build_us=607257 max_slice_us=85815
+PASS astral door physically opens without relocation
+PASS astral active geometry at adjacent real-world coordinate
+WALK0 target=(476.0, 945.0) position=(476.0011, 0.040373, 937.2579) floor=true
+PASS astral motor crosses actual doorway
+PASS astral entry preserves world position and native floor
+WALK0 target=(476.0, 919.0) position=(476.0001, 0.521979, 944.943) floor=true
+PASS astral walked out and unloaded only after leaving
+PASS astral connected route complete
+WALK0 target=(82.0, 920.0) position=(476.0, 0.103065, 919.255) floor=true
+WALK80 target=(82.0, 920.0) position=(418.9913, 0.016969, 919.1995) floor=true
+WALK160 target=(82.0, 920.0) position=(361.3936, -0.125444, 919.3364) floor=true
+WALK240 target=(82.0, 920.0) position=(303.7955, 0.204442, 919.4733) floor=true
+WALK320 target=(82.0, 920.0) position=(246.1978, -0.234669, 919.61) floor=true
+WALK400 target=(82.0, 920.0) position=(188.6003, 0.208341, 919.7469) floor=true
+WALK480 target=(82.0, 920.0) position=(131.0027, -0.13382, 919.8837) floor=true
+WALK0 target=(82.0, 1160.0) position=(81.63997, -0.060221, 919.9998) floor=true
+WALK80 target=(82.0, 1160.0) position=(81.58682, 0.048007, 977.0275) floor=true
+WALK160 target=(82.0, 1160.0) position=(81.71844, -0.003927, 1034.637) floor=true
+WALK240 target=(82.0, 1160.0) position=(81.84777, -0.044299, 1092.216) floor=true
+WALK320 target=(82.0, 1160.0) position=(81.97705, 0.064192, 1149.794) floor=true
+WALK0 target=(156.0, 1160.0) position=(81.99969, 0.060859, 1160.276) floor=true
+WALK80 target=(156.0, 1160.0) position=(139.0076, 0.054334, 1160.104) floor=true
+WALK0 target=(156.0, 1176.7) position=(155.9728, -0.113376, 1160.002) floor=true
+PASS stormworks guard eligibility from actual records
+PASS stormworks native guard check
+PASS stormworks OPEN prompt after guard approval
+ACCORD_ENTRY stormworks build_us=1009716 max_slice_us=131923
+PASS stormworks door physically opens without relocation
+PASS stormworks active geometry at adjacent real-world coordinate
+WALK0 target=(156.0, 1185.0) position=(156.0004, 0.040572, 1177.257) floor=true
+PASS stormworks motor crosses actual doorway
+PASS stormworks entry preserves world position and native floor
+WALK0 target=(156.0, 1159.0) position=(156.0, 0.000582, 1184.991) floor=true
+PASS stormworks walked out and unloaded only after leaving
+PASS stormworks connected route complete
+WALK0 target=(316.0, 1160.0) position=(156.0, -0.115608, 1158.621) floor=true
+WALK80 target=(316.0, 1160.0) position=(213.0082, 0.005402, 1158.98) floor=true
+WALK160 target=(316.0, 1160.0) position=(270.6053, 0.10119, 1159.538) floor=true
+WALK0 target=(316.0, 1176.7) position=(316.3693, -0.222434, 1159.999) floor=true
+PASS silva guard eligibility from actual records
+PASS silva native guard check
+PASS silva OPEN prompt after guard approval
+ACCORD_ENTRY silva build_us=1079399 max_slice_us=83395
+PASS silva door physically opens without relocation
+PASS silva active geometry at adjacent real-world coordinate
+WALK0 target=(316.0, 1185.0) position=(316.0013, 0.040306, 1177.247) floor=true
+PASS silva motor crosses actual doorway
+PASS silva entry preserves world position and native floor
+WALK0 target=(316.0, 1159.0) position=(316.0002, 0.169331, 1184.979) floor=true
+PASS silva walked out and unloaded only after leaving
+PASS silva connected route complete
+WALK0 target=(476.0, 1160.0) position=(315.9999, -0.225532, 1158.592) floor=true
+WALK80 target=(476.0, 1160.0) position=(373.0083, 0.199376, 1158.958) floor=true
+WALK160 target=(476.0, 1160.0) position=(430.606, -0.127105, 1159.538) floor=true
+WALK0 target=(476.0, 1176.7) position=(476.3697, -0.092424, 1159.999) floor=true
+PASS embervault guard eligibility from actual records
+PASS embervault native guard check
+PASS embervault OPEN prompt after guard approval
+ACCORD_ENTRY embervault build_us=1369537 max_slice_us=389297
+PASS embervault door physically opens without relocation
+PASS embervault active geometry at adjacent real-world coordinate
+WALK0 target=(476.0, 1185.0) position=(476.0013, 0.040186, 1177.252) floor=true
+PASS embervault motor crosses actual doorway
+PASS embervault entry preserves world position and native floor
+WALK0 target=(476.0, 1159.0) position=(476.0003, 0.193089, 1184.981) floor=true
+PASS embervault walked out and unloaded only after leaving
+PASS embervault connected route complete
+PASS all nine physical entry and exit crossings
+PASS nine earned guard approvals only
+PASS twelve authored residents, streamed local population
+PASS no warp during walking or gate activation
+P21_REACH {"abnormal_steps":[],"checks":91,"defeats":0,"distance_m":2969.89895815821,"entries":9,"entry_build_us":{"astral":607257,"cairn":262257,"clockwork":1080006,"embervault":1369537,"mirage":857688,"silva":1079399,"stormworks":1009716,"tide":731386,"verdant":436161},"entry_max_slice_us":{"astral":85815,"cairn":34941,"clockwork":180200,"embervault":389297,"mirage":257044,"silva":83395,"stormworks":131923,"tide":172399,"verdant":72597},"exits":9,"fallback_falls":0,"fixture":"single initial pose + earned-record fixtures, no full campaign","fortress_build_us":{"astral":11104,"cairn":7322,"clockwork":20628,"embervault":9522,"mirage":12391,"silva":10910,"stormworks":10397,"tide":8118,"verdant":9111},"guard_checks":9,"largest_step":{"after":"(217.9683, 3.242567, 665.4035)","before":"(217.9681, 3.289051, 665.3135)","fall_count":0,"realm":""},"max_cpu_step_ms":394.189,"max_step_m":0.101319693028927,"p95_cpu_step_ms":7.392,"p99_cpu_step_ms":16.638,"passed":91,"peak_residents":2,"steps":34563,"terrain_max_slice_us":88358,"terrain_total_build_us":1512748,"waypoints":[{"x":156.0,"y":-0.0134210539981723,"z":680.397399902344},{"x":156.0,"y":-0.0145318936556578,"z":680.573181152344},{"x":156.0,"y":0.0400541052222252,"z":697.098449707031},{"x":156.0,"y":0.0408338829874992,"z":696.002624511719},{"x":156.0,"y":0.000938748009502888,"z":704.982177734375},{"x":156.000015258789,"y":-0.00865476857870817,"z":678.59619140625},{"x":217.713485717773,"y":0.00446675065904856,"z":679.982238769531},{"x":217.998962402344,"y":3.76758337020874,"z":664.368408203125},{"x":224.244827270508,"y":3.37476515769958,"z":664.909851074219},{"x":218.148941040039,"y":3.67049646377563,"z":664.551635742188},{"x":217.999603271484,"y":0.00503447325900197,"z":680.21923828125},{"x":316.452331542969,"y":-0.0226926580071449,"z":679.999694824219},{"x":316.002014160156,"y":0.0401816815137863,"z":697.054382324219},{"x":316.000061035156,"y":0.000704141333699226,"z":704.975952148438},{"x":316.000061035156,"y":-0.0156884379684925,"z":678.591796875},{"x":476.370239257812,"y":-0.00943552143871784,"z":679.999816894531},{"x":476.001342773438,"y":0.0404746606945992,"z":697.069030761719},{"x":476.000122070312,"y":0.000484428834170103,"z":704.990783691406},{"x":476.000122070312,"y":-0.00675987964496017,"z":678.6044921875},{"x":81.6394500732422,"y":0.00665788725018501,"z":679.999755859375},{"x":81.9999084472656,"y":-0.0644282102584839,"z":920.367797851562},{"x":155.973068237305,"y":0.120663732290268,"z":920.003295898438},{"x":156.000259399414,"y":0.0402639918029308,"z":937.0791015625},{"x":156.000015258789,"y":0.000273757381364703,"z":945.001098632812},{"x":156.000045776367,"y":0.120287321507931,"z":918.618530273438},{"x":316.369842529297,"y":0.234589427709579,"z":919.999755859375},{"x":316.001037597656,"y":0.0399054139852524,"z":937.077453613281},{"x":316.000061035156,"y":0.000272294972091913,"z":944.999572753906},{"x":316.000061035156,"y":0.236539110541344,"z":918.622253417969},{"x":476.369903564453,"y":0.0990249514579773,"z":919.999755859375},{"x":476.001098632812,"y":0.0403729528188705,"z":937.074951171875},{"x":476.000091552734,"y":0.521978855133057,"z":944.942993164062},{"x":476.0,"y":0.103065133094788,"z":919.255004882812},{"x":81.6399688720703,"y":-0.0602208040654659,"z":919.999816894531},{"x":81.9996948242188,"y":0.0608592480421066,"z":1160.27575683594},{"x":155.972839355469,"y":-0.113375574350357,"z":1160.00219726562},{"x":156.000350952148,"y":0.0405719578266144,"z":1177.07312011719},{"x":155.999984741211,"y":0.000581725966185331,"z":1184.99072265625},{"x":155.999984741211,"y":-0.115608409047127,"z":1158.62133789062},{"x":316.369293212891,"y":-0.222433984279633,"z":1159.99938964844},{"x":316.001312255859,"y":0.0403064303100109,"z":1177.06396484375},{"x":316.000244140625,"y":0.169331356883049,"z":1184.978515625},{"x":315.999908447266,"y":-0.225531697273254,"z":1158.59204101562},{"x":476.369720458984,"y":-0.0924243107438087,"z":1159.99938964844},{"x":476.001251220703,"y":0.040185809135437,"z":1177.06884765625},{"x":476.000274658203,"y":0.193088680505753,"z":1184.9814453125},{"x":476.000030517578,"y":-0.0981382429599762,"z":1158.59411621094}]}

@@ -50,3 +50,8 @@
 - Hook no longer occupies or switches the weapon slot. Knife is a single-target game projectile with native collision, recovery, distinct 3D viewmodel and existing pinned forge textures.
 - Sprint stamina, safe crouch clearance and multi-touch cancellation; original campaign and progression contracts preserved.
 - Added native source gates for FPP layout/input and title-to-Surge-to-Vault route. See P24 validation for actual results and unverified visual/Android gates.
+
+
+## P25 — Exterior forecourt seam repair and offline scene art review
+- Native scene-derived offline comparison revealed the real 3 m cutout outside the central threshold. Two terrain-consistent apron strips per gate join the actual Reach surface with no changes to gate, guard or interior collisions.
+- New 42-check native gate confirms 270 previously uncovered-region samples, exact center threshold, and ordinary movement on the repaired flanks. Staged donor door, carved trim and material/knife-hilt art remain outside runtime.

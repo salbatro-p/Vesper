@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+ACCORD_REACH terrain_faces=38636 native_patches=53 waystations=6 waymarkers=9 prior_max_slice_us=94094
+ART_CAMERA (316.0, 1.730819, 932.4) fov=78.0 reach=true guard_count=2
+OFFLINE_EXPORT apron_only objects=693 unique_meshes=156 materials=36 textures=39 CPU_skinned_surfaces=2 omissions=[]
+P25_ART_STAGING_SANITY true identical_gate_colliders=34 sleeve_socket_counts=[8, 8] PBR textures loaded; no new rig or runtime change
+OFFLINE_EXPORT corrected objects=596 unique_meshes=148 materials=35 textures=45 CPU_skinned_surfaces=2 omissions=[]
+OFFLINE_EXPORT corrected_wide objects=596 unique_meshes=148 materials=35 textures=45 CPU_skinned_surfaces=2 omissions=[]
