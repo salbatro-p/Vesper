@@ -1,0 +1,56 @@
+[
+  {
+    "task": "p21/enemy_tactics_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 2.42,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS all repeated damage is applied\nPASS stagger cooldown permits active counter windup\nP21_ENEMY_TACTICS 29/29 fixture; native actor motor and collider checks"
+  },
+  {
+    "task": "p21/fortress_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 2.69,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS embervault entering near range allocates two animated guards\nPASS embervault revisit reuses exact same guards not duplicates\nP21 FORTRESSES 162/162"
+  },
+  {
+    "task": "p19/arm_link_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 3.64,
+    "failures": [],
+    "errors": [],
+    "summary": "ARM_LINK SHEAR true\nARM_LINK RELEASE true\nP19_ARM_LINK 8/8"
+  },
+  {
+    "task": "p21/rift_normal_route",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 6.45,
+    "failures": [],
+    "errors": [],
+    "summary": "RIFT_WAVE 2 hp=120.0 score=320 position=(0.022766, 0.000285, 129.3768)\nRIFT_WAVE 3 hp=120.0 score=800 position=(-0.30819, 0.000285, 144.2672)\nP21_RIFT_NORMAL_ROUTE state=rift_end victory=true waves=3 kills=7 hp=120.0 casts=21 movement_m=34.4551981389523 player_hits=33 enemy_hits=0 ally_hits=1 reward=26"
+  },
+  {
+    "task": "p21/earned_first_fortress",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 59.46,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS returns to same gate via real crossing\nPASS no death or debug relocation in entire route\nP21_EARNED_FIRST_FORTRESS 16/16 input_walk_m=1127.19146725908 physical_transitions=1/1 hp=89.8666666666654 powers_hit=3 hazards=4 rewards=[\"clockwork\"]"
+  },
+  {
+    "task": "p21/story_route_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 81.75,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS nine truths, original covenant, six culture records survive reload\nPASS nine unique actual cultural transmissions during earned route\nP21_STORY_ROUTE 46/46 moved_m=954.923625275493 entries=3 exits=3 defeated=0 powers_hit=14"
+  }
+]

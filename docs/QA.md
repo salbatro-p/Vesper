@@ -36,3 +36,7 @@ headless step-time benchmark is not Android GPU frame rate.
 
 ## P21 — Current QA checkpoint
 Use docs/RESTORE_ACCORD_REACH_1_1.md and the default p21 runner. All historical tests remain unchanged; run p19 separately for comparison. See P21_VALIDATION.md for evidence and limitations. Never count old failed or timed-out jobs as pass; successor tests prove only their actual covered behavior.
+
+
+## P22 — Cancellation and bilingual ledger stability
+The default runner phase p22 adds new successor gates without modifying any historical contract. Use an isolated fresh output directory. Run --phase p19 to repeat the original inherited jobs and preserve failures; run the new p22 cases individually for focused validation. See P22_VALIDATION.md. The P21 archive remains a pinned asset source; current Git carries the newer scripts. P22 does not ship a replacement APK.

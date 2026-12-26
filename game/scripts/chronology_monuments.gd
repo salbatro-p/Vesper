@@ -193,7 +193,7 @@ func build(owner0:Node3D,incremental:bool=false)->Array[Dictionary]:
    if id=="stormworks":storm(at,i,side)
    elif id=="silva":silva(at,i,side)
    else:ember(at,i,side)
-   if incremental:await r._yield_build()
+   if incremental and (not is_instance_valid(r) or not await r._yield_build()):return []
  var hero_count=root.get_child_count()
  var horizon=Node3D.new();horizon.name="LandscapeVista";root.add_child(horizon);var original=root;root=horizon
  skyline(id,Data.extent(id));roadside(id);root=original

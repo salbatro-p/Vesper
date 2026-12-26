@@ -1,0 +1,182 @@
+[
+  {
+    "task": "dock_obstruction_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.14,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS removing fixture obstruction restores valid Dock\nPASS physical docking after clear path activates relay\nDOCK_OBSTRUCTION_GATE 5/5"
+  },
+  {
+    "task": "spire_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.29,
+    "failures": [],
+    "errors": [],
+    "summary": "SPIRE displ 3.41696000099182 pos=(0.563899, 14.78108, 109.2812) rotation=(0.156965, 0.000976, -0.05597)\nPASS upper section falls or tilts measurably\nSPIRE_GATE 7/7"
+  },
+  {
+    "task": "crane_collision_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.44,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS native player capsule encounters crane using ordinary movement\nCRANE PLAYER FINAL (45.34564, 0.0, -31.0) from (30.0, 1.05, -31.0) target (54.0, 1.05, -31.0)\nCRANE_COLLISION_GATE 4/4 faces=[11999, 11999]"
+  },
+  {
+    "task": "rift_rig_runtime_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 0.87,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fantasy-giant-with-club imports all seven actual authored clips\nPASS fantasy-giant-with-club actual skeletal motion changes >=3 joint poses\nRIG_RUNTIME_GATE 18/18"
+  },
+  {
+    "task": "rift_behaviour_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.69,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS titan shield absorbs actual game damage before health\nPASS breaking shield then reduces native actor hit points\nRIFT_BEHAVIOUR_GATE 5/5 known fixtures separate from normal route"
+  },
+  {
+    "task": "shear_sweep_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 2.94,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS beam ends on release\nPASS spire upper section released after two seams\nSHEAR_SWEEP_GATE 6/6 hits=3 collapse=1"
+  },
+  {
+    "task": "frontiers/profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 1.04,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS original story save unchanged\nPASS backup recovers last known valid state\nFRONTIER_PROFILE_GATE 9/9"
+  },
+  {
+    "task": "frontiers/relic_profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 1.13,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS failed persistence rolls back recall\nPASS original chapter save byte-identical\nRELIC_PROFILE_GATE 14/14"
+  },
+  {
+    "task": "frontiers/mission_profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 1.19,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS reload derives completed state from valid relics/arrays\nPASS original Chapter save unchanged\nMISSION_PROFILE_GATE 9/9"
+  },
+  {
+    "task": "vault_effects_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 4.11,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Solar Prism reaches and damages actual distant support\nPASS Ember Key lowers real beam heat over same held interval\nVAULT_EFFECTS_GATE 9/9 normal_arc_m=3.0666675567627 upgraded_arc_m=3.73332786560059 base_heat=0.62 ember_heat=0.48"
+  },
+  {
+    "task": "frontiers/companion_profile_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 0.77,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Warden recall persists no active companion\nPASS reload both bonded and recalled\nCOMPANION_PROFILE_GATE 9/9"
+  },
+  {
+    "task": "rift_loss_retry",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 9.49,
+    "failures": [],
+    "errors": [],
+    "summary": "PRECISE_STATIC sci-fi-portal-gate triangles=8500\nQUAY_DECOR_BATCH instances=129 multimesh_groups=12\nRIFT_RETRY true fresh encounter"
+  },
+  {
+    "task": "frontiers/expedition_effect_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 5.3,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS Recall offered at actual switchyard\nPASS Recall removes active body\nEXPEDITION_EFFECT_GATE 11/11"
+  },
+  {
+    "task": "p11a/migration_geometry_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 2.53,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS upgrade save round trip\nPASS new save restores all six and prior covenant\nP11A_MIGRATION_GEOMETRY 23/23 rays=584 max_error_m=0.00005154659796"
+  },
+  {
+    "task": "frontiers/guardian_fixture",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 11.78,
+    "failures": [],
+    "errors": [],
+    "summary": "TITAN pos=(498.653, 8.029672, 68.53036) guard=72.9 animated=Walking_A hp=390.0\nPASS Ion revisit restores same encounter with bounded actor count\nGUARDIAN_FIXTURE 9/9 spawns=5 unloads=4 peak=2"
+  },
+  {
+    "task": "p12b/asset_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 0.97,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS marble_cliff_01 nor_gl 1K compressed + mipmaps\nPASS marble_cliff_01 Rough 1K compressed + mipmaps\nP12B_ASSET_GATE 40/40"
+  },
+  {
+    "task": "p12a/device_effect_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 4.3,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS ordinary discovery radius does not record 12m landmark\nPASS Survey Scope records actual landmark from extended 15m radius\nP12A_DEVICE_EFFECT_GATE 9/9"
+  },
+  {
+    "task": "p20/legacy_catalog_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 0.78,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS current catalog count (separate contract)\nPASS current category count (separate contract)\nP20_LEGACY_CATALOG 22/22"
+  },
+  {
+    "task": "p12b2/field_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 3.1,
+    "failures": [],
+    "errors": [],
+    "summary": "FIELD_GROUP Rift count=18 solids=4 support=4 bad=0\nFIELD_MEM_RESOURCE_COUNT 7 support_cache=3 load_us={ \"chinese_console_table\": 12064, \"vintage_radio_transceiver\": 19296, \"brass_diya_lantern\": 6220, \"industrial_wall_sconce\": 4333, \"industrial_storage_cart\": 4114, \"barrel_03\": 2908, \"book_encyclopedia_set_01\": 7601 }\nP12B2_FIELD_GATE 30/30"
+  },
+  {
+    "task": "frontiers/encounter_route",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 25.81,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS archive via existing Atlas button\nPASS archive returns to active exploration\nFRONTIER_ENCOUNTER_ROUTE 17/17 walk_m=360.787880513817 casts=6 hostile_hits=2 player_hits=7 spawns=3 hp=88.0"
+  }
+]

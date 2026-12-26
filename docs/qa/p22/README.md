@@ -1,0 +1,2 @@
+# P22 evidence
+The original historical test scripts were untouched. JSON group results retain any failures and timeouts. The native cancellation baseline and Arabic overlap failures are in the delivered P22 evidence archive, alongside successful runs and the failed initial Cairn route. All new test paths are res://qa/p22/; default tools/run_native_qa.py --phase p22 runs inherited and new cases together. Each run uses isolated player-profile directories.

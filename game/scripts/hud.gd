@@ -219,7 +219,9 @@ func _button(text:String, pos:Vector2, extent:Vector2, action:Callable, primary:
     var b:=Button.new()
     b.text=locale.text(text)
     b.text_direction=Control.TEXT_DIRECTION_AUTO
-    b.layout_direction=Control.LAYOUT_DIRECTION_RTL if locale.is_arabic() else Control.LAYOUT_DIRECTION_LTR
+    # Atlas panels have explicit physical positions shared with native draw
+    # calls. Mirror text alignment only there; title/menu retains RTL layout.
+    b.layout_direction=Control.LAYOUT_DIRECTION_RTL if locale.is_arabic() and state!="frontier_map" else Control.LAYOUT_DIRECTION_LTR
     b.position=pos
     b.size=extent
     b.clip_text=true
@@ -421,9 +423,10 @@ func show_state(next:String)->void:
             for i in range(Chronology.ALL_REALMS.size()):
                 var d=Chronology.ALL_REALMS[i]
                 var state0="TRUTH RESTORED" if frontier_realms.has(d.id) else "FORTRESS CLEARED" if Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord) else "SEALED"
-                var label=("%02d  "%(i+1))+str(d.name)+"\n"+state0
+                var label=("%02d  "%(i+1))+str(d.name)
                 var b=_button(label,Vector2(34,108+i*rowh),Vector2(roww,rowh-9),func():_world_inspect(i),i==world_selection)
                 b.icon=null;b.add_theme_font_size_override("font_size",15);b.add_theme_stylebox_override("normal",_style(Color(.09,.17,.19) if i==world_selection else Color(.035,.065,.086),d.color if i==world_selection else Color(.18,.28,.33),2))
+                b.size=Vector2(roww,rowh-9);b.tooltip_text=locale.text(state0)
         var tabs=[["MAP",0],["RELIC ARCHIVE",1],["WORLDS",2],["FORTRESSES",3]]
         var button_w=minf(168.,(w-310.)/4.-12.)
         var start=w-(button_w+10.)*4.-252.

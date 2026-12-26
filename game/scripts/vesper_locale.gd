@@ -87,6 +87,17 @@ func text(source: String) -> String:
     return translated
 
 const EXACT={
+    "LOCKS":"الأقفال",
+    "LENSES":"العدسات",
+    "STARS":"النجوم",
+    "MECHANISMS":"الآليات",
+    "SEALS":"الأختام",
+    "GUARDS":"الحراس",
+    "ARCHIVE OPEN":"الأرشيف مفتوح",
+    "RESTORE MECHANISMS":"أصلح الآليات",
+    "RECLAIMED":"مُستعاد",
+    "GUARDIAN DOWN":"تم إسقاط الحارس",
+    "GUARDIAN ACTIVE":"الحارس نشط",
     "BACK TO PLAY":"عودة إلى اللعب",
     "WORLDS":"العوالم",
     "OBJECTIVE":"الهدف",
@@ -588,6 +599,9 @@ const EXACT={
     "RETURNED TO THE QUAY":"عدت إلى الرصيف",
 }
 const FORMATS={
+    "%d/%d MECHANISMS  •  %d/%d GUARDS • CHARGE %ds":"الآليات {1}/{2} • الحراس {3}/{4} • الشحنة {5}ث",
+    "%d/%d MECHANISMS  •  %d/%d GUARDS":"الآليات {1}/{2} • الحراس {3}/{4}",
+    "%d/%d %s  •  %s":"{3} {1}/{2} • {4}",
     "FORTRESS COORDINATES  X %dm  •  Z %dm":"إحداثيات القلعة X {1}م • Z {2}م",
     "Entry is sealed. Complete: %s.":"المدخل مغلق. أكمل: {1}.",
     "Your records are verified. You may open the gate and walk into %s.":"تم التحقق من سجلاتك. يمكنك فتح البوابة والمشي إلى {1}.",

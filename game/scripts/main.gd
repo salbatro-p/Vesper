@@ -270,11 +270,16 @@ func resume_game()->void:
     if not OS.has_feature("mobile") and not QA:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
     if ending_resume:_start_chronology_arc()
 func return_menu()->void:
+    if state=="menu":return
     get_tree().paused=false
     state="menu"
     rush_mode=false;hud.rush_mode=false;rift_mode=false;hud.rift_mode=false;hud.frontier_mode=false
     player.set_active(false)
     Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+    # Unwind any staged realm builder before freeing the world it owns.
+    # The player is inactive, and the menu input is not exposed until rebuild.
+    if is_instance_valid(world.frontiers) and is_instance_valid(world.frontiers.realms):
+        await world.frontiers.realms.cancel_build_and_wait()
     # Rebuild fresh copy; checkpoint file survives. No previous project data is touched.
     world.queue_free()
     player.queue_free()

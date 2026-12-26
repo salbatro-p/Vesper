@@ -37,6 +37,11 @@ var entry_build_us:Dictionary={}
 var fortress_build_us:Dictionary={}
 var entry_max_slice_us:Dictionary={}
 var building_realm:=false
+# A realm build owns the mutable state until it unwinds. A cancellation must
+# never destroy a node or clear the realm dictionary while a builder can resume.
+var build_cancel_requested:=false
+var build_cancel_success:=true
+var build_cancel_count:=0
 var lighting_tween:Tween
 var entry_slice_peak:=0
 var entry_slice_start:=0
@@ -205,7 +210,10 @@ func _physics_process(dt:float)->void:
  dressing.advance(dt,String(realm.get("id","")) if active else "")
  dressing.poll()
  if active:
-  if building_realm:return
+  if building_realm:
+   # While doors are closed, moving away cancels the prepared entry.
+   if not build_cancel_requested and gates.has(realm.id) and gates[realm.id].requested and _flat(player.position,ORIGIN)>18.0:_leave(true)
+   return
   if gates.has(realm.id):
    var g=gates[realm.id];_gate_motion(g,dt);_fortress_label(realm,g)
   _tick_realm(dt);return
@@ -329,6 +337,9 @@ func interact()->bool:
    else:information.emit("REWARD NOT SAVED / TRY AGAIN")
  return true
 func _enter(d:Dictionary)->void:
+ if active or building_realm:return
+ build_cancel_requested=false
+ build_cancel_success=true
  realm=d;active=true;ORIGIN=Data.gate_pos(d);crossed_threshold=false;entered_once=false;clock=0;cooldown=0;hazard_cd=0;next_ring_update=0;dressing.clear_placements();guardian_down=false;claimed=frontier.profile.realm_rewards.has(d.id);seals_found.clear()
  gateway_return=ORIGIN+Vector3(0,.25,-7.0)
  gateway_return.y=Reach.ground_height(gateway_return.x,gateway_return.z)+.15
@@ -339,6 +350,12 @@ func _enter(d:Dictionary)->void:
  entry_slice_start=begin;entry_slice_peak=0
  if gates.has(d.id):gates[d.id].title.text=d.name
  await _build_realm()
+ if build_cancelled():
+  building_realm=false
+  if build_cancel_requested and is_inside_tree():
+   build_cancel_count+=1
+   _leave(build_cancel_success)
+  return
  entry_slice_peak=maxi(entry_slice_peak,Time.get_ticks_usec()-entry_slice_start)
  entry_build_us[d.id]=Time.get_ticks_usec()-begin
  entry_max_slice_us[d.id]=entry_slice_peak
@@ -363,10 +380,24 @@ func _apply_realm_lighting(d:Dictionary)->void:
  lighting_tween.tween_property(env,"ambient_light_energy",.50,.9)
  lighting_tween.tween_property(env,"fog_light_color",env.fog_light_color.lerp(d.fog,.24),.9)
  lighting_tween.tween_property(env,"fog_density",.0045 if d.id=="tide" else .0036,.9)
-func _yield_build()->void:
+func build_cancelled()->bool:
+ if build_cancel_requested or not is_inside_tree() or not is_instance_valid(realm_root):return true
+ var cursor:Node=self
+ while is_instance_valid(cursor):
+  if cursor.is_queued_for_deletion():return true
+  cursor=cursor.get_parent()
+ return realm_root.is_queued_for_deletion()
+func _yield_build()->bool:
+ if build_cancelled():return false
  entry_slice_peak=maxi(entry_slice_peak,Time.get_ticks_usec()-entry_slice_start)
  await get_tree().process_frame
  entry_slice_start=Time.get_ticks_usec()
+ return not build_cancelled()
+func cancel_build_and_wait()->void:
+ if not building_realm:return
+ _leave(true)
+ while building_realm and is_inside_tree():
+  await get_tree().process_frame
 func _hazard_material(c:Color,k:float)->ShaderMaterial:
  var m=ShaderMaterial.new();m.shader=preload("res://assets/shaders/chronology_hazard.gdshader");m.set_shader_parameter("tone",c);m.set_shader_parameter("kind",k);return m
 func _factory_panel(at:Vector3,yaw:float,slug:String="factory_window")->void:
@@ -431,15 +462,16 @@ func _build_realm()->void:
  base.albedo_texture=load("res://assets/textures/frontiers/"+tex+"_Diffuse.jpg");base.uv1_triplanar=true;base.uv1_scale=Vector3(.32,.32,.32)
  var metal=_mat(c.darkened(.68),.36,.65);var glow=_mat(c,.26,.3,1.4)
  terrain_record=Land.build(realm.id,realm_root)
- await _yield_build()
+ if not await _yield_build():return
  for s in [-1,1]:
   _box(realm_root,Vector3(s*29,1,28),Vector3(.8,2,62),metal,true)
  _box(realm_root,Vector3(0,1,59),Vector3(58,2,.8),metal,true)
  _label(realm_root,Vector3(0,5,54),realm.name,c)
  _vista(realm_root,base,metal,glow)
- await _yield_build()
+ if not await _yield_build():return
  await preload("res://scripts/chronology_culture_art.gd").new().build(self,true)
- await _yield_build()
+ if build_cancelled():return
+ if not await _yield_build():return
  if realm.id=="clockwork":
   for s in [-1,1]:
    for j in range(4):
@@ -448,9 +480,9 @@ func _build_realm()->void:
     else:dressing.place(realm_root,realm.id,"weathered_boulder",Vector3(s*25,0,z),3.6,.5+j,true)
     dressing.pipe_riser(realm_root,realm.id,Vector3(s*17.8,0,z+2.5),0.0 if s>0 else PI)
     _column(realm_root,Land.point(realm.id,Vector3(s*9,0,z+4)),.8,5.6+j*.6,metal,8)
-    await _yield_build()
+    if not await _yield_build():return
   _engine_hall(metal,glow)
-  await _yield_build()
+  if not await _yield_build():return
   for z in [13.0,28.0,43.0]:
    var m=_hazard_material(c,0.0);var h=_box(realm_root,Vector3(0,.045,z),Vector3(45,.06,1.75),m).get_child(0) as MeshInstance3D;hazard_meshes.append(h)
  elif realm.id=="verdant":
@@ -461,7 +493,7 @@ func _build_realm()->void:
     _model(realm_root,"quartz-crystal-cluster",Vector3(s*25,0,z+4),Vector3(2.5,3.3,2.5),j*.4)
     if j%2==0:dressing.place(realm_root,realm.id,"ancient_roots",Vector3(s*23,-.24,z-2.8),1.05,j*.65,true)
     else:dressing.place(realm_root,realm.id,"weathered_boulder",Vector3(s*25,0,z-3.0),2.8,j*.7,true)
-    await _yield_build()
+    if not await _yield_build():return
   dressing.fern_meadow(realm_root,realm.id)
   for side in [-1,1]:
    var x=side*10.5
@@ -480,7 +512,7 @@ func _build_realm()->void:
     else:dressing.place(realm_root,realm.id,"fort_wall",Vector3(s*24,0,z),5.5,0.0,true)
     dressing.place(realm_root,realm.id,"weathered_boulder",Vector3(s*19,0,z+3),3.0+float(j)*.4,j*.45,true)
     _model(realm_root,"ancient-egyptian-obelisk",Vector3(s*9,0,z+6),Vector3(2.4,11.0,2.4),j*.3)
-    await _yield_build()
+    if not await _yield_build():return
   dressing.place(realm_root,realm.id,"fort_gate",Vector3(0,0,54),5.5,PI*.5,true)
   for side in [-1,1]:
    dressing.place(realm_root,realm.id,"fort_wall",Vector3(side*7.2,0,54),5.5,PI*.5,true)
@@ -490,7 +522,7 @@ func _build_realm()->void:
    var m=_hazard_material(c,1.0);var h=_box(realm_root,Vector3(x,.06,31),Vector3(2.8,.06,36),m).get_child(0) as MeshInstance3D;hazard_meshes.append(h)
  # A grounded cultural work alcove near the arrival, outside the ritual
  # route. Unique context, no additional reward/quest state.
- await _yield_build()
+ if not await _yield_build():return
  var q0=Vector2(12.,5.)
  var low=INF;var high=-INF
  for dx in [-1.6,1.6]:
@@ -510,9 +542,9 @@ func _build_realm()->void:
   seals.append({"point":ORIGIN+pos+Vector3.UP*1.85,"body":body,"gem":art,"label":label})
  var trophy=PrismMesh.new();trophy.size=Vector3(1.8,2.8,1.1);_mesh(realm_root,trophy,Vector3(0,2.5,50),glow)
  _label(realm_root,Vector3(0,4.4,50),"RECLAMATION / SEALS + GUARDIAN",c)
- await _yield_build()
+ if not await _yield_build():return
  witness=_spawn("civilian","civilian",realm.witness,realm.witness_name,Vector3(-5,0,8),1.65,75.0,2.0,1.0,0.0,.70)
- await _yield_build()
+ if not await _yield_build():return
  guardian=_spawn("hostile",realm.role,realm.slug,realm.guardian,Vector3(0,0,38),realm.size,realm.hp,realm.speed,realm.reach,realm.damage,realm.windup)
 func _build_extended()->void:
  var ext=Data.extent(realm.id)
@@ -524,7 +556,7 @@ func _build_extended()->void:
  var tex="res://assets/textures/p12b/"+border_skin+"/"
  metal.albedo_texture=load(tex+"Diffuse.jpg");metal.normal_enabled=true;metal.normal_texture=load(tex+"nor_gl.jpg");metal.roughness_texture=load(tex+"Rough.jpg");metal.uv1_triplanar=true;metal.uv1_scale=Vector3(.38,.38,.38)
  terrain_record=Land.build(realm.id,realm_root,second_mesh_cache.get(realm.id,{}))
- await _yield_build()
+ if not await _yield_build():return
  # Bound the authored environment with physical low perimeter walls segmented
  # along the grade, not invisible clipping through a canyon.
  for side in [-1,1]:
@@ -537,11 +569,13 @@ func _build_extended()->void:
   for z in [ext.y]:
    var y=Land.height(realm.id,x,z)
    _box(realm_root,Vector3(x,y+1.3,z),Vector3(5.3,2.6,.7),metal,true)
- await _yield_build()
+ if not await _yield_build():return
  if Data.second(realm.id):
   await second_act.build(true);return
  await extension.build(true)
+ if build_cancelled():return
  await preload("res://scripts/chronology_culture_art.gd").new().build(self,true)
+ if build_cancelled():return
  await population.spawn(true)
 
 func _vista(root:Node3D,base:Material,metal:Material,glow:Material)->void:
@@ -678,6 +712,12 @@ func _tick_realm(dt:float)->void:
  return_previous=pos.z
 
 func _leave(success:bool)->void:
+ if not active:return
+ if building_realm:
+  build_cancel_requested=true
+  build_cancel_success=build_cancel_success and success
+  if gates.has(realm.id):gates[realm.id].requested=false
+  return
  player.release(false);player.grapple_on=false;player.velocity=Vector3.ZERO;player.realm_flow=Vector2.ZERO
  player.vortex_time=0;player.power_fx.end_vortex()
  for a in actors:
@@ -698,7 +738,7 @@ func _leave(success:bool)->void:
  frontier.hp=frontier.max_hp if not success else maxf(1,frontier.hp)
  frontier.recovery=0;frontier.danger_label="";frontier._update_lighting(frontier.current_region)
  information.emit("RETURNED TO COMMON ROAD" if success else "REALM LOST / RETRY AT THE FORTRESS")
- realm={};status_text=""
+ realm={};status_text="";build_cancel_requested=false;build_cancel_success=true
 func nearest_hostile(from:Vector3)->CharacterBody3D:
  var best:CharacterBody3D
  var dist=INF

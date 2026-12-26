@@ -1,0 +1,53 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+ACCORD_REACH terrain_faces=38636 native_patches=53 waystations=6 waymarkers=9 prior_max_slice_us=43217
+REACHED (316.0, 696.5) (316.0, 0.040415, 696.9271)
+ACCORD_ENTRY verdant build_us=523552 max_slice_us=88846
+REACHED (316.0, 705.0) (316.0, 0.000938, 705.1335)
+PASS verdant actual guard OPEN and initial crossing
+REACHED (316.0, 712.0) (316.0, 0.000938, 711.5299)
+PASS verdant approach guardian
+PASS verdant actual aimed guardian defeat
+REACHED (316.0, 711.6) (316.0, 0.000938, 711.7819)
+REACHED (300.0, 711.6) (299.8397, 0.000938, 711.6012)
+PASS verdant earned seal 0
+REACHED (316.0, 722.6) (315.8498, 0.000938, 722.4796)
+REACHED (332.0, 722.6) (331.7573, -0.000179, 722.5967)
+PASS verdant earned seal 1
+REACHED (316.0, 739.6) (316.214, 0.000831, 739.3779)
+REACHED (311.0, 739.6) (311.3366, 0.000831, 739.5838)
+PASS verdant earned seal 2
+PASS verdant complete seals before reward
+REACHED (316.0, 747.5) (316.0164, 0.000831, 747.5652)
+CLAIM verdant RECLAIM MEMORY SEED
+PASS verdant earned unique truth via input
+REACHED (316.0, 705.0) (316.0002, 0.000831, 704.8707)
+PASS verdant actual return crossing
+REACHED (476.0, 696.5) (476.0, 0.04042, 696.9362)
+ACCORD_ENTRY cairn build_us=296672 max_slice_us=39596
+REACHED (476.0, 705.0) (476.0, 0.00043, 705.1429)
+PASS cairn actual guard OPEN and initial crossing
+REACHED (476.0, 712.0) (476.0, 0.00043, 711.5394)
+PASS cairn approach guardian
+PASS cairn actual aimed guardian defeat
+REACHED (476.0, 709.5) (476.0, 0.00043, 709.9913)
+REACHED (462.0, 709.5) (462.0709, 0.328096, 709.5067)
+REACHED (462.0, 713.6) (461.9755, 0.000996, 713.3554)
+PASS cairn earned seal 0
+REACHED (461.9755, 709.5) (461.9755, 0.141767, 709.9817)
+REACHED (490.0, 709.5) (489.74, -2.249491, 709.505)
+REACHED (490.0, 733.6) (489.9961, 0.000338, 733.4301)
+PASS cairn earned seal 1
+PASS cairn complete seals before reward
+REACHED (476.0, 747.5) (475.9067, 0.000338, 747.5901)
+CLAIM cairn RECLAIM CINDER HEART
+PASS cairn earned unique truth via input
+REACHED (476.0, 705.0) (475.9997, 0.000338, 704.8207)
+PASS cairn actual return crossing
+PASS both earned records persisted
+PASS fresh save read contains both earned truths
+PASS no defeat or fallback fall
+P22_LEGACY_REALM_ROUTE 20/20 native_walk_m=310.366512447596 entries=2 exits=2 hits=7 rewards=["verdant", "cairn"]

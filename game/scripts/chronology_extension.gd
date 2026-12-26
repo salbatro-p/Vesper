@@ -62,7 +62,7 @@ func build(incremental:bool=false)->void:
   "tide":await build_tide(incremental)
   "mirage":await build_mirage(incremental)
   "astral":await build_astral(incremental)
- if incremental:await r._yield_build()
+ if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
  var t=D.terminal(r.realm.id)
  var p=local(t)
  # Central archive: a genuine solid foundation, two distinct ring layers
@@ -79,7 +79,7 @@ func build(incremental:bool=false)->void:
   if is_instance_valid(gate):gate.queue_free();gate=null
  # Inhabitants retain imported rigs and visible speech; no hostile king cloned
  # merely to give the new areas an identical fight.
- if incremental:await r._yield_build()
+ if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
  r.witness=r._spawn("civilian","civilian",r.realm.witness,r.realm.witness_name,Vector3(-5,0,8),1.65,75.,2.,1.,0.,.7)
 
 func scenery(slug:String,p:Vector3,size0:Vector3,yaw:float=0.0)->Node3D:
@@ -149,14 +149,14 @@ func build_tide(incremental:bool=false)->void:
   for side in [-1,1]:
    r._box(r.realm_root,Vector3(side*39.4,.3,z),Vector3(.8,4.8,15.4),metal,true)
   for bank in [-1,1]:r._label(r.realm_root,local(Vector2(34,z+bank*8.),2.4),"RESCUE RAMP",r.realm.color,22)
-  if incremental:await r._yield_build()
+  if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
  # Flooded docks, grounded ship silhouette and a coastal beacon create
  # an immediately distinguishable skyline. These are outside the playable boundary.
  scenery("cargo-container-ship",Vector3(-54,-2.8,49),Vector3(13,12,46),-.13)
  scenery("red-lighthouse",Vector3(48,9,77),Vector3(6,19,6),0)
  for side in [-1,1]:
   roofed_gallery(Vector2(side*29,43),9.,11.,metal)
-  if incremental:await r._yield_build()
+  if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
   for j in range(3):
    var p=local(Vector2(side*31,12.+j*3.5))
    scenery("harbor-mooring-bollard",p+Vector3.UP*.6,Vector3(1.15,1.2,.85),j*.4)
@@ -204,13 +204,13 @@ func build_mirage(incremental:bool=false)->void:
     # perimeter buttress row. No collision flags are disabled.
     r.dressing.place(r.realm_root,r.realm.id,"fort_wall",Vector3(side*42.3,0,q.y+float(j)*6.8),4.2,0,true)
   r.dressing.place(r.realm_root,r.realm.id,"weathered_boulder",Vector3(q.x*1.65,0,q.y+8),3.3,.8*i,true)
-  if incremental:await r._yield_build()
+  if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
  # Roofed wings, actual colonnades and ancient carved stone markers rather
  # than an empty, repeated arena. Side architecture frames the active lenses.
  for side in [-1,1]:
   for z in [13.,35.,59.,78.]:
    roofed_gallery(Vector2(side*33,z),9,10.8,ivory)
-   if incremental:await r._yield_build()
+   if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
   scenery("ancient-egyptian-obelisk",Vector3(side*47,9,68),Vector3(4.2,18,4.2),.25*side)
   scenery("ancient-ruins",Vector3(side*49,4.5,96),Vector3(13,10,18),.4*side)
  # Real chamber door: a visible collision slab in a portal. Side passages
@@ -265,12 +265,12 @@ func build_astral(incremental:bool=false)->void:
   for j in range(3):
    var at=local(Vector2((-1 if j%2==0 else 1)*(20.+j*4.),q.y-8+j*5))
    r.dressing.place(r.realm_root,r.realm.id,"weathered_boulder",at,5.4+j*1.4,.6*j,true,false)
-  if incremental:await r._yield_build()
+  if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
  # Snow line observatory installations, actual shelters and instrument wings.
  for side in [-1,1]:
   roofed_gallery(Vector2(side*22,38),8.,10.5,metal)
   roofed_gallery(Vector2(side*22,89),8.,11.5,metal)
-  if incremental:await r._yield_build()
+  if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
   var at=local(Vector2(side*26,102))
   scenery("satellite-dish-antenna",at+Vector3.UP*3.2,Vector3(6.8,6.4,7.4),side*.8)
   scenery("satellite-dish-antenna",Vector3(side*44,18,106),Vector3(14,11,12),side*.4)

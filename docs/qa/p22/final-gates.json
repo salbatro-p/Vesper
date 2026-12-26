@@ -1,0 +1,74 @@
+[
+  {
+    "task": "p22/cancel_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 5.42,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS subsequent realm can fully build\nPASS subsequent realm cleans up normally\nP22_CANCEL_GATE 23/23"
+  },
+  {
+    "task": "p22/cancel_depth_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 12.15,
+    "failures": [],
+    "errors": [],
+    "summary": "ACCORD_ENTRY clockwork build_us=919845 max_slice_us=142004\nPASS new scene builds realm after teardown\nP22_DEPTH_GATE 61/61 attempts=27"
+  },
+  {
+    "task": "p22/monument_geometry_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 14.14,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS embervault six spatial detail batches\nMONUMENT_METRICS embervault pads=6 native_colliders=82 detail_instances=102 corner_error=0.00000039651741\nP22_MONUMENT_GEOMETRY_GATE 9/9 pads=18 colliders=250 rays=72"
+  },
+  {
+    "task": "p22/second_geometry_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 15.51,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS embervault six surveyed feasible ramps\nPASS embervault real support for 18 detail objects\nP22_SECOND_GEOMETRY_GATE 9/9 rays=474 ramps=18 props=48"
+  },
+  {
+    "task": "p22/hazard_effect_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 15.92,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS reclaimed world retains unlocked return routes\nPASS environmental motion cleared after return\nP22_HAZARD_EFFECT 12/12"
+  },
+  {
+    "task": "p22/world_ledger_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 6.41,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS old six truth completion still intact and chapter two locked pending actual claims\nPASS real touch returns to play\nP22_WORLD_LEDGER 42/42"
+  },
+  {
+    "task": "p22/extended_route_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 104.89,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS new and old reward ledger persisted\nPASS independent save reload all six and chosen covenant\nP22_EXTENDED_ROUTE 54/54 walk_m=660.455159425735 entries=3 exits=3 rewards=[\"clockwork\", \"verdant\", \"cairn\", \"tide\", \"mirage\", \"astral\"]"
+  },
+  {
+    "task": "p21/reach_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 158.74,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS twelve authored residents, streamed local population\nPASS no warp during walking or gate activation\nP21_REACH {\"abnormal_steps\":[],\"checks\":91,\"defeats\":0,\"distance_m\":2969.8996821628,\"entries\":9,\"entry_build_us\":{\"astral\":785390,\"cairn\":249038,\"clockwork\":926627,\"embervault\":1570380,\"mirage\":830978,\"silva\":1366451,\"stormworks\":785324,\"tide\":632103,\"verdant\":642144},\"entry_max_slice_us\":{\"astral\":133161,\"cairn\":32097,\"clockwork\":153913,\"embervault\":417040,\"mirage\":256581,\"silva\":109930,\"stormworks\":86897,\"tide\":129140,\"verdant\":115491},\"exits\":9,\"fallback_falls\":0,\"fixture\":\"single initial pose + earned-record fixtures, no full campaign\",\"fortress_build_us\":{\"astral\":22937,\"cairn\":7826,\"clockwork\":19175,\"embervault\":5760,\"mirage\":15952,\"silva\":8461,\"stormworks\":9484,\"tide\":17319,\"verdant\":8210},\"guard_checks\":9,\"largest_step\":{\"after\":\"(217.9683, 3.242567, 665.4035)\",\"before\":\"(217.9681, 3.289051, 665.3135)\",\"fall_count\":0,\"realm\":\"\"},\"max_cpu_step_ms\":422.542,\"max_step_m\":0.101319693028927,\"p95_cpu_step_ms\":6.509,\"p99_cpu_step_ms\":15.301,\"passed\":91,\"peak_residents\":2,\"steps\":34563,\"terrain_max_slice_us\":46817,\"terrain_total_build_us\":1341994,\"waypoints\":[{\"x\":156.0,\"y\":-0.0134210539981723,\"z\":680.397399902344},{\"x\":156.0,\"y\":-0.0145318936556578,\"z\":680.573181152344},{\"x\":156.0,\"y\":0.0400541052222252,\"z\":697.098449707031},{\"x\":156.0,\"y\":0.0408338829874992,\"z\":696.002624511719},{\"x\":156.0,\"y\":0.000938748009502888,\"z\":704.982177734375},{\"x\":156.000015258789,\"y\":-0.00865476857870817,\"z\":678.59619140625},{\"x\":217.713485717773,\"y\":0.00446675065904856,\"z\":679.982238769531},{\"x\":217.998962402344,\"y\":3.76758337020874,\"z\":664.368408203125},{\"x\":224.244827270508,\"y\":3.37476515769958,\"z\":664.909851074219},{\"x\":218.148941040039,\"y\":3.67049646377563,\"z\":664.551635742188},{\"x\":217.999603271484,\"y\":0.00503447325900197,\"z\":680.21923828125},{\"x\":316.452331542969,\"y\":-0.0226926580071449,\"z\":679.999694824219},{\"x\":316.002014160156,\"y\":0.0401816815137863,\"z\":697.054382324219},{\"x\":316.000061035156,\"y\":0.000704141333699226,\"z\":704.975952148438},{\"x\":316.000061035156,\"y\":-0.0156884379684925,\"z\":678.591796875},{\"x\":476.370239257812,\"y\":-0.00943552143871784,\"z\":679.999816894531},{\"x\":476.001342773438,\"y\":0.0404746606945992,\"z\":697.069030761719},{\"x\":476.000122070312,\"y\":0.000484428834170103,\"z\":704.990783691406},{\"x\":476.000122070312,\"y\":-0.00675987964496017,\"z\":678.6044921875},{\"x\":81.6394500732422,\"y\":0.00665788725018501,\"z\":679.999755859375},{\"x\":81.9999084472656,\"y\":-0.0644282102584839,\"z\":920.367797851562},{\"x\":155.973068237305,\"y\":0.120663732290268,\"z\":920.003295898438},{\"x\":156.000259399414,\"y\":0.0402639918029308,\"z\":937.0791015625},{\"x\":156.000015258789,\"y\":0.000273757381364703,\"z\":945.001098632812},{\"x\":156.000030517578,\"y\":0.121483087539673,\"z\":918.618530273438},{\"x\":316.369873046875,\"y\":0.234980627894402,\"z\":919.99951171875},{\"x\":316.0009765625,\"y\":0.04015938565135,\"z\":937.077758789062},{\"x\":316.0,\"y\":0.000169150531291962,\"z\":944.999328613281},{\"x\":316.0,\"y\":0.236539036035538,\"z\":918.622314453125},{\"x\":476.369720458984,\"y\":0.0985986292362213,\"z\":919.999450683594},{\"x\":476.0009765625,\"y\":0.0401695072650909,\"z\":937.07421875},{\"x\":476.000030517578,\"y\":0.52187716960907,\"z\":944.942016601562},{\"x\":476.000183105469,\"y\":0.103065319359303,\"z\":919.253051757812},{\"x\":81.6401290893555,\"y\":-0.0602223351597786,\"z\":919.999816894531},{\"x\":81.9996948242188,\"y\":0.0608592480421066,\"z\":1160.27575683594},{\"x\":155.972854614258,\"y\":-0.113811008632183,\"z\":1160.00231933594},{\"x\":156.000289916992,\"y\":0.0404114276170731,\"z\":1177.07434082031},{\"x\":156.000045776367,\"y\":0.000421192962676287,\"z\":1184.99194335938},{\"x\":156.000045776367,\"y\":-0.116375491023064,\"z\":1158.62292480469},{\"x\":316.369476318359,\"y\":-0.222067773342133,\"z\":1159.99938964844},{\"x\":316.001373291016,\"y\":0.0400597527623177,\"z\":1177.0654296875},{\"x\":316.000091552734,\"y\":0.169399917125702,\"z\":1184.97998046875},{\"x\":315.999908447266,\"y\":-0.225925073027611,\"z\":1158.59289550781},{\"x\":476.369506835938,\"y\":-0.0924258828163147,\"z\":1159.99987792969},{\"x\":476.001251220703,\"y\":0.0401820167899132,\"z\":1177.0693359375},{\"x\":476.000274658203,\"y\":0.193089053034782,\"z\":1184.98156738281},{\"x\":476.000030517578,\"y\":-0.0982842892408371,\"z\":1158.59436035156}]}"
+  }
+]

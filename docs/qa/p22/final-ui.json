@@ -1,0 +1,47 @@
+[
+  {
+    "task": "p12a/responsive_input_gate",
+    "group": "historical",
+    "rc": 0,
+    "seconds": 2.49,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS (2400.0, 1080.0) scaled pause works\nPASS (2400.0, 1080.0) resume restores active input\nP12A_RESPONSIVE_INPUT_GATE 21/21"
+  },
+  {
+    "task": "p18/economy_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 5.2,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS low flash suppresses helix and travel effects\nPASS release hides shear root\nP18_ECONOMY 104/104"
+  },
+  {
+    "task": "p21/menu_locale_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 3.43,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS native Pause settings exposes language\nPASS resume still restores gameplay\nP21_MENU_LOCALE 36/36"
+  },
+  {
+    "task": "p21/rift_entry_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 2.88,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS pause freezes encounter\nPASS resume returns to actual fight\nP21_RIFT_ENTRY_GATE 11/11 hostile_hits=1 player_hits=1"
+  },
+  {
+    "task": "p21/chapter1_route",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 8.39,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS clean relaunch exposes Continue\nPASS Chapter I completion and witnesses persisted; Chapter II opens\nP21_CHAPTER1_RELAUNCH 14/14 completed=true native normal-input route, not blind human"
+  }
+]

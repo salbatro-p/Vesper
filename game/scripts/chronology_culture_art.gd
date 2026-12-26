@@ -13,7 +13,7 @@ func build(owner:Node3D,incremental:bool=false)->void:
  r=owner;id=r.realm.id;root=Node3D.new();root.name="CulturalArchitecture";r.realm_root.add_child(root)
  if not Data.extended(id):
   legacy()
-  if incremental:await r._yield_build()
+  if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
   flush();root.set_meta("authored_box_instances",count);return
  var stone=material("seaworn_sandstone_brick" if id=="tide" else "large_sandstone_blocks" if id=="mirage" else "marble_cliff_01",Color.WHITE,.82,0.)
  var ground=material("damp_beach_sand" if id=="tide" else "sand_01" if id=="mirage" else "snow_01",Color.WHITE,.89,0.)
@@ -27,9 +27,9 @@ func build(owner:Node3D,incremental:bool=false)->void:
   mirage(stone,brass,dark,light)
  else:
   astral(stone,pale,dark,light)
- if incremental:await r._yield_build()
+ if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
  outer_land(ground,stone)
- if incremental:await r._yield_build()
+ if incremental and (not is_instance_valid(r) or not await r._yield_build()):return
  flush()
  root.set_meta("authored_box_instances",count)
 func material(slug:String,tint:Color,rough:float,metal:float)->StandardMaterial3D:
