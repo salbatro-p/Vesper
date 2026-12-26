@@ -649,6 +649,8 @@ func _sync_frontiers()->void:
     hud.frontier_records=f.profile.records.duplicate()
     hud.frontier_anomalies=f.profile.anomalies.duplicate()
     hud.frontier_realms=f.profile.realm_rewards.duplicate()
+    hud.frontier_market_lore=f.profile.market_lore.duplicate()
+    hud.frontier_market_services=f.profile.market_services.duplicate()
     hud.frontier_tools=f.profile.realm_tools.duplicate()
     hud.frontier_lore=f.profile.realm_lore.duplicate()
     hud.frontier_truth_texts=f.realms.TESTIMONIES

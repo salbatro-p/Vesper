@@ -1,0 +1,24 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS old format without market fields written
+PASS old realm reward preserved and civic ledger empty
+PASS unearned hospitality cannot be consumed
+PASS unknown district rejects lore and service
+PASS valid local account persists
+PASS earned hospitality persists exactly once
+PASS roundtrip preserves prior truth and new records
+PASS malformed civic IDs and unearned service filtered
+PASS Arabic preference saves
+PASS clockwork all seven authored texts Arabic
+PASS verdant all seven authored texts Arabic
+PASS cairn all seven authored texts Arabic
+PASS tide all seven authored texts Arabic
+PASS mirage all seven authored texts Arabic
+PASS astral all seven authored texts Arabic
+PASS stormworks all seven authored texts Arabic
+PASS silva all seven authored texts Arabic
+PASS embervault all seven authored texts Arabic
+PASS dynamic earned restoration amount localized
+PASS saved Arabic reload
+PASS English returns original data
+P23_CIVIC_SAVE_LOCALE 21/21

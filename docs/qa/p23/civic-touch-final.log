@@ -1,0 +1,173 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+ACCORD_REACH terrain_faces=38636 native_patches=53 waystations=6 waymarkers=9 prior_max_slice_us=52188
+PASS nine civic courts ready and actual native population data
+PASS clockwork native roof, terrain overlay, and solid supports
+PASS verdant native roof, terrain overlay, and solid supports
+PASS cairn native roof, terrain overlay, and solid supports
+PASS tide native roof, terrain overlay, and solid supports
+PASS mirage native roof, terrain overlay, and solid supports
+PASS astral native roof, terrain overlay, and solid supports
+PASS stormworks native roof, terrain overlay, and solid supports
+PASS silva native roof, terrain overlay, and solid supports
+PASS embervault native roof, terrain overlay, and solid supports
+PASS nine distinct roof profiles
+PASS clockwork 3 actual streamed roles
+PASS clockwork merchant actual imported animation and civilian collision
+PASS clockwork citizen actual imported animation and civilian collision
+PASS clockwork guard actual imported animation and civilian collision
+PASS clockwork distinct active civic routines
+PASS clockwork native walking surface (-5.0, -4.0)
+PASS clockwork native walking surface (-5.0, -1.0)
+PASS clockwork native walking surface (0.0, -4.0)
+PASS clockwork native walking surface (0.0, -1.0)
+PASS clockwork native walking surface (5.0, -4.0)
+PASS clockwork native walking surface (5.0, -1.0)
+PASS clockwork ordinary approach from common road
+PASS clockwork native contextual touch local account
+PASS clockwork native contextual touch road watch
+PASS clockwork native contextual touch merchant requires earned truth
+PASS clockwork no unauthorized world claim or gate approval
+PASS verdant 3 actual streamed roles
+PASS verdant merchant actual imported animation and civilian collision
+PASS verdant citizen actual imported animation and civilian collision
+PASS verdant guard actual imported animation and civilian collision
+PASS verdant distinct active civic routines
+PASS verdant native walking surface (-5.0, -4.0)
+PASS verdant native walking surface (-5.0, -1.0)
+PASS verdant native walking surface (0.0, -4.0)
+PASS verdant native walking surface (0.0, -1.0)
+PASS verdant native walking surface (5.0, -4.0)
+PASS verdant native walking surface (5.0, -1.0)
+PASS verdant ordinary approach from common road
+PASS verdant native contextual touch local account
+PASS verdant native contextual touch road watch
+PASS verdant native contextual touch merchant requires earned truth
+PASS verdant no unauthorized world claim or gate approval
+PASS cairn 3 actual streamed roles
+PASS cairn merchant actual imported animation and civilian collision
+PASS cairn citizen actual imported animation and civilian collision
+PASS cairn guard actual imported animation and civilian collision
+PASS cairn distinct active civic routines
+PASS cairn native walking surface (-5.0, -4.0)
+PASS cairn native walking surface (-5.0, -1.0)
+PASS cairn native walking surface (0.0, -4.0)
+PASS cairn native walking surface (0.0, -1.0)
+PASS cairn native walking surface (5.0, -4.0)
+PASS cairn native walking surface (5.0, -1.0)
+PASS cairn ordinary approach from common road
+PASS cairn native contextual touch local account
+PASS cairn native contextual touch road watch
+PASS cairn native contextual touch merchant requires earned truth
+PASS cairn no unauthorized world claim or gate approval
+PASS tide 3 actual streamed roles
+PASS tide merchant actual imported animation and civilian collision
+PASS tide citizen actual imported animation and civilian collision
+PASS tide guard actual imported animation and civilian collision
+PASS tide distinct active civic routines
+PASS tide native walking surface (-5.0, -4.0)
+PASS tide native walking surface (-5.0, -1.0)
+PASS tide native walking surface (0.0, -4.0)
+PASS tide native walking surface (0.0, -1.0)
+PASS tide native walking surface (5.0, -4.0)
+PASS tide native walking surface (5.0, -1.0)
+PASS tide ordinary approach from common road
+PASS tide native contextual touch local account
+PASS tide native contextual touch road watch
+PASS tide native contextual touch merchant requires earned truth
+PASS tide no unauthorized world claim or gate approval
+BLOCKED (156.0, 0.0, 920.0) (144.7731, 0.005914, 923.9401)
+PASS mirage 3 actual streamed roles
+PASS mirage merchant actual imported animation and civilian collision
+PASS mirage citizen actual imported animation and civilian collision
+PASS mirage guard actual imported animation and civilian collision
+PASS mirage distinct active civic routines
+PASS mirage native walking surface (-5.0, -4.0)
+PASS mirage native walking surface (-5.0, -1.0)
+PASS mirage native walking surface (0.0, -4.0)
+PASS mirage native walking surface (0.0, -1.0)
+PASS mirage native walking surface (5.0, -4.0)
+PASS mirage native walking surface (5.0, -1.0)
+PASS mirage ordinary approach from common road
+PASS mirage native contextual touch local account
+PASS mirage native contextual touch road watch
+PASS mirage native contextual touch merchant requires earned truth
+PASS mirage no unauthorized world claim or gate approval
+PASS astral 3 actual streamed roles
+PASS astral merchant actual imported animation and civilian collision
+PASS astral citizen actual imported animation and civilian collision
+PASS astral guard actual imported animation and civilian collision
+PASS astral distinct active civic routines
+PASS astral native walking surface (-5.0, -4.0)
+PASS astral native walking surface (-5.0, -1.0)
+PASS astral native walking surface (0.0, -4.0)
+PASS astral native walking surface (0.0, -1.0)
+PASS astral native walking surface (5.0, -4.0)
+PASS astral native walking surface (5.0, -1.0)
+PASS astral ordinary approach from common road
+PASS astral native contextual touch local account
+PASS astral native contextual touch road watch
+PASS astral native contextual touch merchant requires earned truth
+PASS astral no unauthorized world claim or gate approval
+PASS stormworks 3 actual streamed roles
+PASS stormworks merchant actual imported animation and civilian collision
+PASS stormworks citizen actual imported animation and civilian collision
+PASS stormworks guard actual imported animation and civilian collision
+PASS stormworks distinct active civic routines
+PASS stormworks native walking surface (-5.0, -4.0)
+PASS stormworks native walking surface (-5.0, -1.0)
+PASS stormworks native walking surface (0.0, -4.0)
+PASS stormworks native walking surface (0.0, -1.0)
+PASS stormworks native walking surface (5.0, -4.0)
+PASS stormworks native walking surface (5.0, -1.0)
+PASS stormworks ordinary approach from common road
+PASS stormworks native contextual touch local account
+PASS stormworks native contextual touch road watch
+PASS stormworks native contextual touch merchant requires earned truth
+PASS stormworks no unauthorized world claim or gate approval
+PASS silva 3 actual streamed roles
+PASS silva merchant actual imported animation and civilian collision
+PASS silva citizen actual imported animation and civilian collision
+PASS silva guard actual imported animation and civilian collision
+PASS silva distinct active civic routines
+PASS silva native walking surface (-5.0, -4.0)
+PASS silva native walking surface (-5.0, -1.0)
+PASS silva native walking surface (0.0, -4.0)
+PASS silva native walking surface (0.0, -1.0)
+PASS silva native walking surface (5.0, -4.0)
+PASS silva native walking surface (5.0, -1.0)
+PASS silva ordinary approach from common road
+PASS silva native contextual touch local account
+PASS silva native contextual touch road watch
+PASS silva native contextual touch merchant requires earned truth
+PASS silva no unauthorized world claim or gate approval
+PASS embervault 3 actual streamed roles
+PASS embervault merchant actual imported animation and civilian collision
+PASS embervault citizen actual imported animation and civilian collision
+PASS embervault guard actual imported animation and civilian collision
+PASS embervault distinct active civic routines
+PASS embervault native walking surface (-5.0, -4.0)
+PASS embervault native walking surface (-5.0, -1.0)
+PASS embervault native walking surface (0.0, -4.0)
+PASS embervault native walking surface (0.0, -1.0)
+PASS embervault native walking surface (5.0, -4.0)
+PASS embervault native walking surface (5.0, -1.0)
+PASS embervault ordinary approach from common road
+PASS embervault native contextual touch local account
+PASS embervault native contextual touch road watch
+PASS embervault native contextual touch merchant requires earned truth
+PASS embervault no unauthorized world claim or gate approval
+PASS all 27 roles and 9 accounts exercised
+PASS streaming budget and no actor falls
+PASS returns to known stable merchant id
+PASS service shown only for qualified injured player
+PASS failed save rolls back service and vitality
+PASS one-time real earned restoration
+PASS repeat visit cannot farm hospitality
+PASS independent save reload preserves accounts and spent hospitality
+PASS civic mission/role/title Arabic localization
+PASS native Arabic 3D labels use the bundled Arabic glyph font
+P23_CIVIC_COURTS 165/165 walk_m=462.378489907831 courts=9 roles=27 spawns=30 unloads=27 peak=3 falls=0 work=154 build_us=13372 spawn_us=1141 meshes=183 solid=99 rays=54

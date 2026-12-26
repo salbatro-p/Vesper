@@ -319,7 +319,9 @@ func interact()->bool:
    information.emit("OPENING FORTRESS")
   "road_resident":
    var record=reach.speak()
-   if not record.is_empty():transmission.emit(record.name,record.line)
+   if not record.is_empty():
+    transmission.emit(record.name,record.line)
+    if not String(record.get("notice","")).is_empty():information.emit(record.notice)
   "witness":transmission.emit(realm.witness_name,TESTIMONIES[realm.id] if guardian_down or claimed else realm.witness_line)
   "extension":return extension.interact()
   "second":return second_act.interact()

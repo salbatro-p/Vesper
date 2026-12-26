@@ -35,6 +35,8 @@ var vault_preview_hold:=0.0
 var frontier_anomalies:Dictionary={}
 const Chronology=preload("res://scripts/chronology_data.gd")
 var frontier_realms:Dictionary={}
+var frontier_market_lore:Dictionary={}
+var frontier_market_services:Dictionary={}
 var frontier_concord:=""
 var frontier_southline:Dictionary={}
 var expedition_instrument:=""
@@ -590,6 +592,7 @@ func _pause_center()->Vector2:return Vector2(design_size.x-45,43)
 func _journal_center()->Vector2:return Vector2(design_size.x*.5,42)
 func _listen_center()->Vector2:return Vector2(design_size.x-107,design_size.y-345)
 func _fortress_prompt()->bool:return interaction_available and interaction_label in ["CHECK REQUIREMENTS","REQUEST ENTRY","OPEN"]
+func _civic_prompt()->bool:return interaction_available and interaction_label in ["ASK ROAD WATCH","HEAR LOCAL ACCOUNT","REDEEM HOSPITALITY","SPEAK TO TRADER"]
 func _fortress_prompt_rect()->Rect2:
     return Rect2(design_size*.5+Vector2(54.,24.),Vector2(222.,66.))
 func _hook_center()->Vector2:return Vector2(design_size.x-107,design_size.y-241)
@@ -887,14 +890,24 @@ func _draw()->void:
         _center(v+Vector2(0,32),player.ability_names[i],10,col)
     var hc=_hook_center()
     draw_circle(hc,30,PANEL);draw_arc(hc,29,0,TAU,36,Color(.48,.85,1),1.8,true);_icon(hc-Vector2(0,4),2,17,Color(.48,.85,1));_center(hc+Vector2(0,20),"HOOK",10,MUTED)
-    if _fortress_prompt():
+    if _fortress_prompt() or _civic_prompt():
         var r=_fortress_prompt_rect();var icon=r.position+Vector2(27.,26.)
         _panel(Rect2(r.position+Vector2(20,3),Vector2(r.size.x-20,44)),Color(.07,.075,.08,.91),Color(.86,.70,.42,.84))
         draw_circle(icon,25,Color(.055,.06,.068,.96));draw_arc(icon,25,0,TAU,48,AMBER,2.8,true)
-        # Door silhouette, not one of the combat power glyphs.
-        draw_rect(Rect2(icon+Vector2(-10,-13),Vector2(22,26)),Color(.92,.87,.75),false,1.8)
-        draw_colored_polygon(PackedVector2Array([icon+Vector2(-7,-11),icon+Vector2(5,-7),icon+Vector2(5,12),icon+Vector2(-7,9)]),PALE)
-        draw_circle(icon+Vector2(2,1),1.6,INK)
+        if _civic_prompt():
+            if interaction_label=="REDEEM HOSPITALITY":
+                draw_line(icon+Vector2(-10.,0.),icon+Vector2(10.,0.),MINT,3.,true)
+                draw_line(icon+Vector2(0.,-10.),icon+Vector2(0.,10.),MINT,3.,true)
+            else:
+                # A conversation symbol, visually distinct from the gate.
+                var outline=PackedVector2Array([icon+Vector2(-12,-8),icon+Vector2(12,-8),icon+Vector2(12,7),icon+Vector2(-1,7),icon+Vector2(-7,13),icon+Vector2(-7,7),icon+Vector2(-12,7),icon+Vector2(-12,-8)])
+                draw_polyline(outline,PALE,1.8,true)
+                for x in [-5.,0.,5.]:draw_circle(icon+Vector2(x,-.5),1.2,PALE)
+        else:
+            # Door silhouette, not one of the combat power glyphs.
+            draw_rect(Rect2(icon+Vector2(-10,-13),Vector2(22,26)),Color(.92,.87,.75),false,1.8)
+            draw_colored_polygon(PackedVector2Array([icon+Vector2(-7,-11),icon+Vector2(5,-7),icon+Vector2(5,12),icon+Vector2(-7,9)]),PALE)
+            draw_circle(icon+Vector2(2,1),1.6,INK)
         var localized=locale.text(interaction_label)
         var fs=19
         while fs>12 and font.get_string_size(localized,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x>154.:fs-=1
@@ -1041,7 +1054,11 @@ func _draw_world_ledger(w:float,h:float)->void:
     var restored=frontier_realms.has(d.id);var accessible=Chronology.eligible(d,frontier_anomalies,frontier_realms,frontier_southline,frontier_concord)
     var status="TRUTH RESTORED" if restored else "AVAILABLE / WALK TO FORTRESS" if accessible else "SEALED / COMPLETE REQUIREMENTS"
     _label(Vector2(right+26,197),status,15,MINT if restored else AMBER)
-    var nexty=_paragraph(str(d.lore),Vector2(right+26,225),panel.size.x-52,16,PALE)
+    var civic_status="LOCAL ACCOUNT / RECORDED" if frontier_market_lore.has(d.id) else "LOCAL ACCOUNT / UNKNOWN"
+    var service_status="HOSPITALITY / REDEEMED" if frontier_market_services.has(d.id) else "HOSPITALITY / AVAILABLE" if restored else "HOSPITALITY / EARN TRUTH"
+    _fit(Vector2(right+26,219),civic_status,12,panel.size.x*.48,MINT if frontier_market_lore.has(d.id) else MUTED)
+    _fit(Vector2(right+panel.size.x*.5,219),service_status,12,panel.size.x*.45,AMBER if restored else MUTED)
+    var nexty=_paragraph(str(d.lore),Vector2(right+26,243),panel.size.x-52,16,PALE)
     nexty=maxf(nexty+9,296.)
     var at=Chronology.gate_pos(d)
     _label(Vector2(right+26,nexty),"FORTRESS COORDINATES  X %dm  •  Z %dm"%[int(at.x),int(at.z)],13,MUTED)
@@ -1131,9 +1148,9 @@ func _input(event:InputEvent)->void:
         if event.pressed:
             if not rift_mode and not rush_mode and point.distance_to(_journal_center())<74 and absf(point.y-_journal_center().y)<27:
                 journal_requested.emit();get_viewport().set_input_as_handled();return
-            if _fortress_prompt() and _fortress_prompt_rect().has_point(point):
+            if (_fortress_prompt() or _civic_prompt()) and _fortress_prompt_rect().has_point(point):
                 listen_requested.emit();get_viewport().set_input_as_handled();return
-            if interaction_available and not _fortress_prompt() and absf(point.x-_listen_center().x)<91 and absf(point.y-_listen_center().y)<33:
+            if interaction_available and not _fortress_prompt() and not _civic_prompt() and absf(point.x-_listen_center().x)<91 and absf(point.y-_listen_center().y)<33:
                 listen_requested.emit();get_viewport().set_input_as_handled();return
             if point.distance_to(Vector2(112,design_size.y-250))<39:
                 player.jump_requested=true;get_viewport().set_input_as_handled();return

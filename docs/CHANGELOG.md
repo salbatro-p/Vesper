@@ -38,3 +38,9 @@
 ## P22 — Stability and expert QA
 - Reproduced stale asynchronous realm construction, interrupted entry, and nine-world Arabic ledger overlaps; added cancellation lifecycle, explicit atlas coordinate handling, compact ledger rows and translated dynamic mechanism/guardian status.
 - Preserve all P21 content, assets, saves and delivered APK. Added current geometry, hazard, movement, and bilingual native successor tests; historic tests left intact. See P22_VALIDATION.md for exact results and limitations. This is a source QA checkpoint, not a shipping release or APK rebuild.
+
+
+## P23 — Inhabited civic forecourts
+- Nine culturally authored castle-approach markets, each with one trader, local historian and road guard; actual collision-aware routines, AI streaming budget of three full civic actors, original bilingual lore and contextual touch actions.
+- Finite earned hospitality, transactional profile ledger, old-save compatibility, unique material/roof forms and actual PBR architecture/stock geometry using existing approved assets. No story prerequisite or realm mechanism is bypassed.
+- Native court interaction, actual geometry/colliders, save/locale and prior realm/gate regressions. See P23_VALIDATION.md, raw evidence and P23_SOURCE_DELTA.json. P21 APK remains preserved; current source is QA, no visual/phone/AAA acceptance.

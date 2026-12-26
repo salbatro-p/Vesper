@@ -40,3 +40,7 @@ Use docs/RESTORE_ACCORD_REACH_1_1.md and the default p21 runner. All historical 
 
 ## P22 — Cancellation and bilingual ledger stability
 The default runner phase p22 adds new successor gates without modifying any historical contract. Use an isolated fresh output directory. Run --phase p19 to repeat the original inherited jobs and preserve failures; run the new p22 cases individually for focused validation. See P22_VALIDATION.md. The P21 archive remains a pinned asset source; current Git carries the newer scripts. P22 does not ship a replacement APK.
+
+
+## P23 — Civic forecourt population, native geometry and persistence
+Default phase p23 adds the four current civic gates (p23/civic_courts_gate, p23/civic_geometry_gate, p23/civic_save_locale_gate, p23/civic_lifecycle_gate) on top of P22. Use separate fresh user profiles. Labeled approach fixtures between districts do not count as a full campaign. The native touch interaction checks run with actual screen-touch events. See P23_VALIDATION.md. External asset bytes are unchanged; existing P21 APK is not a P23 export.

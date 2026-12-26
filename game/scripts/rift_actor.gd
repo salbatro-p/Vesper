@@ -558,7 +558,9 @@ func _physics_process(dt:float)->void:
     var wish:=Vector3.ZERO
     if faction=="civilian":
         var threat=arena.nearest_hostile(global_position)
-        if get_meta("realm_resident",false):wish=Vector3.ZERO
+        if get_meta("market_resident",false) and arena.has_method("market_wish"):
+            wish=_steer(arena.market_wish(self,dt),dt)
+        elif get_meta("realm_resident",false):wish=Vector3.ZERO
         elif is_instance_valid(threat) and global_position.distance_to(threat.global_position)<8:
             wish=_steer(_flat_dir(global_position-threat.global_position)*speed,dt,threat)
         else:

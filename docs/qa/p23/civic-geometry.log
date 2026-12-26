@@ -1,0 +1,72 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+ACCORD_REACH terrain_faces=38636 native_patches=53 waystations=6 waymarkers=9 prior_max_slice_us=41016
+PASS all nine built forecourts
+PASS clockwork unique roof shape and actual UV/normal coverage
+PASS clockwork verified preexisting PBR roof textures
+PASS clockwork fitted patterned PBR ground
+PASS clockwork four solid architectural posts
+PASS clockwork central gate approach remains clear of new civic collision
+PASS clockwork bounded native court geometry
+CIVIC_GEOMETRY clockwork { "meshes": 31, "triangles": 24184, "solids": 12 }
+PASS verdant unique roof shape and actual UV/normal coverage
+PASS verdant verified preexisting PBR roof textures
+PASS verdant fitted patterned PBR ground
+PASS verdant four solid architectural posts
+PASS verdant central gate approach remains clear of new civic collision
+PASS verdant bounded native court geometry
+CIVIC_GEOMETRY verdant { "meshes": 29, "triangles": 15768, "solids": 12 }
+PASS cairn unique roof shape and actual UV/normal coverage
+PASS cairn verified preexisting PBR roof textures
+PASS cairn fitted patterned PBR ground
+PASS cairn four solid architectural posts
+PASS cairn central gate approach remains clear of new civic collision
+PASS cairn bounded native court geometry
+CIVIC_GEOMETRY cairn { "meshes": 28, "triangles": 12117, "solids": 12 }
+PASS tide unique roof shape and actual UV/normal coverage
+PASS tide original cloth panels have authored vertex colours
+PASS tide fitted patterned PBR ground
+PASS tide four solid architectural posts
+PASS tide central gate approach remains clear of new civic collision
+PASS tide bounded native court geometry
+CIVIC_GEOMETRY tide { "meshes": 29, "triangles": 17249, "solids": 12 }
+PASS mirage unique roof shape and actual UV/normal coverage
+PASS mirage original cloth panels have authored vertex colours
+PASS mirage fitted patterned PBR ground
+PASS mirage four solid architectural posts
+PASS mirage central gate approach remains clear of new civic collision
+PASS mirage bounded native court geometry
+CIVIC_GEOMETRY mirage { "meshes": 28, "triangles": 17123, "solids": 12 }
+PASS astral unique roof shape and actual UV/normal coverage
+PASS astral verified preexisting PBR roof textures
+PASS astral fitted patterned PBR ground
+PASS astral four solid architectural posts
+PASS astral central gate approach remains clear of new civic collision
+PASS astral bounded native court geometry
+CIVIC_GEOMETRY astral { "meshes": 28, "triangles": 19644, "solids": 12 }
+PASS stormworks unique roof shape and actual UV/normal coverage
+PASS stormworks verified preexisting PBR roof textures
+PASS stormworks fitted patterned PBR ground
+PASS stormworks four solid architectural posts
+PASS stormworks central gate approach remains clear of new civic collision
+PASS stormworks bounded native court geometry
+CIVIC_GEOMETRY stormworks { "meshes": 31, "triangles": 24184, "solids": 12 }
+PASS silva unique roof shape and actual UV/normal coverage
+PASS silva verified preexisting PBR roof textures
+PASS silva fitted patterned PBR ground
+PASS silva four solid architectural posts
+PASS silva central gate approach remains clear of new civic collision
+PASS silva bounded native court geometry
+CIVIC_GEOMETRY silva { "meshes": 29, "triangles": 15768, "solids": 12 }
+PASS embervault unique roof shape and actual UV/normal coverage
+PASS embervault verified preexisting PBR roof textures
+PASS embervault fitted patterned PBR ground
+PASS embervault four solid architectural posts
+PASS embervault central gate approach remains clear of new civic collision
+PASS embervault bounded native court geometry
+CIVIC_GEOMETRY embervault { "meshes": 31, "triangles": 17657, "solids": 12 }
+PASS nine distinct actual mesh shapes
+P23_CIVIC_GEOMETRY 56/56 mesh_nodes=264 near_triangles_total=163694 max_court=24184 solids=108

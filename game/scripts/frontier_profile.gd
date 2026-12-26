@@ -22,6 +22,19 @@ var realm_rewards:Dictionary={}
 const REALM_TOOL_REALMS={"sounding_coil":"tide","beam_collimator":"mirage","ridge_harness":"astral"}
 var realm_tools:Dictionary={}
 var realm_lore:Dictionary={}
+# Civic knowledge and finite earned hospitality. No realm or power unlock.
+var market_lore:Dictionary={}
+var market_services:Dictionary={}
+func record_market_lore(id:String,save:bool)->bool:
+    if Chronology.get_realm(id).is_empty() or market_lore.has(id):return false
+    market_lore[id]=true
+    if save and persist()!=OK:market_lore.erase(id);return false
+    return true
+func redeem_market_service(id:String,save:bool)->bool:
+    if Chronology.get_realm(id).is_empty() or not realm_rewards.has(id) or market_services.has(id):return false
+    market_services[id]=true
+    if save and persist()!=OK:market_services.erase(id);return false
+    return true
 func record_realm_lore(id:String,save:bool)->bool:
     if not id in ["tide","mirage","astral"] or realm_lore.has(id) or not Chronology.eligible(Chronology.get_realm(id),anomalies,realm_rewards):return false
     realm_lore[id]=true
@@ -197,6 +210,12 @@ func load_profile()->void:
     if saved_realms is Dictionary:
         for d in Chronology.SECOND_REALMS:
             if saved_realms.get(d.id,false)==true and Chronology.eligible(d,anomalies,realm_rewards,southline_rewards,concord):realm_rewards[d.id]=true
+    market_lore.clear();market_services.clear()
+    var saved_civic=cfg.get_value("frontier","market_lore",{})
+    var saved_service=cfg.get_value("frontier","market_services",{})
+    for d in Chronology.ALL_REALMS:
+        if saved_civic is Dictionary and saved_civic.get(d.id,false)==true:market_lore[d.id]=true
+        if saved_service is Dictionary and saved_service.get(d.id,false)==true and realm_rewards.has(d.id):market_services[d.id]=true
     var saved_relays=cfg.get_value("frontier","relays",{})
     if saved_relays is Dictionary:
         for d in Story.RELAYS:
@@ -215,6 +234,7 @@ func persist()->Error:
     cfg.set_value("frontier","encounters",encounters);cfg.set_value("frontier","scout_active",scout_active);cfg.set_value("frontier","warden_active",warden_active)
     cfg.set_value("frontier","concord",concord);cfg.set_value("frontier","realm_rewards",realm_rewards);cfg.set_value("frontier","realm_tools",realm_tools);cfg.set_value("frontier","realm_lore",realm_lore);cfg.set_value("frontier","anomalies",anomalies);cfg.set_value("frontier","relays",relays);cfg.set_value("frontier","records",records)
     cfg.set_value("frontier","southline_rewards",southline_rewards)
+    cfg.set_value("frontier","market_lore",market_lore);cfg.set_value("frontier","market_services",market_services)
     var tmp=FILE+".tmp";var err=cfg.save(tmp)
     if err!=OK:last_error=err;return err
     if FileAccess.file_exists(FILE):

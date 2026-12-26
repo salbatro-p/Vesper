@@ -1,0 +1,2 @@
+# P23 native evidence
+The civic progression tests use explicit inter-district approach poses and a single earned prerequisite fixture for the service transaction. All actual local walks, native line-of-sight, touch interactions, resource/persistence transactions and physical rays are run in Godot 4.8. No fixture is counted as an unseeded campaign. Four current p23 test scripts, prior p22 scripts remain unchanged. The earlier art/mechanics runs and exact final refinement are labelled separately in raw logs.

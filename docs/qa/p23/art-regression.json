@@ -1,0 +1,128 @@
+[
+  {
+    "task": "p21/enemy_tactics_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 1.88,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS all repeated damage is applied\nPASS stagger cooldown permits active counter windup\nP21_ENEMY_TACTICS 29/29 fixture; native actor motor and collider checks"
+  },
+  {
+    "task": "p21/menu_locale_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 3.9,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS native Pause settings exposes language\nPASS resume still restores gameplay\nP21_MENU_LOCALE 36/36"
+  },
+  {
+    "task": "p18/economy_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 5.82,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS low flash suppresses helix and travel effects\nPASS release hides shear root\nP18_ECONOMY 104/104"
+  },
+  {
+    "task": "p21/earned_first_fortress",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 58.3,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS returns to same gate via real crossing\nPASS no death or debug relocation in entire route\nP21_EARNED_FIRST_FORTRESS 16/16 input_walk_m=1127.18871947005 physical_transitions=1/1 hp=89.8666666666654 powers_hit=3 hazards=4 rewards=[\"clockwork\"]"
+  },
+  {
+    "task": "p21/chapter1_route",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 8.2,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS clean relaunch exposes Continue\nPASS Chapter I completion and witnesses persisted; Chapter II opens\nP21_CHAPTER1_RELAUNCH 14/14 completed=true native normal-input route, not blind human"
+  },
+  {
+    "task": "p22/cancel_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 4.7,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS subsequent realm can fully build\nPASS subsequent realm cleans up normally\nP22_CANCEL_GATE 23/23"
+  },
+  {
+    "task": "p21/story_route_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 80.86,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS nine truths, original covenant, six culture records survive reload\nPASS nine unique actual cultural transmissions during earned route\nP21_STORY_ROUTE 46/46 moved_m=954.932385832071 entries=3 exits=3 defeated=0 powers_hit=14"
+  },
+  {
+    "task": "p22/cancel_depth_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 11.98,
+    "failures": [],
+    "errors": [],
+    "summary": "ACCORD_ENTRY clockwork build_us=902524 max_slice_us=147317\nPASS new scene builds realm after teardown\nP22_DEPTH_GATE 61/61 attempts=27"
+  },
+  {
+    "task": "p22/monument_geometry_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 15.96,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS embervault six spatial detail batches\nMONUMENT_METRICS embervault pads=6 native_colliders=82 detail_instances=102 corner_error=0.00000039651741\nP22_MONUMENT_GEOMETRY_GATE 9/9 pads=18 colliders=250 rays=72"
+  },
+  {
+    "task": "p22/hazard_effect_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 17.23,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS reclaimed world retains unlocked return routes\nPASS environmental motion cleared after return\nP22_HAZARD_EFFECT 12/12"
+  },
+  {
+    "task": "p22/world_ledger_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 6.12,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS old six truth completion still intact and chapter two locked pending actual claims\nPASS real touch returns to play\nP22_WORLD_LEDGER 42/42"
+  },
+  {
+    "task": "p22/legacy_realm_route",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 27.83,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fresh save read contains both earned truths\nPASS no defeat or fallback fall\nP22_LEGACY_REALM_ROUTE 20/20 native_walk_m=310.366512447596 entries=2 exits=2 hits=7 rewards=[\"verdant\", \"cairn\"]"
+  },
+  {
+    "task": "p21/reach_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 159.64,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS twelve authored residents, streamed local population\nPASS no warp during walking or gate activation\nP21_REACH {\"abnormal_steps\":[],\"checks\":91,\"defeats\":0,\"distance_m\":2969.89639292564,\"entries\":9,\"entry_build_us\":{\"astral\":885904,\"cairn\":265172,\"clockwork\":1162864,\"embervault\":1634881,\"mirage\":851586,\"silva\":1168737,\"stormworks\":861040,\"tide\":648635,\"verdant\":379502},\"entry_max_slice_us\":{\"astral\":148031,\"cairn\":34747,\"clockwork\":249758,\"embervault\":481660,\"mirage\":253219,\"silva\":91229,\"stormworks\":110197,\"tide\":136438,\"verdant\":68129},\"exits\":9,\"fallback_falls\":0,\"fixture\":\"single initial pose + earned-record fixtures, no full campaign\",\"fortress_build_us\":{\"astral\":15455,\"cairn\":6133,\"clockwork\":23001,\"embervault\":9662,\"mirage\":9918,\"silva\":16722,\"stormworks\":6400,\"tide\":17386,\"verdant\":7794},\"guard_checks\":9,\"largest_step\":{\"after\":\"(217.969, 3.104298, 665.6746)\",\"before\":\"(217.9688, 3.150783, 665.5845)\",\"fall_count\":0,\"realm\":\"\"},\"max_cpu_step_ms\":490.938,\"max_step_m\":0.101373925805092,\"p95_cpu_step_ms\":6.574,\"p99_cpu_step_ms\":13.67,\"passed\":91,\"peak_residents\":2,\"steps\":34588,\"terrain_max_slice_us\":84616,\"terrain_total_build_us\":1424756,\"waypoints\":[{\"x\":156.0,\"y\":-0.0134211890399456,\"z\":680.397521972656},{\"x\":156.0,\"y\":-0.0145320286974311,\"z\":680.573303222656},{\"x\":156.0,\"y\":0.0403749123215675,\"z\":697.098999023438},{\"x\":156.0,\"y\":0.0403749123215675,\"z\":695.996826171875},{\"x\":156.0,\"y\":0.000456594862043858,\"z\":704.975524902344},{\"x\":156.0,\"y\":-0.00760118756443262,\"z\":678.589599609375},{\"x\":217.713455200195,\"y\":0.00446672178804874,\"z\":679.982421875},{\"x\":217.999008178711,\"y\":3.76738739013672,\"z\":664.368713378906},{\"x\":224.244888305664,\"y\":3.37537980079651,\"z\":664.909545898438},{\"x\":218.149017333984,\"y\":3.67065620422363,\"z\":664.551513671875},{\"x\":217.999633789062,\"y\":0.00520798563957214,\"z\":680.220581054688},{\"x\":316.452362060547,\"y\":-0.0227555800229311,\"z\":679.999572753906},{\"x\":316.001983642578,\"y\":0.0399783737957478,\"z\":697.054443359375},{\"x\":316.000030517578,\"y\":0.000500836409628391,\"z\":704.97607421875},{\"x\":316.000030517578,\"y\":-0.0156877283006907,\"z\":678.591674804688},{\"x\":476.370208740234,\"y\":-0.0104085318744183,\"z\":679.999694824219},{\"x\":476.001342773438,\"y\":0.0403483062982559,\"z\":697.068969726562},{\"x\":476.000122070312,\"y\":0.000358074437826872,\"z\":704.990783691406},{\"x\":476.000122070312,\"y\":-0.00676048314198852,\"z\":678.604736328125},{\"x\":81.6394653320312,\"y\":0.00658994540572166,\"z\":680.000061035156},{\"x\":81.9999084472656,\"y\":-0.0648798644542694,\"z\":920.368103027344},{\"x\":155.973266601562,\"y\":0.120665639638901,\"z\":920.003295898438},{\"x\":156.000198364258,\"y\":0.0402720235288143,\"z\":937.079162597656},{\"x\":156.000076293945,\"y\":0.000281789107248187,\"z\":945.001159667969},{\"x\":155.999969482422,\"y\":0.121483497321606,\"z\":918.618469238281},{\"x\":316.36962890625,\"y\":0.234338477253914,\"z\":919.999572753906},{\"x\":316.0009765625,\"y\":0.0401278100907803,\"z\":937.07763671875},{\"x\":316.0,\"y\":0.000137574970722198,\"z\":944.999206542969},{\"x\":316.0,\"y\":0.23581126332283,\"z\":918.622009277344},{\"x\":476.369812011719,\"y\":0.0987114012241364,\"z\":919.999755859375},{\"x\":476.001068115234,\"y\":0.0401928313076496,\"z\":937.075012207031},{\"x\":476.000061035156,\"y\":0.521971464157104,\"z\":944.94287109375},{\"x\":476.000213623047,\"y\":0.101515509188175,\"z\":919.254028320312},{\"x\":81.6402359008789,\"y\":-0.0602236092090607,\"z\":919.999938964844},{\"x\":81.9997329711914,\"y\":0.0608593001961708,\"z\":1160.27587890625},{\"x\":155.972885131836,\"y\":-0.113837093114853,\"z\":1160.00268554688},{\"x\":156.00032043457,\"y\":0.0400674380362034,\"z\":1177.07434082031},{\"x\":156.000076293945,\"y\":0.00110259698703885,\"z\":1184.99194335938},{\"x\":155.999954223633,\"y\":-0.115268461406231,\"z\":1158.62231445312},{\"x\":316.369323730469,\"y\":-0.221989259123802,\"z\":1159.99926757812},{\"x\":316.001251220703,\"y\":0.0404441021382809,\"z\":1177.06469726562},{\"x\":316.000122070312,\"y\":0.169344156980515,\"z\":1184.97875976562},{\"x\":316.000122070312,\"y\":-0.225884795188904,\"z\":1158.59143066406},{\"x\":476.369842529297,\"y\":-0.0940914526581764,\"z\":1160.00012207031},{\"x\":476.001098632812,\"y\":0.0401883125305176,\"z\":1177.07006835938},{\"x\":476.000152587891,\"y\":0.193158164620399,\"z\":1184.98266601562},{\"x\":475.999908447266,\"y\":-0.0986582636833191,\"z\":1158.59545898438}]}"
+  },
+  {
+    "task": "p22/extended_route_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 111.92,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS new and old reward ledger persisted\nPASS independent save reload all six and chosen covenant\nP22_EXTENDED_ROUTE 54/54 walk_m=660.457496255636 entries=3 exits=3 rewards=[\"clockwork\", \"verdant\", \"cairn\", \"tide\", \"mirage\", \"astral\"]"
+  }
+]

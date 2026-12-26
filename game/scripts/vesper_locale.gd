@@ -6,6 +6,7 @@ const LANGUAGES = ["en", "ar"]
 var code := "en"
 var _patterns: Array = []
 var _cache: Dictionary = {}
+var market_translations: Dictionary = preload("res://scripts/chronology_market_data.gd").translations()
 
 func _init() -> void:
     var cfg := ConfigFile.new()
@@ -58,6 +59,8 @@ func text(source: String) -> String:
         return source
     if EXACT.has(source):
         return EXACT[source]
+    if market_translations.has(source):
+        return market_translations[source]
     if _cache.has(source):
         return _cache[source]
     var translated:=source
@@ -87,6 +90,21 @@ func text(source: String) -> String:
     return translated
 
 const EXACT={
+    "ASK ROAD WATCH":"اسأل حارس الطريق",
+    "HEAR LOCAL ACCOUNT":"استمع للرواية المحلية",
+    "REDEEM HOSPITALITY":"استردّ الضيافة",
+    "SPEAK TO TRADER":"تحدّث مع التاجر",
+    "LOCAL ACCOUNT RECORDED":"سُجّلت الرواية المحلية",
+    "LOCAL ACCOUNT / RECORDED":"الرواية المحلية / محفوظة",
+    "LOCAL ACCOUNT / UNKNOWN":"الرواية المحلية / مجهولة",
+    "HOSPITALITY / REDEEMED":"الضيافة / مستردّة",
+    "HOSPITALITY / AVAILABLE":"الضيافة / متاحة",
+    "HOSPITALITY / EARN TRUTH":"الضيافة / اكسب الحقيقة",
+    "Visit the actual fortress guard to learn which records you still lack.":"قابل حارس القلعة لمعرفة السجلات التي تنقصك.",
+    "The exchange could not be saved. No service was consumed.":"تعذر حفظ التبادل. لم تُستهلك الخدمة.",
+    "Your earned hospitality has already been redeemed.":"سبق أن استرددت ضيافتك المستحقّة.",
+    "Bring back this fortress's earned truth to receive its hospitality.":"أعد الحقيقة المكتسبة لهذه القلعة لتنال ضيافتها.",
+    "Hospitality restores vitality once. Return when you are injured.":"تستعيد الضيافة حيويتك مرة واحدة. عد عندما تصاب.",
     "LOCKS":"الأقفال",
     "LENSES":"العدسات",
     "STARS":"النجوم",
@@ -599,6 +617,7 @@ const EXACT={
     "RETURNED TO THE QUAY":"عدت إلى الرصيف",
 }
 const FORMATS={
+    "HOSPITALITY / +%d VITALITY":"الضيافة / +{1} حيوية",
     "%d/%d MECHANISMS  •  %d/%d GUARDS • CHARGE %ds":"الآليات {1}/{2} • الحراس {3}/{4} • الشحنة {5}ث",
     "%d/%d MECHANISMS  •  %d/%d GUARDS":"الآليات {1}/{2} • الحراس {3}/{4}",
     "%d/%d %s  •  %s":"{3} {1}/{2} • {4}",

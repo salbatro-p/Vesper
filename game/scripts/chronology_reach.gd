@@ -32,6 +32,7 @@ var resident_defs:Array[Dictionary]=[]
 var resident_loads:Dictionary={}
 var resident_resources:Dictionary={}
 var selected_resident:=""
+var market:Node3D
 var peak_residents:=0
 var dialogue_count:=0
 var gate_markers: Array[Node3D] = []
@@ -184,6 +185,8 @@ func _build_roads()->void:
   nameplate.billboard=BaseMaterial3D.BILLBOARD_DISABLED;nameplate.rotation.y=PI
   nameplate.pixel_size=.0036;nameplate.font_size=27;nameplate.outline_size=2;nameplate.visibility_range_end=32.
  ready_ground=true
+ market=load("res://scripts/chronology_market.gd").new()
+ add_child(market);market.setup(self)
  print("ACCORD_REACH terrain_faces=",terrain_faces," native_patches=",surfaces.size()," waystations=",waystations.size()," waymarkers=",gate_markers.size()," prior_max_slice_us=",max_slice_us)
 func _batch(mesh:Mesh,transforms:Array[Transform3D],material:Material)->void:
  if transforms.is_empty():return
@@ -226,8 +229,23 @@ func _waystation(at:Vector3,row:int,column:int)->void:
  var at1=root.position+Vector3(2.1,0,-3.1)
  at1.y=ground_height(at1.x,at1.z)+.10
  resident_defs.append({"id":"station_%d_%d_traveler"%[row,column],"name":["Traveling smith","Traveling scholar","Traveling sentinel"][row],"slug":people[row*2+(1-column)][1],"line":person[2],"position":at1,"stature":1.73})
+func ensure_resident_rig(slug:String)->bool:
+ if resident_resources.has(slug):return true
+ var path="res://assets/models/"+slug+".glb"
+ if not resident_loads.has(slug):
+  var err=ResourceLoader.load_threaded_request(path,"PackedScene")
+  if err==OK or err==ERR_BUSY:resident_loads[slug]=path
+  return false
+ var status=ResourceLoader.load_threaded_get_status(path)
+ if status==ResourceLoader.THREAD_LOAD_FAILED or status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+  resident_loads.erase(slug);return false
+ if status!=ResourceLoader.THREAD_LOAD_LOADED:return false
+ resident_resources[slug]=ResourceLoader.load_threaded_get(path)
+ resident_loads.erase(slug)
+ return resident_resources[slug]!=null
 func tick_residents(_dt:float)->void:
  if not ready_ground or not is_instance_valid(player):return
+ if is_instance_valid(market):market.tick(_dt)
  for id in residents.keys():
   var actor=residents[id]
   if not is_instance_valid(actor):residents.erase(id);continue
@@ -235,15 +253,7 @@ func tick_residents(_dt:float)->void:
    actor.queue_free();residents.erase(id)
  for d in resident_defs:
   if residents.has(d.id) or d.position.distance_to(player.position)>43.0:continue
-  var path="res://assets/models/"+String(d.slug)+".glb"
-  if not resident_resources.has(d.slug):
-   if not resident_loads.has(d.slug):
-    var err=ResourceLoader.load_threaded_request(path,"PackedScene")
-    if err==OK or err==ERR_BUSY:resident_loads[d.slug]=path
-    continue
-   if ResourceLoader.load_threaded_get_status(path)!=ResourceLoader.THREAD_LOAD_LOADED:continue
-   resident_resources[d.slug]=ResourceLoader.load_threaded_get(path)
-   resident_loads.erase(d.slug)
+  if not ensure_resident_rig(d.slug):continue
   var actor=Actor.new();actor.arena=self;actor.slug=d.slug;actor.faction="civilian";actor.role="civilian"
   actor.display_name=d.name;actor.stature=d.stature;actor.width=.78;actor.speed=1.35;actor.max_hp=75.;actor.expedition=true;actor.position=d.position
   actor.set_meta("reach_resident",true);actor.expedition_id=d.id
@@ -267,9 +277,11 @@ func interaction()->String:
   var ray=PhysicsRayQueryParameters3D.create(player.camera.global_position,at,1,[player.get_rid(),a.get_rid()])
   if not world.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():continue
   best=distance;selected_resident=id
- return "SPEAK" if not selected_resident.is_empty() else ""
+ if not selected_resident.is_empty():return "SPEAK"
+ return market.interaction() if is_instance_valid(market) else ""
 func speak()->Dictionary:
  if interaction().is_empty():return {}
+ if selected_resident.is_empty() and is_instance_valid(market):return market.speak()
  for d in resident_defs:
   if d.id==selected_resident:
    dialogue_count+=1;return {"name":d.name,"line":d.line}
