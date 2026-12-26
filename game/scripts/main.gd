@@ -104,7 +104,7 @@ func _ready()->void:
     hud.show_state("menu")
 
 func _install_input_map()->void:
-    var mapping={"left":KEY_A,"right":KEY_D,"forward":KEY_W,"back":KEY_S,"jump":KEY_SPACE,"sprint":KEY_SHIFT,"tether":KEY_E,"pulse":KEY_Q,"anchor":KEY_F,"pause":KEY_ESCAPE,"listen":KEY_R,"journal":KEY_TAB}
+    var mapping={"left":KEY_A,"right":KEY_D,"forward":KEY_W,"back":KEY_S,"jump":KEY_SPACE,"sprint":KEY_SHIFT,"crouch":KEY_C,"tether":KEY_E,"pulse":KEY_Q,"anchor":KEY_F,"pause":KEY_ESCAPE,"listen":KEY_R,"journal":KEY_TAB}
     for action in mapping:
         if not InputMap.has_action(action):InputMap.add_action(action)
         var event:=InputEventKey.new()
@@ -114,7 +114,7 @@ func _install_input_map()->void:
         var e:=InputEventJoypadMotion.new()
         e.axis=p[1];e.axis_value=p[2]
         InputMap.action_add_event(p[0],e)
-    for p in [["jump",JOY_BUTTON_A],["tether",JOY_BUTTON_X],["pulse",JOY_BUTTON_Y],["anchor",JOY_BUTTON_B],["pause",JOY_BUTTON_START],["listen",JOY_BUTTON_LEFT_SHOULDER],["journal",JOY_BUTTON_BACK]]:
+    for p in [["sprint",JOY_BUTTON_LEFT_STICK],["crouch",JOY_BUTTON_RIGHT_STICK],["jump",JOY_BUTTON_A],["tether",JOY_BUTTON_X],["pulse",JOY_BUTTON_Y],["anchor",JOY_BUTTON_B],["pause",JOY_BUTTON_START],["listen",JOY_BUTTON_LEFT_SHOULDER],["journal",JOY_BUTTON_BACK]]:
         var e:=InputEventJoypadButton.new()
         e.button_index=p[1];InputMap.action_add_event(p[0],e)
 
@@ -152,7 +152,7 @@ func _exit_tree()->void:
     audio.clear()
 
 func _ability(a:String)->void:
-    if rush_mode and a in ["THROW","PULSE","VORTEX","SHEAR","ARC"]:
+    if rush_mode and a in ["THROW","PULSE","KNIFE","VORTEX","SHEAR","ARC"]:
         rush_started=true
     if rush_mode:
         if a=="TETHER" and is_instance_valid(player.held) and player.held.mass>1000:rush_marks[0]=true
@@ -164,6 +164,8 @@ func _ability(a:String)->void:
         "DOCK":_play("grab");hud.inform("DOCKING ECHO CELL")
         "DOCK_BLOCKED":hud.inform("MOVE AROUND THE OBSTRUCTION")
 
+        "KNIFE":_play("throw")
+        "KNIFE_HIT":hud.inform("KNIFE HIT")
         "ANCHOR":_play("anchor")
         "PULSE":_play("pulse")
         "VORTEX":_play("anchor");hud.inform("VORTEX FIELD ACTIVE")

@@ -1,0 +1,39 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS legacy six truths and Concord remain complete
+PASS no second chapter without culture records
+PASS nine total unique worlds
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+PASS chapter two initially incomplete
+ACCORD_REACH terrain_faces=38636 native_patches=53 waystations=6 waymarkers=9 prior_max_slice_us=98493
+PASS stormworks actual new gate streams and licensed LOD ready
+SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.
+          at: align (res://qa/p19/route_story_gate.gd:35)
+          GDScript backtrace (most recent call first):
+              [0] align (res://qa/p19/route_story_gate.gd:35)
+              [1] run (res://qa/p19/route_story_gate.gd:121)
+              [2] ticks (res://qa/p19/route_story_gate.gd:20)
+FAIL stormworks gate aligned through ordinary input
+PASS silva actual new gate streams and licensed LOD ready
+SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.
+          at: align (res://qa/p19/route_story_gate.gd:35)
+          GDScript backtrace (most recent call first):
+              [0] align (res://qa/p19/route_story_gate.gd:35)
+              [1] run (res://qa/p19/route_story_gate.gd:121)
+              [2] ticks (res://qa/p19/route_story_gate.gd:20)
+FAIL silva gate aligned through ordinary input
+PASS embervault actual new gate streams and licensed LOD ready
+SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.
+          at: align (res://qa/p19/route_story_gate.gd:35)
+          GDScript backtrace (most recent call first):
+              [0] align (res://qa/p19/route_story_gate.gd:35)
+              [1] run (res://qa/p19/route_story_gate.gd:121)
+              [2] ticks (res://qa/p19/route_story_gate.gd:20)
+FAIL embervault gate aligned through ordinary input
+FAIL all nine and completed second chapter
+PASS native isolated save writes
+FAIL nine truths, original covenant, six culture records survive reload
+FAIL nine unique actual cultural transmissions during earned route
+P19_STORY_ROUTE 8/14 moved_m=0.0 entries=0 exits=0 defeated=0 powers_hit=0

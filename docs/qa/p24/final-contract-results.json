@@ -1,0 +1,83 @@
+[
+  {
+    "task": "p19/arm_link_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 3.38,
+    "failures": [],
+    "errors": [],
+    "summary": "ARM_LINK SHEAR true\nARM_LINK RELEASE true\nP19_ARM_LINK 8/8"
+  },
+  {
+    "task": "shear_sweep_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.49,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS beam ends on release\nPASS spire upper section released after two seams\nSHEAR_SWEEP_GATE 6/6 hits=3 collapse=1"
+  },
+  {
+    "task": "p21/menu_locale_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 4.66,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS native Pause settings exposes language\nPASS resume still restores gameplay\nP21_MENU_LOCALE 36/36"
+  },
+  {
+    "task": "p21/rift_normal_route",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 5.96,
+    "failures": [],
+    "errors": [],
+    "summary": "RIFT_WAVE 2 hp=120.0 score=320 position=(0.022766, 0.000285, 129.3768)\nRIFT_WAVE 3 hp=120.0 score=800 position=(-0.30819, 0.000285, 144.2672)\nP21_RIFT_NORMAL_ROUTE state=rift_end victory=true waves=3 kills=7 hp=120.0 casts=21 movement_m=34.4551981389523 player_hits=33 enemy_hits=0 ally_hits=1 reward=26"
+  },
+  {
+    "task": "p22/world_ledger_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 6.11,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS old six truth completion still intact and chapter two locked pending actual claims\nPASS real touch returns to play\nP22_WORLD_LEDGER 42/42"
+  },
+  {
+    "task": "p24/fpp_controls_gate",
+    "group": "p24",
+    "rc": 0,
+    "seconds": 4.81,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS changing weapon cancels charge without accidental Nova\nPASS system-cancelled touch never casts retained charge\nP24_FPP 35/35 movement_speed=5.0625 sprint_speed=7.59375 events=[\"KNIFE\", \"KNIFE_HIT\", \"KNIFE\", \"ANCHOR\", \"KNIFE\", \"KNIFE\"]"
+  },
+  {
+    "task": "p23/civic_lifecycle_gate",
+    "group": "p23",
+    "rc": 0,
+    "seconds": 14.42,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS new runtime reloads real civic record and keeps one roster\nPASS market never grants realm truth or service on conversation\nP23_CIVIC_LIFECYCLE 9/9"
+  },
+  {
+    "task": "p24/tool_effects_gate",
+    "group": "p24",
+    "rc": 0,
+    "seconds": 7.44,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS actual upgraded generator action 75 seconds: CHARGE GENERATOR\nPASS native 4.7m line-of-sight extension\nP24_TOOL_EFFECTS 15/15"
+  },
+  {
+    "task": "p24/surge_input_route",
+    "group": "p24",
+    "rc": 0,
+    "seconds": 12.95,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fresh session reloads earned Vault state\nPASS purchased artifact changes actual Vortex duration\nP24_SURGE_INPUT_ROUTE 18/18 score=21260 no player/cargo transforms or clock skip"
+  }
+]

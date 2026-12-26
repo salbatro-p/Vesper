@@ -1,0 +1,92 @@
+[
+  {
+    "task": "p19/arm_link_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 3.4,
+    "failures": [],
+    "errors": [],
+    "summary": "ARM_LINK SHEAR true\nARM_LINK RELEASE true\nP19_ARM_LINK 8/8"
+  },
+  {
+    "task": "shear_sweep_gate",
+    "group": "legacy",
+    "rc": 0,
+    "seconds": 3.5,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS beam ends on release\nPASS spire upper section released after two seams\nSHEAR_SWEEP_GATE 6/6 hits=3 collapse=1"
+  },
+  {
+    "task": "p21/menu_locale_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 4.55,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS native Pause settings exposes language\nPASS resume still restores gameplay\nP21_MENU_LOCALE 36/36"
+  },
+  {
+    "task": "p21/fortress_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 1.98,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS embervault entering near range allocates two animated guards\nPASS embervault revisit reuses exact same guards not duplicates\nP21 FORTRESSES 162/162"
+  },
+  {
+    "task": "p21/rift_normal_route",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 6.87,
+    "failures": [],
+    "errors": [],
+    "summary": "RIFT_WAVE 2 hp=120.0 score=320 position=(0.022766, 0.000285, 129.3768)\nRIFT_WAVE 3 hp=120.0 score=800 position=(-0.30819, 0.000285, 144.2672)\nP21_RIFT_NORMAL_ROUTE state=rift_end victory=true waves=3 kills=7 hp=120.0 casts=21 movement_m=34.4551981389523 player_hits=33 enemy_hits=0 ally_hits=1 reward=26"
+  },
+  {
+    "task": "p22/world_ledger_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 6.86,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS old six truth completion still intact and chapter two locked pending actual claims\nPASS real touch returns to play\nP22_WORLD_LEDGER 42/42"
+  },
+  {
+    "task": "p21/chapter1_route",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 9.53,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS clean relaunch exposes Continue\nPASS Chapter I completion and witnesses persisted; Chapter II opens\nP21_CHAPTER1_RELAUNCH 14/14 completed=true native normal-input route, not blind human"
+  },
+  {
+    "task": "p24/fpp_controls_gate",
+    "group": "p24",
+    "rc": 0,
+    "seconds": 3.84,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS changing weapon cancels charge without accidental Nova\nPASS system-cancelled touch never casts retained charge\nP24_FPP 34/34 movement_speed=5.0625 sprint_speed=7.59375 events=[\"KNIFE\", \"KNIFE_HIT\", \"KNIFE\", \"ANCHOR\", \"KNIFE\", \"KNIFE\"]"
+  },
+  {
+    "task": "p23/civic_lifecycle_gate",
+    "group": "p23",
+    "rc": 0,
+    "seconds": 14.21,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS new runtime reloads real civic record and keeps one roster\nPASS market never grants realm truth or service on conversation\nP23_CIVIC_LIFECYCLE 9/9"
+  },
+  {
+    "task": "p24/surge_input_route",
+    "group": "p24",
+    "rc": 0,
+    "seconds": 13.63,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fresh session reloads earned Vault state\nPASS purchased artifact changes actual Vortex duration\nP24_SURGE_INPUT_ROUTE 18/18 score=21260 no player/cargo transforms or clock skip"
+  }
+]

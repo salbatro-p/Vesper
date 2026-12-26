@@ -44,3 +44,6 @@ The default runner phase p22 adds new successor gates without modifying any hist
 
 ## P23 — Civic forecourt population, native geometry and persistence
 Default phase p23 adds the four current civic gates (p23/civic_courts_gate, p23/civic_geometry_gate, p23/civic_save_locale_gate, p23/civic_lifecycle_gate) on top of P22. Use separate fresh user profiles. Labeled approach fixtures between districts do not count as a full campaign. The native touch interaction checks run with actual screen-touch events. See P23_VALIDATION.md. External asset bytes are unchanged; existing P21 APK is not a P23 export.
+
+## P24 FPP / touch controls
+Run the unchanged legacy suites plus the separately named native successors with `tools/run_native_qa.py --phase p24 --out <fresh-directory>`. P24 tests are `p24/fpp_controls_gate` `p24/surge_input_route` and `p24/tool_effects_gate`. See [P24 validation](P24_VALIDATION.md) and [owner reference](P24_OWNER_REFERENCE.md). Headless geometry/input evidence is not rendered or handset evidence.

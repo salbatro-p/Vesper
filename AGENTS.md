@@ -12,3 +12,6 @@
 - P21 owner direction: simple professional bilingual title, nine geographically adjacent walkable fortress approaches, culturally distinct populated interiors, real guard prerequisites and contextual OPEN; enemies require differentiated readable tactics, personality, animation and tuning. See docs/P21_DESIGN_REQUIREMENTS.md. Preserve user direction when extending the game.
 
 - Owner benchmark directive (2026-12-26): consult `docs/AAA_OPEN_SOURCE_BENCHMARK.md` for ongoing production research. Compare each subsystem with relevant major-game developer talks and mature source projects, translate the findings into original, tested mechanics, maintain rights/provenance, and record before/after evidence rather than claim all source ideas are implemented.
+
+- P24 owner FPP reference: follow `docs/P24_OWNER_REFERENCE.md`. Keep Hook a distinct mobility control (never a weapon slot); Knife replaces it as the third Weapons Bag slot. Native input and camera measurements do not equal raster/art or phone acceptance.
+

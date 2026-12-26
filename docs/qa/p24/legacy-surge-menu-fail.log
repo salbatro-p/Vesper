@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+SCRIPT ERROR: Invalid access to property or key 'pressed' on a base object of type 'Nil'.
+          at: run (res://qa/surge_normal_route.gd:42)
+          GDScript backtrace (most recent call first):
+              [0] run (res://qa/surge_normal_route.gd:42)

@@ -10,10 +10,11 @@ P19=["p16/culture_art_gate","p17/world_ledger_gate","p17/second_act_geometry","p
 P21=["p21/menu_locale_gate","p21/fortress_gate","p21/enemy_tactics_gate","p21/rift_entry_gate","p21/rift_normal_route","p21/reach_gate","p21/story_route_gate","p21/earned_first_fortress","p21/chapter1_route"]
 P22=["p22/cancel_gate","p22/cancel_depth_gate","p22/monument_geometry_gate","p22/second_geometry_gate","p22/extended_route_gate","p22/hazard_effect_gate","p22/world_ledger_gate","p22/legacy_realm_route"]
 P23=["p23/civic_courts_gate","p23/civic_geometry_gate","p23/civic_save_locale_gate","p23/civic_lifecycle_gate"]
+P24=["p24/fpp_controls_gate","p24/surge_input_route","p24/tool_effects_gate"]
 def main():
- p=argparse.ArgumentParser();p.add_argument("--project",type=Path,default=ROOT/"game");p.add_argument("--out",type=Path,required=True);p.add_argument("--case",action="append");p.add_argument("--workers",type=int,default=3);p.add_argument("--phase",choices=["p13","p15","p19","p21","p22","p23"],default="p23");p.add_argument("--timeout",type=int,default=600);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--project",type=Path,default=ROOT/"game");p.add_argument("--out",type=Path,required=True);p.add_argument("--case",action="append");p.add_argument("--workers",type=int,default=3);p.add_argument("--phase",choices=["p13","p15","p19","p21","p22","p23","p24"],default="p24");p.add_argument("--timeout",type=int,default=600);a=p.parse_args()
  project=a.project.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
- known=LEGACY+LATER+(P15 if a.phase in ("p15","p19","p21","p22","p23") else [])+(P19 if a.phase in ("p19","p21","p22","p23") else [])+(P21 if a.phase in ("p21","p22","p23") else [])+(P22 if a.phase in ("p22","p23") else [])+(P23 if a.phase=="p23" else [])
+ known=LEGACY+LATER+(P15 if a.phase in ("p15","p19","p21","p22","p23","p24") else [])+(P19 if a.phase in ("p19","p21","p22","p23","p24") else [])+(P21 if a.phase in ("p21","p22","p23","p24") else [])+(P22 if a.phase in ("p22","p23","p24") else [])+(P23 if a.phase in ("p23","p24") else [])+(P24 if a.phase=="p24" else [])
  cases=list(dict.fromkeys(a.case or known))
  if not set(cases).issubset(known):raise ValueError("Unknown QA case")
  long_cases=["p12a/earned_currency_route","p11a/extended_route","p08/earned_route","frontiers/expedition_normal_route","frontiers/warden_earned_route","frontiers/frontier_survival_route","frontiers/unarmed_bypass","p08/realm_gate","p12b2/heritage_route","p15/southline_gate","p19/route_story_gate"]
@@ -24,13 +25,13 @@ def main():
    env=os.environ.copy();env.update(HOME=d,XDG_DATA_HOME=d+"/data",XDG_CONFIG_HOME=d+"/config",XDG_CACHE_HOME=d+"/cache")
    for sub in ("data","config","cache"):Path(d,sub).mkdir()
    if t=="p15/terrain_survey":env["VESPER_SURVEY_OUT"]=str(out/"southline-topography.png")
-   flags=["--vault-isolated-test"] if t=="surge_normal_route" else [] if t in ("p21/chapter1_route","p23/civic_lifecycle_gate") else ["--qa"]
+   flags=["--vault-isolated-test"] if t in ("surge_normal_route","p24/surge_input_route") else [] if t in ("p21/chapter1_route","p23/civic_lifecycle_gate") else ["--qa"]
    try:
     with log.open("w") as stream:
      rc=subprocess.run(["godot","--headless","--path",str(project),"--fixed-fps","60","--script","res://qa/"+t+".gd","--"]+flags,env=env,stdout=stream,stderr=subprocess.STDOUT,timeout=a.timeout).returncode
    except subprocess.TimeoutExpired:rc=124
   text=log.read_text(errors="replace");failures=re.findall(r"^FAIL.*",text,re.M);errors=re.findall(r"^.*(?:SCRIPT ERROR|SHADER ERROR|ERROR:).*$",text,re.M)
-  group="legacy" if t in LEGACY else "historical" if t in LATER else "p15" if t in P15 else "p19" if t in P19 else "p21" if t in P21 else "p22" if t in P22 else "p23"
+  group="legacy" if t in LEGACY else "historical" if t in LATER else "p15" if t in P15 else "p19" if t in P19 else "p21" if t in P21 else "p22" if t in P22 else "p23" if t in P23 else "p24"
   result={"task":t,"group":group,"rc":rc,"seconds":round(time.monotonic()-start,2),"failures":failures,"errors":errors,"summary":"\n".join(text.splitlines()[-3:])}
   return result
  results=[]

@@ -44,3 +44,9 @@
 - Nine culturally authored castle-approach markets, each with one trader, local historian and road guard; actual collision-aware routines, AI streaming budget of three full civic actors, original bilingual lore and contextual touch actions.
 - Finite earned hospitality, transactional profile ledger, old-save compatibility, unique material/roof forms and actual PBR architecture/stock geometry using existing approved assets. No story prerequisite or realm mechanism is bypassed.
 - Native court interaction, actual geometry/colliders, save/locale and prior realm/gate regressions. See P23_VALIDATION.md, raw evidence and P23_SOURCE_DELTA.json. P21 APK remains preserved; current source is QA, no visual/phone/AAA acceptance.
+
+## P24 — Reference FPP + independent traversal
+- One HUD composition: vitality/stamina and objective, six-slot Weapons Bag, lower-right power and 2×2 native mobility controls; Arabic strings.
+- Hook no longer occupies or switches the weapon slot. Knife is a single-target game projectile with native collision, recovery, distinct 3D viewmodel and existing pinned forge textures.
+- Sprint stamina, safe crouch clearance and multi-touch cancellation; original campaign and progression contracts preserved.
+- Added native source gates for FPP layout/input and title-to-Surge-to-Vault route. See P24 validation for actual results and unverified visual/Android gates.

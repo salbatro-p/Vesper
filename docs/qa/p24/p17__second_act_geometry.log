@@ -1,0 +1,33 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+FAIL stormworks actual baked terrain ray match < 1 mm: 0.0
+P17_RAMP stormworks { "grade": 0.00213272787477, "lip": 0.035 }
+P17_RAMP stormworks { "grade": 0.00415150365455, "lip": 0.035 }
+P17_RAMP stormworks { "grade": 0.01054327888929, "lip": 0.035 }
+P17_RAMP stormworks { "grade": 0.00846310269679, "lip": 0.035 }
+P17_RAMP stormworks { "grade": 0.0207172942817, "lip": 0.035 }
+P17_RAMP stormworks { "grade": 0.01265361460677, "lip": 0.035 }
+PASS stormworks six surveyed feasible ramps
+PASS stormworks real support for 12 detail objects
+FAIL silva actual baked terrain ray match < 1 mm: 0.0
+P17_RAMP silva { "grade": 0.00939521614347, "lip": 0.035 }
+P17_RAMP silva { "grade": 0.01110833161701, "lip": 0.035 }
+P17_RAMP silva { "grade": 0.00042344797846, "lip": 0.0391772861453 }
+P17_RAMP silva { "grade": 0.00249258474019, "lip": 0.04113558227781 }
+P17_RAMP silva { "grade": 0.00138181139972, "lip": 0.03638546865372 }
+P17_RAMP silva { "grade": 0.0021173133484, "lip": 0.035 }
+PASS silva six surveyed feasible ramps
+PASS silva real support for 18 detail objects
+FAIL embervault actual baked terrain ray match < 1 mm: 0.0
+P17_RAMP embervault { "grade": 0.01750639821304, "lip": 0.035 }
+P17_RAMP embervault { "grade": 0.01818363045767, "lip": 0.035 }
+P17_RAMP embervault { "grade": 0.01818046881, "lip": 0.035 }
+P17_RAMP embervault { "grade": 0.01754574450548, "lip": 0.035 }
+P17_RAMP embervault { "grade": 0.0182243930453, "lip": 0.035 }
+P17_RAMP embervault { "grade": 0.01610069648524, "lip": 0.035 }
+PASS embervault six surveyed feasible ramps
+PASS embervault real support for 18 detail objects
+P17_GEOMETRY 6/9 rays=474 ramps=18 props=48

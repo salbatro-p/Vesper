@@ -1,0 +1,27 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+PASS real Surge entry at authored spawn
+PASS heavy cargo picked up from real spawn
+PASS timer starts on actual cast
+PASS player approaches the first office using normal movement
+PASS actual powers destroy glass and modular structures
+PASS independent Hook never changes current weapon slot
+PASS Rush accumulated physical destruction score
+PASS actual 90-second simulation expires into results
+PASS earned currency produced by real completed trial
+PASS results Vault button opens real store
+PASS first upgrade is affordable and actionable
+PASS purchase uses only earned shards and upgrades actual player
+PASS already-owned artifact cannot charge twice
+PASS sealed artifact cannot bypass trial requirement
+PASS owned purchase button disabled
+PASS Back returns to actual run results
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+PASS fresh session reloads earned Vault state
+PASS purchased artifact changes actual Vortex duration
+P24_SURGE_INPUT_ROUTE 18/18 score=21260 no player/cargo transforms or clock skip

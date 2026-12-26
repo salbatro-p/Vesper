@@ -1,0 +1,14 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRECISE_STATIC port-container-crane triangles=11999
+PRECISE_STATIC port-container-crane triangles=11999
+QUAY_DECOR_BATCH instances=201 multimesh_groups=17
+ARM_LINK 0 right=0.00000005960464 left=0.00000002980232 PASS
+ARM_LINK 1 right=0.00000002980232 left=0.00000002980232 PASS
+ARM_LINK 2 right=0.00000002980232 left=0.0 PASS
+ARM_LINK 3 right=0.00000008940697 left=0.00000006664002 PASS
+ARM_LINK 4 right=0.0 left=0.00000002980232 PASS
+ARM_LINK 5 right=0.0 left=0.00000005960464 PASS
+ARM_LINK SHEAR true
+ARM_LINK RELEASE false
+P19_ARM_LINK 7/8

@@ -6,6 +6,16 @@ signal fell
 signal pulse_fired(count: int)
 const PowerFx=preload("res://scripts/power_fx.gd")
 const ArcBolt=preload("res://scripts/arc_bolt.gd")
+const Knife=preload("res://scripts/echo_knife.gd")
+var knife_view:Node3D
+var knife_in_flight:=false
+var sprint_touch:=false
+var sprint_active:=false
+var crouch_requested:=false
+var crouched:=false
+var sprint_exhausted:=false
+var body_shape:CollisionShape3D
+var standing_shape:CapsuleShape3D
 var power_fx:Node3D
 var left_hand:Node3D
 var left_sleeve:Node3D
@@ -48,7 +58,7 @@ var input_enabled:=false
 var pitch_offset:=0.0
 var charge:=0.0
 var mode:int=0
-var ability_names:Array[String]=["TETHER","NOVA","HOOK","VORTEX","SHEAR","ARC"]
+var ability_names:Array[String]=["TETHER","NOVA","KNIFE","VORTEX","SHEAR","ARC"]
 var charging:=false
 var grapple_on:=false
 var grapple_point:=Vector3.ZERO
@@ -73,6 +83,8 @@ func _ready()->void:
     cap.radius=.37
     cap.height=1.75
     col.shape=cap
+    body_shape=col
+    standing_shape=cap.duplicate()
     col.position.y=.875
     add_child(col)
     floor_snap_length=.35
@@ -91,6 +103,13 @@ func _ready()->void:
     hand.scale=Vector3.ONE*.90
     hand.rotation_degrees=Vector3(-68,-12,-16)
     camera.add_child(hand)
+    knife_view=Knife.make_visual()
+    knife_view.name="EchoKnifeView"
+    camera.add_child(knife_view)
+    knife_view.position=Vector3(.43,-.34,-.72)
+    knife_view.rotation_degrees=Vector3(-9,9,-23)
+    knife_view.scale=Vector3.ONE*1.30
+    knife_view.visible=false
     left_hand=world.visual("armored-gauntlet",Vector3(.29,.40,.26));left_hand.position=left_base;left_hand.scale=Vector3(-.90,.90,.90);left_hand.rotation_degrees=Vector3(-68,12,16);camera.add_child(left_hand);left_hand.visible=false
     right_sleeve=_make_sleeve(1.0);left_sleeve=_make_sleeve(-1.0)
     left_sleeve.visible=false
@@ -125,6 +144,9 @@ func set_active(enabled:bool,preserve_hold:bool=false)->void:
     input_enabled=enabled
     if not enabled:
         move_touch=Vector2.ZERO
+        sprint_touch=false
+        sprint_active=false
+        crouch_requested=false
         charging=false
         charge=0
         end_shear()
@@ -153,10 +175,21 @@ func _input(event:InputEvent)->void:
         end_pulse()
     elif event.is_action_pressed("anchor"):
         anchor()
+    elif event.is_action_pressed("crouch"):
+        crouch_requested=not crouch_requested
     elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode>=KEY_1 and event.physical_keycode<=KEY_6:
-        mode=int(event.physical_keycode-KEY_1)
+        select_mode(int(event.physical_keycode-KEY_1))
     elif event is InputEventJoypadButton and event.pressed:
-        if event.button_index==JOY_BUTTON_RIGHT_SHOULDER:mode=(mode+1)%ability_names.size()
+        if event.button_index==JOY_BUTTON_RIGHT_SHOULDER:select_mode((mode+1)%ability_names.size())
+
+func cancel_primary()->void:
+    charging=false;charge=0.
+    end_shear()
+
+func select_mode(value:int)->void:
+    if value<0 or value>=ability_names.size() or value==mode:return
+    cancel_primary()
+    mode=value
 
 func _ray(length:float=21.0)->Dictionary:
     var start=camera.global_position
@@ -183,7 +216,7 @@ func _update_target()->void:
     elif is_instance_valid(actor_target):label=str(actor_target.get_meta("label","HOSTILE"))+"  /  TARGET"
     elif is_instance_valid(held):label="HOLDING  /  "+str(held.get_meta("label","OBJECT"))
     elif is_instance_valid(target):label=str(target.get_meta("label","OBJECT"))+"  ·  "+("TETHER" if mode==0 else "TARGET")
-    elif grapple_ready and mode==2:label="HOOK AVAILABLE"
+    elif grapple_ready and grapple_on:label="HOOK AVAILABLE"
     elif not hit.is_empty() and hit.collider.has_meta("district_piece"):label="BREAKABLE  /  "+str(hit.collider.get_meta("kind"))
     if upgrades.get("lens",false) and not hit.is_empty():
         if not label.is_empty():label+="  •  %dm"%roundi(camera.global_position.distance_to(hit.position))
@@ -194,7 +227,7 @@ func _update_target()->void:
 
 func tether()->void:
     if not input_enabled:return
-    mode=0
+    select_mode(0)
     if is_instance_valid(held_actor):
         release(true);return
     if is_instance_valid(held):
@@ -252,7 +285,8 @@ func release(throw_it:bool)->void:
 
 func begin_pulse()->void:
     if not input_enabled:return
-    mode=1
+    select_mode(1)
+    if charging:return
     charging=true
     charge=0.0
     left_hand.visible=true
@@ -285,7 +319,7 @@ func end_pulse()->void:
 
 func anchor(swing:bool=false)->void:
     if not input_enabled:return
-    mode=2
+    # Traversal does not replace the selected weapon.
     if grapple_on:
         grapple_on=false
         return
@@ -382,7 +416,14 @@ func _physics_process(delta:float)->void:
     axis=axis.limit_length()
     var direction=(transform.basis*Vector3(axis.x,0,-axis.y)).normalized()
     # Preserve analog magnitude, smooth acceleration, no unnecessary forced mission route.
-    var speed=(5.4 if not Input.is_action_pressed("sprint") else 8.1)*(1.16 if upgrades.get("stride",false) else 1.0)
+    _update_crouch()
+    var wants_sprint=(sprint_touch or Input.is_action_pressed("sprint")) and not crouched and axis.length()>.1
+    if stamina<=.001:sprint_exhausted=true
+    if stamina>=.20:sprint_exhausted=false
+    var sprinting=wants_sprint and not sprint_exhausted
+    sprint_active=sprinting
+    stamina=clampf(stamina+delta*(-.14 if sprinting else .22),0.,1.)
+    var speed=(2.8 if crouched else 8.1 if sprinting else 5.4)*(1.16 if upgrades.get("stride",false) else 1.0)
     var accel=3.8 if grapple_on else 29.0 if upgrades.get("anchor_sole",false) else 23.0
     var environmental_flow=realm_flow*(.65 if upgrades.get("storm_boots",false) else 1.0)
     velocity.x=move_toward(velocity.x,direction.x*axis.length()*speed+environmental_flow.x,delta*accel)
@@ -390,7 +431,7 @@ func _physics_process(delta:float)->void:
     if not is_on_floor():
         velocity.y-=9.8*delta
         if upgrades.get("airbrake",false) and not grapple_on:velocity.y=maxf(velocity.y,-5.0)
-    elif Input.is_action_just_pressed("jump") or jump_requested:velocity.y=6.885 if upgrades.get("spring",false) else 5.1
+    elif not crouched and (Input.is_action_just_pressed("jump") or jump_requested):velocity.y=6.885 if upgrades.get("spring",false) else 5.1
     jump_requested=false
     if grapple_on:
         var d=grapple_point-global_position
@@ -414,21 +455,34 @@ func _physics_process(delta:float)->void:
         fell.emit()
     if is_on_floor() and axis.length()>.1:
         bob_phase+=delta*(10.0 if speed>6 else 7.0)
-    head.position.y=lerpf(head.position.y,1.60+(sin(bob_phase)*.035*axis.length() if is_on_floor() else 0),delta*10)
+    head.position.y=lerpf(head.position.y,(1.02 if crouched else 1.60)+(sin(bob_phase)*.035*axis.length() if is_on_floor() else 0),delta*10)
     camera.fov=lerpf(camera.fov,85.0 if grapple_on else 75.0 if charging else 78.0,delta*5)
     if charging:charge=minf(1.0,charge+delta*.85)
-    power_fx.set_mode_visual(mode)
-    left_hand.visible=charging or grapple_on or shearing
+    var blade_visible=(mode==2 or (mode==0 and not is_instance_valid(held) and not is_instance_valid(held_actor))) and not grapple_on and not knife_in_flight
+    knife_view.visible=blade_visible
+    # Width/placement of neutral blades is driven by the owner reference.
+    # Power gestures still use their original sockets for existing FX.
+    var neutral_blade=blade_visible or (mode==2 and not grapple_on)
+    var right_xy=Vector2(.49,-.37) if neutral_blade else Vector2(hand_base.x,hand_base.y)
+    var left_xy=Vector2(-.54,-.38) if neutral_blade else Vector2(left_base.x,left_base.y)
+    hand.position.x=lerpf(hand.position.x,right_xy.x,minf(1.,delta*14.))
+    hand.position.y=lerpf(hand.position.y,right_xy.y,minf(1.,delta*14.))
+    left_hand.position.x=lerpf(left_hand.position.x,left_xy.x,minf(1.,delta*14.))
+    left_hand.position.y=lerpf(left_hand.position.y,left_xy.y,minf(1.,delta*14.))
+    knife_view.position=hand.position+Vector3(.11,-.01,-.04)
+    power_fx.set_mode_visual(2 if grapple_on else -1 if blade_visible or mode==2 else mode)
+    left_hand.visible=blade_visible or charging or grapple_on or shearing or (mode==2 and knife_in_flight)
     # Distinct brace/aim pose with less screen coverage than the charge orb.
     var right_pose=Vector3(-68,-12,-16)
     var left_pose=Vector3(-68,12,16)
     match mode:
         0:right_pose=Vector3(-58,-17,-25)
         1:right_pose=Vector3(-83,-5,-9);left_pose=Vector3(-83,5,9)
-        2:right_pose=Vector3(-95,-5,-4)
+        2:right_pose=Vector3(-54,-20,-22)
         3:right_pose=Vector3(-49,-32,-40)
         4:right_pose=Vector3(-88,-7,-7);left_pose=Vector3(-97,36,22)
         5:right_pose=Vector3(-71,-19,-11)
+    if grapple_on:right_pose=Vector3(-95,-5,-4)
     hand.rotation_degrees=hand.rotation_degrees.lerp(right_pose,minf(1,delta*10))
     left_hand.rotation_degrees=left_hand.rotation_degrees.lerp(left_pose,minf(1,delta*10))
     if is_instance_valid(right_sleeve):_align_sleeve(right_sleeve,hand,1.0)
@@ -464,6 +518,36 @@ func _physics_process(delta:float)->void:
     power_fx.update_hold(held_actor if is_instance_valid(held_actor) else held)
     _update_target()
 
+func _update_crouch()->void:
+    if crouch_requested==crouched:return
+    if not crouch_requested:
+        var q:=PhysicsShapeQueryParameters3D.new()
+        q.shape=standing_shape
+        q.transform=Transform3D(Basis.IDENTITY,global_position+Vector3.UP*.89)
+        q.collision_mask=collision_mask
+        q.exclude=[get_rid()]
+        q.margin=.002
+        if not get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():return
+    crouched=crouch_requested
+    var cap=body_shape.shape as CapsuleShape3D
+    cap.height=1.12 if crouched else 1.75
+    body_shape.position.y=cap.height*.5
+
+func cast_knife()->void:
+    if not input_enabled or power_cooldown>0 or knife_in_flight:return
+    if mode!=2:return
+    power_cooldown=.55
+    knife_in_flight=true
+    var knife=Knife.new()
+    knife.world=world
+    knife.owner_player=self
+    knife.direction=-camera.global_basis.z
+    world.add_child(knife)
+    # Launch from the camera ray so a nearby wall cannot be skipped.
+    knife.global_position=camera.global_position
+    ability_used.emit("KNIFE")
+    _hand_react(.24)
+
 func hook_release(held_time:float)->void:
     if not grapple_on:return
     if held_time>.23:
@@ -473,7 +557,7 @@ func hook_release(held_time:float)->void:
 
 func cast_vortex()->void:
     if not input_enabled or power_cooldown>0:return
-    mode=3;power_cooldown=.45
+    select_mode(3);power_cooldown=.45
     var hit=_ray(50.0)
     vortex_center=hit.position+Vector3.UP*.70 if not hit.is_empty() else camera.global_position-camera.global_basis.z*18.0
     vortex_time=6.0 if upgrades.get("lattice",false) else 4.5;vortex_tick=0
@@ -483,7 +567,7 @@ func cast_vortex()->void:
 func cast_shear()->void:
     # Backwards-compatible quick cast and initial tick of held beam.
     if not input_enabled or power_cooldown>0 or shear_overheated:return
-    mode=4;power_cooldown=.32;shear_heat=minf(1.0,shear_heat+.12*_chronology_heat_factor())
+    select_mode(4);power_cooldown=.32;shear_heat=minf(1.0,shear_heat+.12*_chronology_heat_factor())
     _shear_ray(true,true)
     ability_used.emit("SHEAR");_hand_react(.08)
     if shear_heat>=1.0:shear_overheated=true;ability_used.emit("SHEAR_OVERHEAT")
@@ -519,7 +603,7 @@ func _shear_ray(deal_damage:bool,initial:bool)->void:
 
 func cast_arc()->void:
     if not input_enabled or power_cooldown>0:return
-    mode=5;power_cooldown=.46
+    select_mode(5);power_cooldown=.46
     var arc=ArcBolt.new()
     arc.world=world;arc.effects=power_fx;arc.direction=-camera.global_basis.z;arc.exclude_rid=get_rid();arc.upgraded=bool(upgrades.get("arc",false))
     world.add_child(arc);arc.global_position=camera.global_position+camera.global_basis*Vector3(.16,-.1,-.55)

@@ -1,0 +1,311 @@
+[
+  {
+    "task": "p17/world_ledger_gate",
+    "group": "p19",
+    "rc": 7,
+    "seconds": 5.15,
+    "failures": [
+      "FAIL correct actual nine-world navigation tab",
+      "FAIL native click opens nine selectable world entries",
+      "FAIL native mouse selects world verdant",
+      "FAIL native mouse selects world cairn",
+      "FAIL (960.0, 540.0) nine visible and non-overlapping rows and tabs",
+      "FAIL (1280.0, 720.0) nine visible and non-overlapping rows and tabs",
+      "FAIL (2400.0, 1080.0) nine visible and non-overlapping rows and tabs"
+    ],
+    "errors": [],
+    "summary": "FAIL (2400.0, 1080.0) nine visible and non-overlapping rows and tabs\nPASS old six truth completion still intact and chapter two locked pending actual claims\nP17_WORLD_LEDGER 8/15"
+  },
+  {
+    "task": "p19/route_story_gate",
+    "group": "p19",
+    "rc": 6,
+    "seconds": 11.86,
+    "failures": [
+      "FAIL stormworks gate aligned through ordinary input",
+      "FAIL silva gate aligned through ordinary input",
+      "FAIL embervault gate aligned through ordinary input",
+      "FAIL all nine and completed second chapter",
+      "FAIL nine truths, original covenant, six culture records survive reload",
+      "FAIL nine unique actual cultural transmissions during earned route"
+    ],
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'.",
+      "SCRIPT ERROR: Invalid access to property or key 'nodes' on a base object of type 'Dictionary'."
+    ],
+    "summary": "FAIL nine truths, original covenant, six culture records survive reload\nFAIL nine unique actual cultural transmissions during earned route\nP19_STORY_ROUTE 8/14 moved_m=0.0 entries=0 exits=0 defeated=0 powers_hit=0"
+  },
+  {
+    "task": "p17/second_act_geometry",
+    "group": "p19",
+    "rc": 3,
+    "seconds": 9.5,
+    "failures": [
+      "FAIL stormworks actual baked terrain ray match < 1 mm: 0.0",
+      "FAIL silva actual baked terrain ray match < 1 mm: 0.0",
+      "FAIL embervault actual baked terrain ray match < 1 mm: 0.0"
+    ],
+    "errors": [],
+    "summary": "PASS embervault six surveyed feasible ramps\nPASS embervault real support for 18 detail objects\nP17_GEOMETRY 6/9 rays=474 ramps=18 props=48"
+  },
+  {
+    "task": "p18/economy_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 5.88,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS low flash suppresses helix and travel effects\nPASS release hides shear root\nP18_ECONOMY 104/104"
+  },
+  {
+    "task": "p18/equipment_effect_gate",
+    "group": "p19",
+    "rc": 2,
+    "seconds": 5.94,
+    "failures": [
+      "FAIL seam instrument locates available unsolved realm",
+      "FAIL actual live generator action 75s, not 55s: "
+    ],
+    "errors": [],
+    "summary": "FAIL actual live generator action 75s, not 55s: \nPASS native 4.7m line-of-sight extension\nP18_EFFECTS 11/13"
+  },
+  {
+    "task": "p19/arm_link_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 3.52,
+    "failures": [],
+    "errors": [],
+    "summary": "ARM_LINK SHEAR true\nARM_LINK RELEASE true\nP19_ARM_LINK 8/8"
+  },
+  {
+    "task": "p20/legacy_catalog_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 0.77,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS current catalog count (separate contract)\nPASS current category count (separate contract)\nP20_LEGACY_CATALOG 22/22"
+  },
+  {
+    "task": "p21/menu_locale_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 4.97,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS native Pause settings exposes language\nPASS resume still restores gameplay\nP21_MENU_LOCALE 36/36"
+  },
+  {
+    "task": "p21/fortress_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 2.34,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS embervault entering near range allocates two animated guards\nPASS embervault revisit reuses exact same guards not duplicates\nP21 FORTRESSES 162/162"
+  },
+  {
+    "task": "p19/monument_gate",
+    "group": "p19",
+    "rc": 3,
+    "seconds": 10.9,
+    "failures": [
+      "FAIL stormworks six surveyed foundations, 24 native corner rays",
+      "FAIL silva six surveyed foundations, 24 native corner rays",
+      "FAIL embervault six surveyed foundations, 24 native corner rays"
+    ],
+    "errors": [],
+    "summary": "PASS embervault six spatial detail batches\nMONUMENT_METRICS embervault pads=6 native_colliders=82 detail_instances=102 corner_error=0.00000039651741\nP19_MONUMENT_GATE 6/9 pads=18 colliders=250 rays=72"
+  },
+  {
+    "task": "p21/enemy_tactics_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 2.19,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS all repeated damage is applied\nPASS stagger cooldown permits active counter windup\nP21_ENEMY_TACTICS 29/29 fixture; native actor motor and collider checks"
+  },
+  {
+    "task": "p21/rift_entry_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 3.87,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS pause freezes encounter\nPASS resume returns to actual fight\nP21_RIFT_ENTRY_GATE 11/11 hostile_hits=1 player_hits=1"
+  },
+  {
+    "task": "p21/rift_normal_route",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 8.9,
+    "failures": [],
+    "errors": [],
+    "summary": "RIFT_WAVE 2 hp=120.0 score=320 position=(0.022766, 0.000285, 129.3768)\nRIFT_WAVE 3 hp=120.0 score=800 position=(-0.30819, 0.000285, 144.2672)\nP21_RIFT_NORMAL_ROUTE state=rift_end victory=true waves=3 kills=7 hp=120.0 casts=21 movement_m=34.4551981389523 player_hits=33 enemy_hits=0 ally_hits=1 reward=26"
+  },
+  {
+    "task": "p16/culture_art_gate",
+    "group": "p19",
+    "rc": 0,
+    "seconds": 45.7,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS sun_vault real gallery ramp and entry 1\nPASS verified six sites with at least 48 actual art props\nP16_CULTURE_ART 40/40 props=60 supports_failed=0"
+  },
+  {
+    "task": "p21/chapter1_route",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 10.86,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS clean relaunch exposes Continue\nPASS Chapter I completion and witnesses persisted; Chapter II opens\nP21_CHAPTER1_RELAUNCH 14/14 completed=true native normal-input route, not blind human"
+  },
+  {
+    "task": "p22/cancel_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 5.91,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS subsequent realm can fully build\nPASS subsequent realm cleans up normally\nP22_CANCEL_GATE 23/23"
+  },
+  {
+    "task": "p22/cancel_depth_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 13.47,
+    "failures": [],
+    "errors": [],
+    "summary": "ACCORD_ENTRY clockwork build_us=1165410 max_slice_us=251476\nPASS new scene builds realm after teardown\nP22_DEPTH_GATE 61/61 attempts=27"
+  },
+  {
+    "task": "p22/monument_geometry_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 14.35,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS embervault six spatial detail batches\nMONUMENT_METRICS embervault pads=6 native_colliders=82 detail_instances=102 corner_error=0.00000039651741\nP22_MONUMENT_GEOMETRY_GATE 9/9 pads=18 colliders=250 rays=72"
+  },
+  {
+    "task": "p22/second_geometry_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 17.38,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS embervault six surveyed feasible ramps\nPASS embervault real support for 18 detail objects\nP22_SECOND_GEOMETRY_GATE 9/9 rays=474 ramps=18 props=48"
+  },
+  {
+    "task": "p21/earned_first_fortress",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 73.08,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS returns to same gate via real crossing\nPASS no death or debug relocation in entire route\nP21_EARNED_FIRST_FORTRESS 16/16 input_walk_m=1127.1920924671 physical_transitions=1/1 hp=89.8666666666654 powers_hit=3 hazards=4 rewards=[\"clockwork\"]"
+  },
+  {
+    "task": "p22/hazard_effect_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 17.37,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS reclaimed world retains unlocked return routes\nPASS environmental motion cleared after return\nP22_HAZARD_EFFECT 12/12"
+  },
+  {
+    "task": "p21/story_route_gate",
+    "group": "p21",
+    "rc": 0,
+    "seconds": 97.82,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS nine truths, original covenant, six culture records survive reload\nPASS nine unique actual cultural transmissions during earned route\nP21_STORY_ROUTE 46/46 moved_m=954.932385832071 entries=3 exits=3 defeated=0 powers_hit=14"
+  },
+  {
+    "task": "p22/world_ledger_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 6.71,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS old six truth completion still intact and chapter two locked pending actual claims\nPASS real touch returns to play\nP22_WORLD_LEDGER 42/42"
+  },
+  {
+    "task": "p22/legacy_realm_route",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 31.99,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fresh save read contains both earned truths\nPASS no defeat or fallback fall\nP22_LEGACY_REALM_ROUTE 20/20 native_walk_m=310.366512447596 entries=2 exits=2 hits=7 rewards=[\"verdant\", \"cairn\"]"
+  },
+  {
+    "task": "p23/civic_geometry_gate",
+    "group": "p23",
+    "rc": 0,
+    "seconds": 8.47,
+    "failures": [],
+    "errors": [],
+    "summary": "CIVIC_GEOMETRY embervault { \"meshes\": 31, \"triangles\": 17657, \"solids\": 12 }\nPASS nine distinct actual mesh shapes\nP23_CIVIC_GEOMETRY 56/56 mesh_nodes=264 near_triangles_total=163694 max_court=24184 solids=108"
+  },
+  {
+    "task": "p23/civic_save_locale_gate",
+    "group": "p23",
+    "rc": 0,
+    "seconds": 0.72,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS saved Arabic reload\nPASS English returns original data\nP23_CIVIC_SAVE_LOCALE 21/21"
+  },
+  {
+    "task": "p23/civic_lifecycle_gate",
+    "group": "p23",
+    "rc": 0,
+    "seconds": 13.9,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS new runtime reloads real civic record and keeps one roster\nPASS market never grants realm truth or service on conversation\nP23_CIVIC_LIFECYCLE 9/9"
+  },
+  {
+    "task": "p24/fpp_controls_gate",
+    "group": "p24",
+    "rc": 0,
+    "seconds": 4.15,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS changing weapon cancels charge without accidental Nova\nPASS system-cancelled touch never casts retained charge\nP24_FPP 34/34 movement_speed=5.0625 sprint_speed=7.59375 events=[\"KNIFE\", \"KNIFE_HIT\", \"KNIFE\", \"ANCHOR\", \"KNIFE\", \"KNIFE\"]"
+  },
+  {
+    "task": "p24/surge_input_route",
+    "group": "p24",
+    "rc": 0,
+    "seconds": 12.31,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS fresh session reloads earned Vault state\nPASS purchased artifact changes actual Vortex duration\nP24_SURGE_INPUT_ROUTE 18/18 score=21260 no player/cargo transforms or clock skip"
+  },
+  {
+    "task": "p23/civic_courts_gate",
+    "group": "p23",
+    "rc": 0,
+    "seconds": 76.6,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS civic mission/role/title Arabic localization\nPASS native Arabic 3D labels use the bundled Arabic glyph font\nP23_CIVIC_COURTS 165/165 walk_m=462.378004994243 courts=9 roles=27 spawns=30 unloads=27 peak=3 falls=0 work=154 build_us=18796 spawn_us=3977 meshes=183 solid=99 rays=54"
+  },
+  {
+    "task": "p22/extended_route_gate",
+    "group": "p22",
+    "rc": 0,
+    "seconds": 113.45,
+    "failures": [],
+    "errors": [],
+    "summary": "PASS new and old reward ledger persisted\nPASS independent save reload all six and chosen covenant\nP22_EXTENDED_ROUTE 54/54 walk_m=660.457496255636 entries=3 exits=3 rewards=[\"clockwork\", \"verdant\", \"cairn\", \"tide\", \"mirage\", \"astral\"]"
+  }
+]

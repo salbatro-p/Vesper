@@ -1,0 +1,320 @@
+{
+  "checkpoint": "P24-source-QA",
+  "parent": "fa31b960bfe8a2c95d4a869cff654a5f905eea71",
+  "p21_base_commit": "e54eae77f02bf4afb26371d014cb694855901a0e",
+  "base_archive_sha256": "c64c0b528c428a96a32c1f51e1d5fa4422949073035a4b41beecf2573c54a28c",
+  "base_archive_library_id": "libfile_3faa3a2dd78c8191801be31eb2da59b6",
+  "p23_delta_library_id": "libfile_fb8658a30f38819184fbf0b8d7281f3e",
+  "asset_count_unchanged": 680,
+  "total_pinned_game_files": 1796,
+  "p24_changes": [
+    {
+      "path": "game/scripts/hud.gd",
+      "before_sha256": "0fa78e43b60ca3cc1d8712e21c3fb4a83b9ccd2a19f0bee2784f34895b10baf2",
+      "after_sha256": "06fab1fe9290cfa696a29a9c450e0b8d6a534b1500410e71aa93ec2b40d5260a"
+    },
+    {
+      "path": "game/scripts/main.gd",
+      "before_sha256": "691767460ee5770d7f6526373995a7518d70049a57cef55ec3a79f28bbe340f4",
+      "after_sha256": "ecbd9465e8c7aca753bce91b8c19e306cca49d5dae33861dcf1638a37b968f22"
+    },
+    {
+      "path": "game/scripts/player.gd",
+      "before_sha256": "fc756c61438b48d14d8279893514b906da37f00823a1b44b17154e485b76454b",
+      "after_sha256": "203a1c1f67f42787fe02d10b324aa98b13dfe6c5801806ad4bc0c7927385feb7"
+    },
+    {
+      "path": "game/scripts/vesper_locale.gd",
+      "before_sha256": "b3e4774c4b259235c3560fe982a78df3328410b0d3a6a035ff5caf38d7cae42d",
+      "after_sha256": "cca8bd6d8b92b87d927def1cd87473f00de6ecd5f3eac6b561c4c475d77f5bfa"
+    },
+    {
+      "path": "game/scripts/echo_knife.gd",
+      "before_sha256": null,
+      "after_sha256": "5cd9eb8a107eba773147e5ee77376aa1e1e8c2069d240ab5bc29019e2d9f64b0"
+    },
+    {
+      "path": "game/scripts/echo_knife.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "48a7fc10785138e8d5bd8e4b822951bb7e22537f40d6fe74c316e72a7953708a"
+    },
+    {
+      "path": "game/qa/p24/fpp_controls_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "21806fb171c680e9995a75fe7f8553b6d9f9fbb2cb63204ece017a812fd6e311"
+    },
+    {
+      "path": "game/qa/p24/fpp_controls_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "e36322936e4141e1a6bbf6b2dd2bab5166af0e2b5059d1842cbc102c27521367"
+    },
+    {
+      "path": "game/qa/p24/surge_input_route.gd",
+      "before_sha256": null,
+      "after_sha256": "c1bd0ae4cb662c9078fa29334a1e9520e401df828f5bdfc2297a2f4de0c95aad"
+    },
+    {
+      "path": "game/qa/p24/surge_input_route.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "a61223f49fc8c9ab68de528b2eb5615cd983abc82636427e06a6e1e5aa26e966"
+    },
+    {
+      "path": "game/qa/p24/tool_effects_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "db6e9203adce011c7c37bea8fc0a72788f3c7aa5d85d240037de69d796b0a600"
+    },
+    {
+      "path": "game/qa/p24/tool_effects_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "5bd31283952e7b085f933acb6fcf22dfc1e89cb761b98137efdd3134ab091b07"
+    }
+  ],
+  "cumulative_p21_changes": [
+    {
+      "path": "game/scripts/chronology_culture_art.gd",
+      "before_sha256": "be7feb33b4feeaa8e2aa51884824cabec97ad7734e13e00f98a49c4e1a1767fa",
+      "after_sha256": "53397ecca596267d663d5fc0a0d0d3e9e3edda0868728f6a04f4dfe2d802b2ba"
+    },
+    {
+      "path": "game/scripts/chronology_extension.gd",
+      "before_sha256": "7440b3450d86cf1c6122d2b92257b70ad77ba387c6bbaa3b1f94a556802c7054",
+      "after_sha256": "f8a16b6d5812a2f3e3f184a5b336e5ecb289fbe1fe839e986170858f5744831b"
+    },
+    {
+      "path": "game/scripts/chronology_monuments.gd",
+      "before_sha256": "d8d1238f68a9209d74c32fba2c5d29d63bbee2fd671e5ef1cb53c7693da9e584",
+      "after_sha256": "0cf94d3fba0892c426bc18bd1c2a1f882960583c28ac49cb0b0fd4d5be56c04b"
+    },
+    {
+      "path": "game/scripts/chronology_population.gd",
+      "before_sha256": "26b583bff0f78936a428f7842da0712e24693de5cfb68d0c14bb9f6d09c3d258",
+      "after_sha256": "c59227bc0c85790cbdf9a56c2eaa92131348e041d564b8cf0d98ee56ae5acdbe"
+    },
+    {
+      "path": "game/scripts/chronology_reach.gd",
+      "before_sha256": "22d665f5641a2f1783a4dce09f554470514b0178212a023e04b95582a3033c78",
+      "after_sha256": "99905ab4bc5ae7d19f88b4b74f649213c86bf30fe9903b15d2a2eb4d5545f5b8"
+    },
+    {
+      "path": "game/scripts/chronology_realms.gd",
+      "before_sha256": "4a89fe85d445fa93002785ec4c08d4e9168ac0830639f4e3b2bf7aa7cba4c19c",
+      "after_sha256": "eda5a53f53c4c92848a834c604629ded5476a86ef3d27dc1070b6ed8ff99d1ac"
+    },
+    {
+      "path": "game/scripts/chronology_second_act.gd",
+      "before_sha256": "e8bdd7bdcf44b7d9c5476ff9989275c489783b0444b0deb0a7c2bd25f02d92c6",
+      "after_sha256": "0cf6a7ceca3aa5241623ca8884e9b0a006dff26bd5e2c859eeedd5562041b9e4"
+    },
+    {
+      "path": "game/scripts/frontier_profile.gd",
+      "before_sha256": "d66a704aa2b0be13e14c0e8ef6c289c7693f044516ae0c738640f78e34a546b8",
+      "after_sha256": "42e1112c987289bebafcee7ac30926eb23c7676041ac4192952cf0577794cee9"
+    },
+    {
+      "path": "game/scripts/hud.gd",
+      "before_sha256": "c19bd8987c5edae83bd51cdefb48b1a6fa6b8399ef64ee1c21ac27f3ea43be25",
+      "after_sha256": "06fab1fe9290cfa696a29a9c450e0b8d6a534b1500410e71aa93ec2b40d5260a"
+    },
+    {
+      "path": "game/scripts/main.gd",
+      "before_sha256": "a4f1cbb62d5cf1675a359d4297a85d2c02c3866e35786fa539941d63b9d732d2",
+      "after_sha256": "ecbd9465e8c7aca753bce91b8c19e306cca49d5dae33861dcf1638a37b968f22"
+    },
+    {
+      "path": "game/scripts/player.gd",
+      "before_sha256": "fc756c61438b48d14d8279893514b906da37f00823a1b44b17154e485b76454b",
+      "after_sha256": "203a1c1f67f42787fe02d10b324aa98b13dfe6c5801806ad4bc0c7927385feb7"
+    },
+    {
+      "path": "game/scripts/rift_actor.gd",
+      "before_sha256": "bab35719fe9bb49c1f3eedf033df885111d97ab1fe77b0bfcb1ce810a921def1",
+      "after_sha256": "0777c27d0b8a85c174e2d078c861cad1f8030731aed8fdae5006a9fa7ecdf6ff"
+    },
+    {
+      "path": "game/scripts/vesper_locale.gd",
+      "before_sha256": "719bc11575c8ba9b8f56bb6f1dd41c82b283d14d7df1b12261472873dd0bbb5a",
+      "after_sha256": "cca8bd6d8b92b87d927def1cd87473f00de6ecd5f3eac6b561c4c475d77f5bfa"
+    },
+    {
+      "path": "game/qa/p22/cancel_depth_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "00ed849aefd4bfa196b463f27649952279e774f747d2a3d66cc256fe96683fdd"
+    },
+    {
+      "path": "game/qa/p22/cancel_depth_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "5bfaa1f7179dd569e43c9f875f6a704cc542a4fea7e8618d7b8cacba5755251d"
+    },
+    {
+      "path": "game/qa/p22/cancel_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "f3a1dcd4363838dab9af0b481ab2175a8ab7edc102c5d37172e01dec9d8fdbdc"
+    },
+    {
+      "path": "game/qa/p22/cancel_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "35e8ecf95943571b8d494c909d1577b50bca0d2176e2f86a8398abfe5944a87c"
+    },
+    {
+      "path": "game/qa/p22/extended_route_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "0d8e46053032f1c29572871598ed8a429d7a01f9535301f5f73313f3054719eb"
+    },
+    {
+      "path": "game/qa/p22/extended_route_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "d10c308b09eb836bc8a7030c2ccd25ebff9199b88e608d013fb8fcf54c0f0a8c"
+    },
+    {
+      "path": "game/qa/p22/hazard_effect_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "b1caf4f09706efcb7fb04757d5dc171d930e7982cf0277ffcf012a308f49415b"
+    },
+    {
+      "path": "game/qa/p22/hazard_effect_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "a955f3169e606c127270002d819350dda607668237c3b94b3211719c79dc1d2f"
+    },
+    {
+      "path": "game/qa/p22/legacy_realm_route.gd",
+      "before_sha256": null,
+      "after_sha256": "b13cbf64b681105e2c627e69a040fea4eaabcf271cf091221e0996a4f3c4f98e"
+    },
+    {
+      "path": "game/qa/p22/legacy_realm_route.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "b6b6ada919bc76354ec444797a4c572e499c3430ae0713bc88e3d72ce8b2629c"
+    },
+    {
+      "path": "game/qa/p22/monument_geometry_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "c3a7f4a713e1af3f32dd401412275c37463394525c4ca2519a649dbc83175c34"
+    },
+    {
+      "path": "game/qa/p22/monument_geometry_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "bc7a082162a978127292c71dabdd412de523e442087cff7b68101030df89b443"
+    },
+    {
+      "path": "game/qa/p22/second_geometry_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "84528f75eba20f35cefed1debdc252c4a55025c95750bdfe0567c96132e3e098"
+    },
+    {
+      "path": "game/qa/p22/second_geometry_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "3b2d6be48ddb80ba373d6ce96d40a656b7d6b7d7fbd07915d372e5a9bb21ea2e"
+    },
+    {
+      "path": "game/qa/p22/world_ledger_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "e0fee8758b47a1bea2a526c205a05fa34c0e1c579be12819a33edf443f08f037"
+    },
+    {
+      "path": "game/qa/p22/world_ledger_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "c7f8b0212ee4e13a77e4bc78821f069bb045dc324e6722086e0d4ba0314182fa"
+    },
+    {
+      "path": "game/qa/p23/civic_courts_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "ab9949d21289671396423e02d63bd3b8ec50f1c41d8338dc4231a964be929fa6"
+    },
+    {
+      "path": "game/qa/p23/civic_geometry_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "9a2ad533a69312251aaf80682f0d26834c14fae101519b5ec2b1ac39772fb378"
+    },
+    {
+      "path": "game/qa/p23/civic_lifecycle_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "a51dfe9cea80e46af8efa11bd5ee6e8696a40bc32a4659f43468a993da97e828"
+    },
+    {
+      "path": "game/qa/p23/civic_save_locale_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "c718ce428c4e49b9fba2b5e9258febd833f4dd11a73aab71b79f8b5671b7b793"
+    },
+    {
+      "path": "game/qa/p23/civic_courts_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "0d177dbb3032c28160fedbc4e0aa64c2f792905d1850334e0d2de245514bbf65"
+    },
+    {
+      "path": "game/qa/p23/civic_geometry_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "be7a65a35bd6d4d517d32f36c0c00e1ff78385895366b42cdec10c7a5672f898"
+    },
+    {
+      "path": "game/qa/p23/civic_lifecycle_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "86bea7805a9d9af4d281cef175a2a4a51a3bf88fbcf4c35a01d882337f585d22"
+    },
+    {
+      "path": "game/qa/p23/civic_save_locale_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "ee2440fa9c452d78f5197a649842dbb8a648d9aec6bd769d46a9201598dca5ec"
+    },
+    {
+      "path": "game/scripts/chronology_market.gd",
+      "before_sha256": null,
+      "after_sha256": "92785460d5f25903c3abee3329f32d30ec059479269bbd6cbec23c16c3f9dc9a"
+    },
+    {
+      "path": "game/scripts/chronology_market_data.gd",
+      "before_sha256": null,
+      "after_sha256": "c7d195a5379c652124951dba252f012e64025520cfb77d5344a35639723dba50"
+    },
+    {
+      "path": "game/scripts/chronology_market.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "046dd5f2a1c256c27f340e0d66d459784eb3532a7669e212e018836e823c641e"
+    },
+    {
+      "path": "game/scripts/chronology_market_data.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "ec1132fa9dabb8cd3d0640657d17a0cdc5cc5e17950240467280f28a13094b64"
+    },
+    {
+      "path": "game/scripts/echo_knife.gd",
+      "before_sha256": null,
+      "after_sha256": "5cd9eb8a107eba773147e5ee77376aa1e1e8c2069d240ab5bc29019e2d9f64b0"
+    },
+    {
+      "path": "game/scripts/echo_knife.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "48a7fc10785138e8d5bd8e4b822951bb7e22537f40d6fe74c316e72a7953708a"
+    },
+    {
+      "path": "game/qa/p24/fpp_controls_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "21806fb171c680e9995a75fe7f8553b6d9f9fbb2cb63204ece017a812fd6e311"
+    },
+    {
+      "path": "game/qa/p24/fpp_controls_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "e36322936e4141e1a6bbf6b2dd2bab5166af0e2b5059d1842cbc102c27521367"
+    },
+    {
+      "path": "game/qa/p24/surge_input_route.gd",
+      "before_sha256": null,
+      "after_sha256": "c1bd0ae4cb662c9078fa29334a1e9520e401df828f5bdfc2297a2f4de0c95aad"
+    },
+    {
+      "path": "game/qa/p24/surge_input_route.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "a61223f49fc8c9ab68de528b2eb5615cd983abc82636427e06a6e1e5aa26e966"
+    },
+    {
+      "path": "game/qa/p24/tool_effects_gate.gd",
+      "before_sha256": null,
+      "after_sha256": "db6e9203adce011c7c37bea8fc0a72788f3c7aa5d85d240037de69d796b0a600"
+    },
+    {
+      "path": "game/qa/p24/tool_effects_gate.gd.uid",
+      "before_sha256": null,
+      "after_sha256": "5bd31283952e7b085f933acb6fcf22dfc1e89cb761b98137efdd3134ab091b07"
+    }
+  ],
+  "apk": "P21 preserved; P24 source QA only"
+}

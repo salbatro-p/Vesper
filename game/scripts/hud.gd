@@ -132,6 +132,7 @@ var touch_move:int=-1
 var touch_look:int=-1
 var touch_primary:int=-1
 var touch_hook:int=-1
+var touch_sprint:int=-1
 var hook_touch_age:=0.0
 var joy_origin:=Vector2(130,565)
 var joy_current:=joy_origin
@@ -261,14 +262,35 @@ func _button(text:String, pos:Vector2, extent:Vector2, action:Callable, primary:
     menu_buttons.append(b)
     return b
 
+func _safe_rect_for(actual:Vector2,display:Vector2,safe:Rect2)->Rect2:
+    # DisplayServer's mobile safe area is in physical-screen pixels.
+    # Convert it to the logical canvas coordinate space; reject bad OS values.
+    var full=Rect2(Vector2.ZERO,actual)
+    if minf(display.x,display.y)<=0 or safe.size.x<=0 or safe.size.y<=0:return full
+    var px=safe.intersection(Rect2(Vector2.ZERO,display))
+    if px.size.x<display.x*.65 or px.size.y<display.y*.65:return full
+    var ratio=actual/display
+    return Rect2(px.position*ratio,px.size*ratio)
+
+func _apply_safe_layout(area:Rect2)->void:
+    ui_scale=minf(area.size.x/1280.,area.size.y/720.)
+    design_size=area.size/maxf(ui_scale,.001)
+    ui_offset=area.position
+    if is_instance_valid(ui):
+        ui.position=ui_offset;ui.size=design_size;ui.scale=Vector2.ONE*ui_scale
+
 func _measure_ui()->void:
     var actual=size
     if actual.x<1 or actual.y<1:return
-    ui_scale=minf(actual.x/1280.,actual.y/720.)
-    design_size=actual/maxf(ui_scale,.001)
-    ui_offset=Vector2.ZERO
-    if is_instance_valid(ui):
-        ui.position=ui_offset;ui.size=design_size;ui.scale=Vector2.ONE*ui_scale
+    var area=Rect2(Vector2.ZERO,actual)
+    if OS.get_name() in ["Android","iOS"]:
+        var display=Vector2(DisplayServer.screen_get_size())
+        var window_pixels=Vector2(DisplayServer.window_get_size())
+        # Only inset when the surface spans the physical display. A system-
+        # inset window already excludes notches/navigation bars.
+        if display.distance_to(window_pixels)<5.:
+            area=_safe_rect_for(actual,display,Rect2(DisplayServer.get_display_safe_area()))
+    _apply_safe_layout(area)
 func to_design(point:Vector2)->Vector2:return (point-ui_offset)/maxf(ui_scale,.001)
 func _layout()->void:
     if ui!=null:_measure_ui();show_state(state)
@@ -398,8 +420,10 @@ func show_state(next:String)->void:
     menu_buttons.clear()
     menu_focus_buttons.clear()
     menu_touch_index=-1;menu_touch_target=null
-    touch_move=-1;touch_look=-1;touch_primary=-1;touch_hook=-1
-    if player!=null:player.move_touch=Vector2.ZERO
+    if player!=null and touch_primary>=0:player.cancel_primary()
+    touch_move=-1;touch_look=-1;touch_primary=-1;touch_hook=-1;touch_sprint=-1
+    if player!=null:
+        player.move_touch=Vector2.ZERO;player.sprint_touch=false
     var w=design_size.x
     var h=design_size.y
     if w<300 or h<200:return
@@ -574,8 +598,12 @@ func _icon(c:Vector2,kind:int,r:float,col:Color)->void:
             var v=Vector2.from_angle(a*PI/2)
             draw_line(c+v*r*.7,c+v*r*.96,col,2,true)
     elif kind==2:
-        draw_polyline(PackedVector2Array([c+Vector2(-r*.68,r*.6),c+Vector2(0,-r*.7),c+Vector2(r*.68,r*.6)]),col,2.8,true)
-        draw_circle(c+Vector2(0,-r*.7),r*.14,col)
+        # Knife slot has its own angled blade silhouette, never the hook.
+        var v=Vector2(.7,-.7)*r
+        var u=Vector2(.7,.7)*r
+        draw_colored_polygon(PackedVector2Array([c+v,c-v*.25+u*.24,c-v*.57,c-v*.25-u*.24]),col)
+        draw_line(c-v*.2-u*.35,c-v*.2+u*.35,col,2.2,true)
+        draw_line(c-v*.44,c-v*.90,col,3.2,true)
     elif kind==3:
         for k in range(3):
             draw_arc(c,r*(.25+k*.25),k*.75,k*.75+PI*1.55,24,col,2.3,true)
@@ -585,7 +613,7 @@ func _icon(c:Vector2,kind:int,r:float,col:Color)->void:
     else:
         draw_polyline(PackedVector2Array([c+Vector2(r*.2,-r*.9),c+Vector2(-r*.48,.1*r),c+Vector2(r*.43,-.1*r),c+Vector2(-r*.12,r*.95)]),col,3,true)
 
-func _primary_center()->Vector2:return Vector2(design_size.x-112,design_size.y-114)
+func _primary_center()->Vector2:return Vector2(design_size.x-112,design_size.y-83)
 func _chip_center(i:int)->Vector2:
     return Vector2(design_size.x*.5-157.5+i*63,design_size.y-39)
 func _pause_center()->Vector2:return Vector2(design_size.x-45,43)
@@ -593,9 +621,38 @@ func _journal_center()->Vector2:return Vector2(design_size.x*.5,42)
 func _listen_center()->Vector2:return Vector2(design_size.x-107,design_size.y-345)
 func _fortress_prompt()->bool:return interaction_available and interaction_label in ["CHECK REQUIREMENTS","REQUEST ENTRY","OPEN"]
 func _civic_prompt()->bool:return interaction_available and interaction_label in ["ASK ROAD WATCH","HEAR LOCAL ACCOUNT","REDEEM HOSPITALITY","SPEAK TO TRADER"]
+func _reticle_center()->Vector2:
+    # Aim is the camera's optical centre, not the centre of an asymmetrically
+    # inset HUD. The safe layout affects controls, never the projectile ray.
+    return to_design(size*.5)
 func _fortress_prompt_rect()->Rect2:
-    return Rect2(design_size*.5+Vector2(54.,24.),Vector2(222.,66.))
-func _hook_center()->Vector2:return Vector2(design_size.x-107,design_size.y-241)
+    var at=_reticle_center()+Vector2(54.,24.)
+    at.x=clampf(at.x,16.,design_size.x-238.)
+    at.y=clampf(at.y,16.,design_size.y-82.)
+    return Rect2(at,Vector2(222.,66.))
+func _hook_center()->Vector2:return Vector2(design_size.x-64,design_size.y-262)
+func _jump_center()->Vector2:return Vector2(design_size.x-154,design_size.y-262)
+func _sprint_center()->Vector2:return Vector2(design_size.x-154,design_size.y-181)
+func _crouch_center()->Vector2:return Vector2(design_size.x-64,design_size.y-181)
+func _move_center()->Vector2:return Vector2(137,design_size.y-122)
+func _mobility_button(c:Vector2,label:String,kind:int,active:bool=false)->void:
+    var col=MINT if active else Color(.48,.85,1)
+    draw_circle(c,32,Color(.018,.049,.064,.92));draw_arc(c,31,0,TAU,48,col,1.8,true)
+    var top=c+Vector2(0,-6)
+    if kind==0: # jump
+        draw_circle(top+Vector2(5,-12),4,PALE)
+        draw_polyline(PackedVector2Array([top+Vector2(-13,-8),top+Vector2(-2,-2),top+Vector2(9,-7),top+Vector2(-2,-2),top+Vector2(-7,12),top+Vector2(8,6)]),PALE,2.4,true)
+    elif kind==1: # hook
+        draw_polyline(PackedVector2Array([top+Vector2(-12,12),top+Vector2(0,-12),top+Vector2(12,12)]),PALE,2.8,true)
+    elif kind==2: # sprint
+        draw_circle(top+Vector2(8,-10),4,PALE)
+        draw_polyline(PackedVector2Array([top+Vector2(-12,-5),top+Vector2(-1,-5),top+Vector2(5,3),top+Vector2(15,11),top+Vector2(4,3),top+Vector2(-7,10)]),PALE,2.8,true)
+        for j in range(2):draw_line(top+Vector2(-17,-9+j*6),top+Vector2(-10,-9+j*6),PALE,1.5,true)
+    else: # crouch
+        draw_circle(top+Vector2(5,-10),4,PALE)
+        draw_polyline(PackedVector2Array([top+Vector2(3,-4),top+Vector2(-7,4),top+Vector2(5,7),top+Vector2(0,13),top+Vector2(12,13),top+Vector2(5,7)]),PALE,2.8,true)
+    _center(c+Vector2(0,22),label,10,PALE)
+
 
 func _draw_frontdoor(w:float,h:float)->void:
     # Original painted title key art: not a gameplay render. Fit a single compressed
@@ -643,6 +700,7 @@ func _draw_frontdoor(w:float,h:float)->void:
     _label(Vector2(w-105,33),"ACCORD",12,Color(.63,.72,.76,.64))
 func _draw()->void:
     if font==null:return
+    if state!="play" and state!="pause" and (ui_offset.length()>.5 or (design_size*ui_scale).distance_to(size)>.5):draw_rect(Rect2(Vector2.ZERO,size),Color(.005,.010,.022,.96))
     draw_set_transform(ui_offset,0.,Vector2.ONE*ui_scale)
     var w=design_size.x;var h=design_size.y
     if state=="menu":
@@ -725,44 +783,60 @@ func _draw()->void:
         if pause_settings and not locale_notice.is_empty():_center(Vector2(w*.5,h*.88),locale_notice,14,MINT)
         return
     if state!="play" or player==null:return
-    var c=Vector2(w*.5,h*.5)
+    var c=_reticle_center()
     # Objective and mission state: concise, no large permanent text box.
     var zone_color:Color=realm_color if frontier_mode and not realm_name.is_empty() else FrontierMap.REGIONS[clampi(frontier_region,0,2)].color if frontier_mode else MINT
-    _panel(Rect2(22,20,300 if frontier_mode else 367,78 if not frontier_mode else 65),Color(.015,.035,.048,.82),zone_color.darkened(.45))
-    if frontier_mode:draw_rect(Rect2(22,28,3,48),zone_color)
-    _label(Vector2(40,43),"OBJECTIVE" if not reach_objective.is_empty() else "CHRONOLOGY  /  ECHO WORLD" if frontier_mode and not realm_name.is_empty() else "FRONTIERS  /  EXPEDITION" if frontier_mode else "THE BREACH   /   RIFT INCURSION" if rift_mode else "BREAKWATER   /   SURGE" if rush_mode else "QUAY 07     /     RELAY NETWORK",14,MUTED)
-    _fit(Vector2(40,70),reach_objective if not reach_objective.is_empty() else (realm_name if frontier_mode and not realm_name.is_empty() else (["SALTWORKS REACH","IRIS TERRACES","SUNFALL RIDGE"][frontier_region] if frontier_southern else str(FrontierMap.REGIONS[frontier_region].name)) if frontier_region>=0 else "EAST GATE") if frontier_mode else ("WAVE %d / %d   •   %d HOSTILES"%[rift_wave,rift_max_wave,rift_remaining]) if rift_mode else ("TIME %02d  /  COMBO ×%d"%[ceili(rush_time),rush_multiplier] if rush_started else "FIRST CAST STARTS THE TRIAL") if rush_mode else objective,19,267. if frontier_mode else 333.,PALE)
+    # Reference composition: vitality and stamina above the objective, score at top right.
+    var hp_ratio=clampf(frontier_hp/maxf(1.,frontier_max_hp) if frontier_mode else rift_hp/maxf(1.,rift_max_hp) if rift_mode else 1.,0.,1.)
+    var emblem=Vector2(57,51)
+    var diamond=PackedVector2Array([emblem+Vector2(0,-30),emblem+Vector2(30,0),emblem+Vector2(0,30),emblem+Vector2(-30,0)])
+    draw_colored_polygon(diamond,Color(.10,.16,.20,.94));diamond.append(diamond[0]);draw_polyline(diamond,AMBER,1.6,true)
+    for i in range(8):
+        var d=Vector2.from_angle(i*TAU/8.)
+        draw_line(emblem+d*5,emblem+d*(17 if i%2==0 else 9),AMBER,1.5,true)
+    draw_circle(emblem,4,AMBER)
+    draw_rect(Rect2(87,35,180,13),Color(.09,.13,.17,.88));draw_rect(Rect2(89,37,176*hp_ratio,9),Color(.82,.19,.17))
+    if frontier_mode or rift_mode:_label(Vector2(95,29),"%d / %d"%[ceili(frontier_hp if frontier_mode else rift_hp),roundi(frontier_max_hp if frontier_mode else rift_max_hp)],11,PALE)
+    draw_rect(Rect2(87,55,150,8),Color(.10,.13,.15,.86));draw_rect(Rect2(89,57,146*clampf(player.stamina,0.,1.),4),AMBER)
+    _panel(Rect2(22,105,300 if frontier_mode else 367,78 if not frontier_mode else 65),Color(.015,.035,.048,.82),zone_color.darkened(.45))
+    if frontier_mode:draw_rect(Rect2(22,113,3,48),zone_color)
+    _label(Vector2(40,128),"OBJECTIVE" if not reach_objective.is_empty() else "CHRONOLOGY  /  ECHO WORLD" if frontier_mode and not realm_name.is_empty() else "FRONTIERS  /  EXPEDITION" if frontier_mode else "THE BREACH   /   RIFT INCURSION" if rift_mode else "BREAKWATER   /   SURGE" if rush_mode else "QUAY 07     /     RELAY NETWORK",14,MUTED)
+    _fit(Vector2(40,155),reach_objective if not reach_objective.is_empty() else (realm_name if frontier_mode and not realm_name.is_empty() else (["SALTWORKS REACH","IRIS TERRACES","SUNFALL RIDGE"][frontier_region] if frontier_southern else str(FrontierMap.REGIONS[frontier_region].name)) if frontier_region>=0 else "EAST GATE") if frontier_mode else ("WAVE %d / %d   •   %d HOSTILES"%[rift_wave,rift_max_wave,rift_remaining]) if rift_mode else ("TIME %02d  /  COMBO ×%d"%[ceili(rush_time),rush_multiplier] if rush_started else "FIRST CAST STARTS THE TRIAL") if rush_mode else objective,19,267. if frontier_mode else 333.,PALE)
     for i in range(5 if rush_mode else 3):
-        draw_rect(Rect2(40+i*32,75 if frontier_mode else 80,24,3 if frontier_mode else 4),MINT if (bool(rush_marks[i]) if rush_mode else i<=frontier_region if frontier_mode else i<rift_wave if rift_mode else i<relay_count) else Color(.24,.34,.37))
+        draw_rect(Rect2(40+i*32,160 if frontier_mode else 165,24,3 if frontier_mode else 4),MINT if (bool(rush_marks[i]) if rush_mode else i<=frontier_region if frontier_mode else i<rift_wave if rift_mode else i<relay_count) else Color(.24,.34,.37))
     _panel(Rect2(w-264,20,178,58),Color(.02,.055,.07,.82),Color(.27,.50,.51,.72))
-    _label(Vector2(w-245,38),"ECHO SHARDS" if frontier_mode else "SIGNAL POINTS",13,MUTED)
-    _label(Vector2(w-245,66),str(vault_credits) if frontier_mode else "%06d"%score,25,AMBER.lerp(Color.WHITE,score_pulse*.8),true)
+    _label(Vector2(w-245,38),"SIGNAL POINTS",13,MUTED)
+    _label(Vector2(w-245,66),"%06d"%score,25,AMBER.lerp(Color.WHITE,score_pulse*.8),true)
+    if frontier_mode:_label(Vector2(w-245,95),"ECHO SHARDS   %d"%vault_credits,12,AMBER)
     if rush_mode and rush_started:
         var combo_color=AMBER if rush_multiplier>1 else MINT
-        _label(Vector2(38,137),"×%d"%rush_multiplier,35,combo_color,true)
-        _label(Vector2(95,130),"CHAIN",13,MUTED)
-        _label(Vector2(40,170),"CONTRACT: "+rush_contract,13,AMBER)
-        draw_rect(Rect2(40,146,190,4),Color(.17,.25,.29))
-        draw_rect(Rect2(40,146,190*clampf(rush_time/90.0,0,1),4),combo_color)
+        _label(Vector2(38,212),"×%d"%rush_multiplier,35,combo_color,true)
+        _label(Vector2(95,205),"CHAIN",13,MUTED)
+        _label(Vector2(40,245),"CONTRACT: "+rush_contract,13,AMBER)
+        draw_rect(Rect2(40,221,190,4),Color(.17,.25,.29))
+        draw_rect(Rect2(40,221,190*clampf(rush_time/90.0,0,1),4),combo_color)
     if frontier_mode:
         # Compact, one glance expedition cluster. Full names/progress stay in Atlas.
         var owned=0
         for e in frontier_relics.values():
             if e.status in ["claimed","bonded"]:owned+=1
-        _panel(Rect2(22,91,300,73),Color(.012,.033,.044,.77),zone_color.darkened(.55))
-        _label(Vector2(36,109),"VITALITY",12,PALE)
-        _label(Vector2(229,109),"%d/%d"%[ceili(frontier_hp),int(frontier_max_hp)],13,MINT)
-        draw_rect(Rect2(36,116,272,6),Color(.17,.20,.28))
-        draw_rect(Rect2(36,116,272*clampf(frontier_hp/frontier_max_hp,0,1),6),MINT.lerp(Color(1,.24,.15),1-frontier_hp/frontier_max_hp))
-        _fit(Vector2(36,142),reach_name if not reach_name.is_empty() else realm_status.split("  •  ",true,1)[1] if not realm_status.is_empty() and "  •  " in realm_status else "RELICS %d/9   ·   TRUTHS %d/9"%[owned,frontier_realms.size()],13,272.,PALE)
+        # Only contextual expedition information lives beneath the objective;
+        # vitality already has its permanent reference-position bar.
+        var info_y=177.
+        if not reach_name.is_empty() or not realm_status.is_empty():
+            _panel(Rect2(22,info_y,300,26),Color(.012,.033,.044,.65),zone_color.darkened(.55))
+            _fit(Vector2(36,info_y+18),reach_name if not reach_name.is_empty() else realm_status,12,272.,PALE)
+            info_y+=30.
         if not expedition_instrument.is_empty():
-            _panel(Rect2(30,154,305,29),Color(.012,.028,.045,.85),AMBER)
-            _fit(Vector2(40,174),expedition_instrument,12,286.,AMBER,true)
-        var companion="RETURN TO ROAD" if frontier_mode and not realm_name.is_empty() else "SCOUT ACTIVE" if frontier_scout else "WARDEN ACTIVE" if frontier_warden else "SIGNAL RESTORED" if frontier_complete else "%d/%d DISCOVERED"%[frontier_discovered.size(),FrontierMap.POIS.size()]
-        _label(Vector2(36,157),companion,11,zone_color)
+            _panel(Rect2(22,info_y,305,26),Color(.012,.028,.045,.75),AMBER)
+            _fit(Vector2(36,info_y+18),expedition_instrument,12,276.,AMBER,true)
+            info_y+=30.
+        var companion="RETURN TO ROAD" if not realm_name.is_empty() else "SCOUT ACTIVE" if frontier_scout else "WARDEN ACTIVE" if frontier_warden else "SIGNAL RESTORED" if frontier_complete else ""
+        if not companion.is_empty():
+            _label(Vector2(36,info_y+16),companion,11,zone_color);info_y+=24.
         if not frontier_danger.is_empty():
-            _panel(Rect2(22,170,300,29),Color(.13,.054,.025,.90),AMBER)
-            _fit(Vector2(36,190),frontier_danger,14,270,AMBER)
+            _panel(Rect2(22,info_y,300,29),Color(.13,.054,.025,.90),AMBER)
+            _fit(Vector2(36,info_y+20),frontier_danger,14,270,AMBER)
         if not frontier_boss.is_empty():
             _panel(Rect2(w*.5-208,70,416,58),Color(.07,.027,.025,.94),Color(.92,.49,.23,.85))
             _center(Vector2(w*.5,89),str(frontier_boss.name),16,PALE)
@@ -770,14 +844,14 @@ func _draw()->void:
             draw_rect(Rect2(w*.5-191,99,382*clampf(frontier_boss.hp/frontier_boss.max,0,1),8),Color(1,.48,.18))
             draw_rect(Rect2(w*.5-191,111,382*clampf(frontier_boss.guard/maxf(1,frontier_boss.guard_max),0,1),4),Color(.29,.78,1))
     if rift_mode:
-        _panel(Rect2(22,108,367,74),Color(.025,.045,.065,.94),Color(.62,.30,.95,.8))
-        _label(Vector2(40,130),"VITALITY",14,PALE)
-        _label(Vector2(293,130),"%d / %d"%[ceili(rift_hp),int(rift_max_hp)],14,MINT)
-        draw_rect(Rect2(40,141,329,10),Color(.17,.20,.28))
-        draw_rect(Rect2(40,141,329*clampf(rift_hp/rift_max_hp,0,1),10),MINT.lerp(Color(1,.28,.24),1.0-rift_hp/rift_max_hp))
-        _label(Vector2(40,171),rift_message,13,AMBER)
+        _panel(Rect2(22,190,367,74),Color(.025,.045,.065,.94),Color(.62,.30,.95,.8))
+        _label(Vector2(40,212),"VITALITY",14,PALE)
+        _label(Vector2(293,212),"%d / %d"%[ceili(rift_hp),int(rift_max_hp)],14,MINT)
+        draw_rect(Rect2(40,223,329,10),Color(.17,.20,.28))
+        draw_rect(Rect2(40,223,329*clampf(rift_hp/rift_max_hp,0,1),10),MINT.lerp(Color(1,.28,.24),1.0-rift_hp/rift_max_hp))
+        _label(Vector2(40,253),rift_message,13,AMBER)
         for i in range(mini(3,rift_allies.size())):
-            var a=rift_allies[i];var ay=191+i*31
+            var a=rift_allies[i];var ay=271+i*31
             _panel(Rect2(22,ay,260,28),Color(.017,.034,.048,.82),Color(.18,.38,.37,.65))
             _label(Vector2(31,ay+18),str(a.name).split(" / ")[0],13,MINT)
             draw_rect(Rect2(125,ay+10,143,7),Color(.19,.24,.29))
@@ -829,7 +903,7 @@ func _draw()->void:
         var sub_width=minf(530.0,w*.47)
         var lines=_wrap_lines(dialogue,sub_width-32,16)
         var sub_h=30.0+lines.size()*20.0
-        var top=h-84.0-sub_h
+        var top=h-110.0-sub_h
         _panel(Rect2(w*.5-sub_width*.5,top,sub_width,sub_h),Color(.012,.026,.037,.73),Color(.18,.38,.40,.55))
         draw_rect(Rect2(w*.5-sub_width*.5,top+9,3,sub_h-18),zone_color)
         _label(Vector2(w*.5-sub_width*.5+15,top+18),speaker,12,zone_color)
@@ -837,11 +911,14 @@ func _draw()->void:
             _label(Vector2(w*.5-sub_width*.5+15,top+38+i*20),lines[i],16,PALE)
     if notice_time>0:
         _center(Vector2(w*.5,h*.27),action_notice,20,AMBER)
-    var j=joy_origin if touch_move>=0 else Vector2(125,h-122)
+    var j=joy_origin if touch_move>=0 else _move_center()
     var k=joy_current if touch_move>=0 else j
     draw_circle(j,59,Color(.01,.06,.08,.34))
     draw_arc(j,58,0,TAU,48,Color(.54,.77,.78,.46),1.9,true)
-    draw_circle(k,26,Color(.14,.38,.40,.76))
+    for i in range(4):
+        var d=Vector2.from_angle(i*PI*.5);var u=Vector2(-d.y,d.x)
+        draw_colored_polygon(PackedVector2Array([j+d*52,j+d*43+u*6,j+d*43-u*6]),Color(.88,.92,.91,.48))
+    draw_circle(k,26,Color(.52,.61,.61,.40))
     draw_arc(k,25,0,TAU,32,Color(.64,.92,.89,.71),1.6,true)
     var p=_primary_center()
     var palette=[MINT,AMBER,Color(.48,.85,1),Color(.76,.38,1),Color(1,.36,.24),Color(.33,.65,1)]
@@ -878,6 +955,13 @@ func _draw()->void:
     if player.mode==4:label="HOLD / CUT" if not player.shearing else "CUTTING"
     _center(p+Vector2(0,31),label,13,active_col)
     _panel(Rect2(w*.5-196,h-76,392,72),Color(.013,.035,.05,.97),Color(.20,.46,.50,.95))
+    # Cut-corner tab and frame, anchored to the same six touch slots.
+    var tab=PackedVector2Array([Vector2(w*.5-105,h-102),Vector2(w*.5+105,h-102),Vector2(w*.5+116,h-90),Vector2(w*.5+105,h-78),Vector2(w*.5-105,h-78),Vector2(w*.5-116,h-90)])
+    draw_colored_polygon(tab,Color(.023,.047,.065,.97));tab.append(tab[0]);draw_polyline(tab,Color(.45,.65,.69,.8),1.2,true)
+    _center(Vector2(w*.5,h-85),"WEAPONS BAG",13,PALE)
+    for side in [-1.,1.]:
+        var x=w*.5+side*196
+        draw_polyline(PackedVector2Array([Vector2(x,h-20),Vector2(x,h-62),Vector2(x-side*14,h-76),Vector2(x-side*36,h-76)]),MINT,3.,true)
     for i in range(6):
         var v=_chip_center(i)-Vector2(0,7)
         var col:Color=palette[i] if i==player.mode else MUTED
@@ -888,8 +972,10 @@ func _draw()->void:
         if i==player.mode:draw_rect(Rect2(v.x-12,v.y-29,24,2),col)
         _icon(v,i,13,col)
         _center(v+Vector2(0,32),player.ability_names[i],10,col)
-    var hc=_hook_center()
-    draw_circle(hc,30,PANEL);draw_arc(hc,29,0,TAU,36,Color(.48,.85,1),1.8,true);_icon(hc-Vector2(0,4),2,17,Color(.48,.85,1));_center(hc+Vector2(0,20),"HOOK",10,MUTED)
+    _mobility_button(_jump_center(),"JUMP",0)
+    _mobility_button(_hook_center(),"HOOK",1,player.grapple_on)
+    _mobility_button(_sprint_center(),"SPRINT",2,player.sprint_active)
+    _mobility_button(_crouch_center(),"CROUCH",3,player.crouched)
     if _fortress_prompt() or _civic_prompt():
         var r=_fortress_prompt_rect();var icon=r.position+Vector2(27.,26.)
         _panel(Rect2(r.position+Vector2(20,3),Vector2(r.size.x-20,44)),Color(.07,.075,.08,.91),Color(.86,.70,.42,.84))
@@ -920,12 +1006,8 @@ func _draw()->void:
         while fsize>11 and font.get_string_size(locale.text(interaction_label),HORIZONTAL_ALIGNMENT_LEFT,-1,fsize).x>168:fsize-=1
         _center(lc+Vector2(0,2),interaction_label,fsize,AMBER)
         _center(lc+Vector2(0,21),("EXPEDITION  /  R" if frontier_mode else "WITNESS  /  R"),11,PALE)
-    var jump=Vector2(112,h-250)
-    draw_circle(jump,31,PANEL);draw_arc(jump,30,0,TAU,32,MUTED,1.6,true)
-    draw_polyline(PackedVector2Array([jump+Vector2(-10,4),jump+Vector2(0,-8),jump+Vector2(10,4)]),PALE,2.6,true)
-    _center(jump+Vector2(0,20),"JUMP",10,MUTED)
-    _center(Vector2(125,h-46),"MOVE",12,MUTED)
-    _center(Vector2(w-112,h-37),"POWER",12,MUTED)
+    _center(_move_center()+Vector2(0,76),"MOVE",12,PALE)
+    _center(Vector2(w-112,h-9),"POWER",10,PALE)
 
 func _vault_stage(rect:Rect2,col:Color)->void:
     # Intentional technical exhibit: actual product in lit 3D viewport.
@@ -1146,23 +1228,32 @@ func _input(event:InputEvent)->void:
     if event is InputEventScreenTouch:
         var point=to_design(event.position)
         if event.pressed:
+            if not Rect2(Vector2.ZERO,design_size).has_point(point):return
             if not rift_mode and not rush_mode and point.distance_to(_journal_center())<74 and absf(point.y-_journal_center().y)<27:
                 journal_requested.emit();get_viewport().set_input_as_handled();return
             if (_fortress_prompt() or _civic_prompt()) and _fortress_prompt_rect().has_point(point):
                 listen_requested.emit();get_viewport().set_input_as_handled();return
             if interaction_available and not _fortress_prompt() and not _civic_prompt() and absf(point.x-_listen_center().x)<91 and absf(point.y-_listen_center().y)<33:
                 listen_requested.emit();get_viewport().set_input_as_handled();return
-            if point.distance_to(Vector2(112,design_size.y-250))<39:
+            if point.distance_to(_jump_center())<35:
                 player.jump_requested=true;get_viewport().set_input_as_handled();return
+            if point.distance_to(_sprint_center())<35:
+                if touch_sprint<0:touch_sprint=event.index;player.sprint_touch=true
+                get_viewport().set_input_as_handled();return
+            if point.distance_to(_crouch_center())<35:
+                player.crouch_requested=not player.crouch_requested
+                get_viewport().set_input_as_handled();return
             if point.distance_to(_pause_center())<43:
                 pause_requested.emit();get_viewport().set_input_as_handled();return
             if point.distance_to(_hook_center())<36:
-                touch_hook=event.index;hook_touch_age=0;player.anchor(true);get_viewport().set_input_as_handled();return
-            if point.distance_to(_primary_center())<74:
-                touch_primary=event.index;_primary_pressed();get_viewport().set_input_as_handled();return
+                if touch_hook<0:touch_hook=event.index;hook_touch_age=0;player.anchor(true)
+                get_viewport().set_input_as_handled();return
+            if point.distance_to(_primary_center())<66:
+                if touch_primary<0:touch_primary=event.index;_primary_pressed()
+                get_viewport().set_input_as_handled();return
             for i in range(6):
                 if point.distance_to(_chip_center(i))<33:
-                    player.mode=i;get_viewport().set_input_as_handled();return
+                    player.select_mode(i);get_viewport().set_input_as_handled();return
             if point.x<design_size.x*.42 and point.y>design_size.y*.40 and touch_move<0:
                 touch_move=event.index;joy_origin=point;joy_current=point
             elif touch_look<0:touch_look=event.index
@@ -1171,9 +1262,15 @@ func _input(event:InputEvent)->void:
                 touch_move=-1;player.move_touch=Vector2.ZERO
             if event.index==touch_look:touch_look=-1
             if event.index==touch_primary:
-                touch_primary=-1;_primary_released()
+                touch_primary=-1
+                if event.canceled:player.cancel_primary()
+                else:_primary_released()
             if event.index==touch_hook:
-                touch_hook=-1;player.hook_release(hook_touch_age)
+                touch_hook=-1
+                if event.canceled:player.grapple_on=false
+                else:player.hook_release(hook_touch_age)
+            if event.index==touch_sprint:
+                touch_sprint=-1;player.sprint_touch=false
         get_viewport().set_input_as_handled()
     elif event is InputEventScreenDrag:
         if event.index==touch_move:
@@ -1185,8 +1282,8 @@ func _input(event:InputEvent)->void:
         if event.button_index==MOUSE_BUTTON_LEFT:
             if event.pressed:_primary_pressed()
             else:_primary_released()
-        elif event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_UP:player.mode=(player.mode+1)%player.ability_names.size()
-        elif event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_DOWN:player.mode=(player.mode+player.ability_names.size()-1)%player.ability_names.size()
+        elif event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_UP:player.select_mode((player.mode+1)%player.ability_names.size())
+        elif event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_DOWN:player.select_mode((player.mode+player.ability_names.size()-1)%player.ability_names.size())
     elif event.is_action_pressed("pause"):
         pause_requested.emit()
 
@@ -1194,7 +1291,7 @@ func _primary_pressed()->void:
     match player.mode:
         0:player.tether()
         1:player.begin_pulse()
-        2:player.anchor()
+        2:player.cast_knife()
         3:player.cast_vortex()
         4:player.begin_shear()
         5:player.cast_arc()
@@ -1245,7 +1342,7 @@ func _draw_realm_map(w:float,h:float)->void:
         var mark=convert.call(q.x,q.y)
         draw_arc(mark,6,0,TAU,20,MINT if realm_contract_state=="RESTORED" else AMBER,2,true)
         draw_circle(mark,2.5,MINT if realm_contract_state=="RESTORED" else AMBER)
-        _label(Vector2(32,h-64),realm_contract.title+" / "+realm_contract_state+" / "+realm_contract.utility,12,PALE)
+        _label(Vector2(32,h-78),realm_contract.title+" / "+realm_contract_state+" / "+realm_contract.utility,12,PALE)
         if not realm_testimony.is_empty() and area.position.x>215:
             var x0=22.;var maxw=area.position.x-38.
             _label(Vector2(x0,116),"HISTORIC TESTIMONY",13,MINT)
