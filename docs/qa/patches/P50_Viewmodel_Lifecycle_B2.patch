@@ -1,0 +1,117 @@
+--- a/scripts/player_perspective.gd
++++ b/scripts/player_perspective.gd
+@@ -24,7 +24,13 @@
+ var _view_light:OmniLight3D
+ var _root_art:Node3D
+ var _asset_requested:=false
++var _asset_pending:=false
+ var _asset_failed:=false
++var _avatar_pack:PackedScene
++var avatar_requests:=0
++var avatar_drained:=0
++const PREFETCH_RETAIN_SECONDS:=18.0
++var prefetch_left:=PREFETCH_RETAIN_SECONDS
+ var hero_tool:Node3D
+ var hero_charge:Node3D
+ var hero_cape:Node3D
+@@ -48,13 +54,47 @@
+     follow.cull_mask=eye.cull_mask & ~VIEWMODEL_LAYER
+     add_child(follow)
+     _mark_viewmodels(eye)
+-    # Request the shared rig in the background, no synchronous asset load while
+-    # playing in FPP. Instance and animation only exist if the player selects TPP.
+-    if ResourceLoader.exists(AVATAR_PATH):
+-        var err:=ResourceLoader.load_threaded_request(AVATAR_PATH,"PackedScene",false)
+-        _asset_requested=err==OK or err==ERR_BUSY
+-        _asset_failed=not _asset_requested
+-    else:_asset_failed=true
++    # Retain the original responsive first switch: a bounded background
++    # warm-up is useful at launch. Unlike the old path, every request is
++    # collected, and an unused warm kit is evicted after 18 seconds of play.
++    _asset_failed=not ResourceLoader.exists(AVATAR_PATH)
++    _request_avatar()
++
++func _request_avatar()->void:
++    if _asset_failed or _asset_pending or _avatar_pack!=null or is_instance_valid(avatar):return
++    if ResourceLoader.has_cached(AVATAR_PATH):
++        _avatar_pack=ResourceLoader.load(AVATAR_PATH,"PackedScene") as PackedScene
++        _asset_requested=_avatar_pack!=null
++        if _avatar_pack!=null:return
++    var err=ResourceLoader.load_threaded_request(AVATAR_PATH,"PackedScene",false)
++    if err==OK:
++        _asset_requested=true;_asset_pending=true;avatar_requests+=1
++    elif err!=ERR_BUSY:
++        _asset_failed=true
++
++func _poll_avatar()->void:
++    if not _asset_pending:return
++    var status=ResourceLoader.load_threaded_get_status(AVATAR_PATH)
++    if status==ResourceLoader.THREAD_LOAD_LOADED:
++        var pack=ResourceLoader.load_threaded_get(AVATAR_PATH) as PackedScene
++        _asset_pending=false;avatar_drained+=1
++        if requested_third or prefetch_left>0.:
++            _avatar_pack=pack
++            if pack==null:_asset_failed=true
++        else:
++            # User canceled during loading. Balance the request and release
++            # the resource instead of holding a hidden rig on the FPP path.
++            _asset_requested=false;_avatar_pack=null
++    elif status==ResourceLoader.THREAD_LOAD_FAILED or status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
++        _asset_pending=false;_asset_failed=true
++
++func _exit_tree()->void:
++    # ResourceLoader cannot cancel a submitted request. Balance it on
++    # teardown, never during the ordinary player motor.
++    if _asset_pending:
++        ResourceLoader.load_threaded_get(AVATAR_PATH)
++        _asset_pending=false;avatar_drained+=1
++    _avatar_pack=null
+ 
+ func _mark_viewmodels(root:Node)->void:
+     # Imported mesh surfaces, knife, arm sleeves and charge/gadget meshes
+@@ -88,16 +128,12 @@
+ 
+ func _ensure_avatar()->bool:
+     if is_instance_valid(avatar):return true
+-    if not _asset_requested or _asset_failed:return false
+-    var status:=ResourceLoader.load_threaded_get_status(AVATAR_PATH)
+-    if status==ResourceLoader.THREAD_LOAD_FAILED or status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+-        _asset_failed=true
+-        return false
+-    if status!=ResourceLoader.THREAD_LOAD_LOADED:return false
+-    var packed:=ResourceLoader.load_threaded_get(AVATAR_PATH) as PackedScene
+-    if packed==null:
+-        _asset_failed=true
+-        return false
++    if _asset_failed:return false
++    _request_avatar()
++    _poll_avatar()
++    if _avatar_pack==null:return false
++    var packed:=_avatar_pack
++    _avatar_pack=null
+     var art:=packed.instantiate() as Node3D
+     var bounds:AABB=player.world._bounds(art,art.transform)
+     if bounds.size.y<=.01:
+@@ -164,9 +200,11 @@
+ func toggle()->void:
+     if _asset_failed:return
+     requested_third=not requested_third
++    if not requested_third:prefetch_left=0.
+ 
+ func set_requested(value:bool)->void:
+     requested_third=value and not _asset_failed
++    if not requested_third:prefetch_left=0.
+ 
+ func display_camera()->Camera3D:
+     return follow if showing_third else eye
+@@ -244,7 +282,10 @@
+     else:_play_clip("Walking_A",clampf(planar/3.4,.65,1.45))
+ 
+ func update(delta:float)->void:
++    if not requested_third and not is_instance_valid(avatar):prefetch_left=maxf(0.,prefetch_left-delta)
++    if _asset_pending:_poll_avatar()
+     if not requested_third and blend<=.001:
++        if _avatar_pack!=null and prefetch_left<=0.:_avatar_pack=null;_asset_requested=false
+         # Crucial mobile budget: no scene query, rig instance, animation,
+         # extra rendering or arm collision in the ordinary default FPP path.
+         _set_showing(false);boom_length=0.;return
